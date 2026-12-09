@@ -7,7 +7,7 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/skills/google-workspace"
 aliases:
-  - google-workspace
+  - "google-workspace"
 description: "Send email, manage calendar events, search Drive, read/write Sheets, and access Docs — all through OAuth2-authenticated Google APIs"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: Micro-compaction
+title: "Micro-compaction"
 type: source
 tags:
   - hermes
@@ -10,7 +10,6 @@ description: "How micro-compaction amortizes context compression cost: triggers,
 ---
 
 # Micro-compaction
-
 
 **A way to amortize the cost of compression.**
 
@@ -31,12 +30,12 @@ It is not free and it is not a magic bullet, and it is **off by default** —
 compression model, and it runs at the end of a turn — your answer has already
 streamed, but the turn does not close until the pass finishes. Each pass also
 rewrites already-sent history, which breaks the provider prompt-cache prefix
-every turn; read [[Micro-compaction#Prompt caching — the cost you are opting into|Prompt caching]]
+every turn; read [[Micro-compaction|Prompt caching]]
 before enabling it, because for some setups that cost exceeds the benefit.
 
 What the feature gives you is a **tuning option**: you choose how the
 compression cost is distributed, and which model pays it. See
-[[Micro-compaction#Choosing a compression model|Choosing a compression model]], because that
+[[Micro-compaction#Choosing a compression model]], because that
 choice matters more than anything else here.
 
 **The tradeoff is that knowledge gets a little earlier than you may be used to.**
@@ -211,7 +210,7 @@ per committed pass, so a turn with nothing to absorb still moves the cadence
 along and cannot wedge it.
 
 `micro_compact_defrag_threshold_tokens` is when the rolling summary gets
-re-summarized instead of growing forever — see [[Micro-compaction#Defrag|Defrag]].
+re-summarized instead of growing forever — see [[Micro-compaction#Defrag]].
 
 It ships opt-in rather than on because of the prompt-cache cost described in
 the next section — that cost is real, it is not universally worth paying, and
@@ -255,7 +254,7 @@ discounts cached input, how large your prefix is, how long your sessions run,
 and how much a mid-session stall actually costs you. On a provider with a deep
 cache discount and a big prefix, the per-turn invalidation can plausibly cost
 more than the stall it removes. Measure your own sessions — see
-[[Micro-compaction#Measuring it|Measuring it]] — rather than assuming.
+[[Micro-compaction#Measuring it]] — rather than assuming.
 
 ## Choosing a compression model
 
@@ -383,7 +382,7 @@ a small local model that was also serving other work. Roughly two minutes of
 summarisation spread across three and a half hours. Against one batch
 compaction of a 75K-token middle that is still the better trade, but a
 37-second increment is not a rounding error. See
-[[Micro-compaction#Choosing a compression model|Choosing a compression model]].
+[[Micro-compaction#Choosing a compression model]].
 
 ### Reading the numbers honestly
 

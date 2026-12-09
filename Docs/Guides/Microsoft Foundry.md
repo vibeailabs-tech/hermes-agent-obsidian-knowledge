@@ -1,5 +1,5 @@
 ---
-title: Microsoft Foundry
+title: "Microsoft Foundry"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/azure-foundry"
 aliases:
-  - azure-foundry
+  - "azure-foundry"
 description: "Use Hermes Agent with Microsoft Foundry — OpenAI-style and Anthropic-style endpoints, auto-detection of transport and deployed models"
 ---
 
 # Microsoft Foundry
-
 
 Python dependency commands on this page use a
 [[Package Management#Developer workflow|PM-prepared source checkout]].
@@ -153,7 +152,7 @@ No secrets land in `~/.hermes/.env` for Entra mode — `azure-identity` caches t
 
 Interactive browser credential is excluded by default for unattended Hermes runs; use Azure CLI, Azure Developer CLI, managed identity, workload identity, or service principal credentials instead.
 
-**Multiplexed profiles (`gateway.multiplex_profiles: true`):** every source in that chain resolves from the *process* — the launch profile's `AZURE_*`, its `az login` session, the host's managed identity. A served profile that sets no `AZURE_*` of its own is therefore refused instead of borrowing the launch identity (the same rule the Vertex adapter applies to Application Default Credentials). Give each profile its own `AZURE_TENANT_ID` + `AZURE_CLIENT_ID` + `AZURE_CLIENT_SECRET` (or `AZURE_FEDERATED_TOKEN_FILE`) in its `.env`; `AZURE_CLIENT_ID` alone opts that profile into the host's user-assigned managed identity. Single-profile runs (`hermes`, `hermes -p beta`) keep the full chain.
+**Multiplexed agents (`gateway.multiplex_profiles: true`):** every source in that chain resolves from the *process* — the launch agent's `AZURE_*`, its `az login` session, the host's managed identity. A served agent that sets no `AZURE_*` of its own is therefore refused instead of borrowing the launch identity (the same rule the Vertex adapter applies to Application Default Credentials). Give each agent its own `AZURE_TENANT_ID` + `AZURE_CLIENT_ID` + `AZURE_CLIENT_SECRET` (or `AZURE_FEDERATED_TOKEN_FILE`) in its `.env`; `AZURE_CLIENT_ID` alone opts that agent into the host's user-assigned managed identity. Single-agent runs (`hermes`, `hermes -p beta`) keep the full chain.
 
 ### Deployment patterns
 

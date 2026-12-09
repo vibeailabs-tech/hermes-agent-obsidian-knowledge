@@ -1,5 +1,5 @@
 ---
-title: ACP Host Integration
+title: "ACP Host Integration"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/acp"
 aliases:
-  - acp
-description: Use Hermes Agent inside ACP-compatible editors and collaboration platforms
+  - "acp"
+description: "Use Hermes Agent inside ACP-compatible editors and collaboration platforms"
 ---
 
 # ACP Host Integration
-
 
 Python dependency commands on this page use a
 [[Package Management#Developer workflow|PM-prepared source checkout]].
@@ -216,7 +215,7 @@ archive is the durable owner-side history.
 
 Headless bridges answer ACP permission requests themselves because no editor
 is present to show approval dialogs — see
-[[ACP Host Integration#Keep Buzz agents owner-only|Keep Buzz agents owner-only]]. Treat the bridge
+[[ACP Host Integration#Keep Buzz agents owner-only]]. Treat the bridge
 as privileged automation: use a dedicated operating-system account, restrict
 which Buzz users can prompt the agent (`buzz-acp` supports an owner-only
 respond gate via `BUZZ_ACP_AGENT_OWNER`), and grant membership only in channels
@@ -365,7 +364,7 @@ spawn. It is not user configuration — do not set it by hand in `.env` or
 | `HERMES_ACP_SKIP_CONFIGURED_MCP` | `1` | **No effect.** Hermes no longer reads it. `hermes acp` / `hermes-acp` runs as a viewer of the gateway daemon and never starts the `config.yaml` MCP servers itself, so there is no ACP-side startup to skip. |
 
 The ACP process does no MCP discovery. The gateway daemon starts the
-`mcp_servers` from its own profile's `config.yaml` once at gateway boot, and ACP
+`mcp_servers` from its own agent's `config.yaml` once at gateway boot, and ACP
 sessions get those servers through the `platform_toolsets.acp` rules
 [[ACP Host Integration#What Hermes exposes in ACP mode|above]]. Setting the variable on the ACP
 subprocess or on the gateway does not change that. Use `platform_toolsets.acp`
@@ -373,7 +372,7 @@ or `no_mcp` to keep configured servers out of ACP sessions.
 
 The editor's `session/new` `mcpServers` are passed to the gateway and attached
 to that canonical session (see
-[[ACP Host Integration#Editor-provided MCP servers|Editor-provided MCP servers]]), whether or not
+[[ACP Host Integration#Editor-provided MCP servers]]), whether or not
 the variable is set.
 
 ## Session behavior

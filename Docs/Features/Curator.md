@@ -1,5 +1,5 @@
 ---
-title: Curator
+title: "Curator"
 type: source
 tags:
   - hermes
@@ -11,10 +11,9 @@ description: "Background maintenance for agent-created skills — usage tracking
 
 # Curator
 
-
 The curator is a background maintenance pass for **agent-created skills**. It tracks how often each skill is viewed, used, and patched, moves long-unused skills through `active → stale → archived` states, and periodically spawns a short auxiliary-model review that proposes consolidations or patches drift.
 
-It exists so that skills created via the [[Skills System#Agent-Managed Skills (skill_manage tool)|self-improvement loop]] don't pile up forever. Every time the agent solves a novel problem and saves a skill, that skill lands in `~/.hermes/skills/`. Without maintenance, you end up with dozens of narrow near-duplicates that pollute the catalog and waste tokens.
+It exists so that skills created via the [[Skills System|self-improvement loop]] don't pile up forever. Every time the agent solves a novel problem and saves a skill, that skill lands in `~/.hermes/skills/`. Without maintenance, you end up with dozens of narrow near-duplicates that pollute the catalog and waste tokens.
 
 By default the curator manages only agent-created skills. With `curator.prune_builtins: true` it can also archive **unused bundled built-in skills** (shipped with the repo) after `archive_after_days` of non-use; this is opt-in because shipped skills silently disappearing from `skills_list` is easy to mistake for a broken install. Hub-installed skills (from [agentskills.io](https://agentskills.io)) are always off-limits. The curator also **never auto-deletes** — the worst outcome is archival into `~/.hermes/skills/.archive/`, which is recoverable.
 
@@ -27,16 +26,16 @@ The curator is triggered by an inactivity check, not a cron job. On CLI session 
 1. Enough time has passed since the last curator run (`interval_hours`, default **7 days**), and
 2. The agent has been idle long enough (`min_idle_hours`, default **2 hours**).
 
-`hermes serve` / `hermes dashboard` backends (for example a remote Desktop connection) share the existing hourly maintenance timer (first poll after 90 seconds), independently of cron jobs. They measure inactivity from process startup and the most recent chat activity in the same profile, retaining that activity timestamp after a session closes or is reaped, and skip curator while a turn in that profile is running. A connected but inactive window does not block maintenance. A running messaging gateway for the same profile owns these chores instead.
+`hermes serve` / `hermes dashboard` backends (for example a remote Desktop connection) share the existing hourly maintenance timer (first poll after 90 seconds), independently of cron jobs. They measure inactivity from process startup and the most recent chat activity in the same agent, retaining that activity timestamp after a session closes or is reaped, and skip curator while a turn in that agent is running. A connected but inactive window does not block maintenance. A running messaging gateway for the same agent owns these chores instead.
 
-The timer services its backend's profile. In-flight maintenance runs in a worker thread; closing the backend does not cooperatively interrupt that pass. Starting multiple independent serve processes for the same profile can still race the curator's interval check.
+The timer services its backend's agent. In-flight maintenance runs in a worker thread; closing the backend does not cooperatively interrupt that pass. Starting multiple independent serve processes for the same agent can still race the curator's interval check.
 
 If both are true, it spawns a background fork of `AIAgent` — the same pattern used by the memory/skill self-improvement nudges. The fork runs in its own prompt cache and never touches the active conversation.
 
 > [!info] First-run behavior
 > On a brand-new install (or the first time a pre-curator install ticks after `hermes update`), the curator **does not run immediately**. The first observation seeds `last_run_at` to "now" and defers the first real pass by one full `interval_hours`. This gives you a full interval to review your skill library, pin anything important, or opt out entirely before the curator ever touches it.
->
-> If you want to see what the curator *would* do before it runs for real, run `hermes curator run --dry-run` — it produces the same review report without mutating the library.
+
+If you want to see what the curator *would* do before it runs for real, run `hermes curator run --dry-run` — it produces the same review report without mutating the library.
 
 A run has two phases:
 
@@ -48,7 +47,7 @@ A run has two phases:
 > [!info] Consolidation is opt-in
 > By default the curator only **prunes** — the deterministic inactivity pass marks skills stale and archives long-unused ones. The opinionated LLM **consolidation** pass (umbrella-building, merging overlapping skills) is off by default because it costs aux-model tokens on every run and makes broad structural changes to your library. Turn it on with `curator.consolidate: true`, or run it once on demand with `hermes curator run --consolidate`.
 
-Pinned skills are skipped by the curator's auto-transitions, and the agent's `skill_manage` tool refuses to **delete** them; edits and patches still go through. To stop the agent from changing a skill at all, lock it instead. See [[Curator#Pinning a skill|Pinning a skill]] and [[Curator#Locking a skill|Locking a skill]] below.
+Pinned skills are skipped by the curator's auto-transitions, and the agent's `skill_manage` tool refuses to **delete** them; edits and patches still go through. To stop the agent from changing a skill at all, lock it instead. See [[Curator#Pinning a skill]] and [[Curator#Locking a skill]] below.
 
 ## Configuration
 
@@ -221,7 +220,7 @@ agent turns). The background fork runs with a write origin of `"background_revie
 Skills the foreground agent creates via `skill_manage(action="create")` during a
 conversation (including `/learn`) are **not** marked as agent-created — they are
 recorded as `created_by: learn`, which makes them show up in the
-[[Persistent Memory#Learning Journey (/journey)|learning journey]] right away but is not a
+[[Persistent Memory#Learning Journey (`/journey`)|learning journey]] right away but is not a
 curator opt-in. They are considered user-directed and the curator intentionally
 leaves them alone.
 
@@ -230,11 +229,11 @@ leaves them alone.
 > directory, that skill will have a `.usage.json` entry with `created_by: null`
 > (or the field absent). The curator will not touch it. The same applies to
 > skills the foreground agent created at your request (`created_by: learn`).
->
-> **To see which skills the curator actually manages**, run `hermes curator status`.
-> If the agent-created count is 0, no skills are currently in the curator's
-> jurisdiction — the LLM review pass is skipped and the report will show
-> `Model: (not resolved) via (not resolved)` with `Duration: 0s`.
+
+**To see which skills the curator actually manages**, run `hermes curator status`.
+If the agent-created count is 0, no skills are currently in the curator's
+jurisdiction — the LLM review pass is skipped and the report will show
+`Model: (not resolved) via (not resolved)` with `Duration: 0s`.
 
 ### Adopting unmanaged skills
 
@@ -286,7 +285,7 @@ URL-installed, bundled, hub-installed, external, or pinned), so lessons land in
 the skill that governs the task whoever wrote it. Every such write is recorded
 in the skill ledger. It may archive (delete) only curator-managed skills, never
 pinned ones. To review those writes before they land, turn on
-`skills.write_approval` (see [[Skills System#Gating agent skill writes (skills.write_approval)|Gating agent skill writes]]).
+`skills.write_approval` (see [[Skills System|Gating agent skill writes]]).
 A bundled or hub-installed skill the review has edited counts as locally
 modified, so `hermes update` / `hermes skills update` stop overwriting it.
 
@@ -363,7 +362,7 @@ Once a skill is locked, every way the agent can write refuses it, in normal turn
 
 Your own edits are not gated: editing the files in your editor or in the Desktop skill editor always works. To let the agent change it again, run `hermes curator unlock <skill>` or flip the switch.
 
-The flag is stored as `"locked": true` on the skill's entry in `~/.hermes/skills/.usage.json`, the same sidecar as `pinned`, so it is **per profile**: `hermes -p work curator lock deploy-runbook` locks that profile's copy only. Any skill that resolves in the profile can be locked (hand-written, agent-created, bundled or hub-installed); `lock` refuses a name it cannot resolve.
+The flag is stored as `"locked": true` on the skill's entry in `~/.hermes/skills/.usage.json`, the same sidecar as `pinned`, so it is **per agent**: `hermes -p work curator lock deploy-runbook` locks that agent's copy only. Any skill that resolves in the agent can be locked (hand-written, agent-created, bundled or hub-installed); `lock` refuses a name it cannot resolve.
 
 What a lock is not:
 
@@ -439,7 +438,7 @@ This moves the skill back from `~/.hermes/skills/.archive/` to the active tree a
 
 The curator is on by default. To turn it off:
 
-- **For one profile only:** edit `~/.hermes/config.yaml` (or the active profile's config) and set `curator.enabled: false`.
+- **For one agent only:** edit `~/.hermes/config.yaml` (or the active agent's config) and set `curator.enabled: false`.
 - **For just one run:** `hermes curator pause` — the pause persists across sessions; use `resume` to re-enable.
 
 The curator also refuses to run if `min_idle_hours` hasn't elapsed, so on an active dev machine it naturally only runs during quiet stretches.

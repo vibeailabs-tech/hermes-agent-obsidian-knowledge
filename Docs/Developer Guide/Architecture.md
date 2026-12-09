@@ -1,5 +1,5 @@
 ---
-title: Architecture
+title: "Architecture"
 type: source
 tags:
   - hermes
@@ -10,7 +10,6 @@ description: "Hermes Agent internals — major subsystems, execution paths, data
 ---
 
 # Architecture
-
 
 This page is the top-level map of Hermes Agent internals. Use it to orient yourself in the codebase, then dive into subsystem-specific docs for implementation details.
 
@@ -144,7 +143,7 @@ hermes-agent/
 ├── plugins/context_engine/   # Context engine plugins
 ├── skills/                   # Bundled skills (always available)
 ├── optional-skills/          # Official optional skills (install explicitly)
-├── website/                  # Docusaurus documentation site
+├── apps/docs/                # Fumadocs documentation app
 └── tests/                    # Pytest suite (~25,000 tests across ~1,250 files)
 ```
 
@@ -275,7 +274,7 @@ Generates ShareGPT-format trajectories from agent sessions for training data gen
 | **Interruptible** | API calls and tool execution can be cancelled mid-flight by user input or signals. |
 | **Platform-agnostic core** | One AIAgent class serves CLI, gateway, ACP, batch, and API server. Platform differences live in the entry point, not the agent. |
 | **Loose coupling** | Optional subsystems (MCP, plugins, memory providers, RL environments) use registry patterns and check_fn gating, not hard dependencies. |
-| **Profile isolation** | Each profile (`hermes -p <name>`) gets its own HERMES_HOME, config, memory, sessions, and gateway PID. Multiple profiles run concurrently. |
+| **Agent isolation** | Each agent (`hermes -p <name>`) gets its own HERMES_HOME, config, memory, sessions, and gateway PID. Multiple agents run concurrently. |
 
 ## File Dependency Chain
 

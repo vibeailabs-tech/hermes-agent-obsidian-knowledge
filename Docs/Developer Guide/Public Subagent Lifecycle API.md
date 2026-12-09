@@ -1,5 +1,5 @@
 ---
-title: Public Subagent Lifecycle API
+title: "Public Subagent Lifecycle API"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/subagent-lifecycle-api"
 aliases:
-  - subagent-lifecycle-api
+  - "subagent-lifecycle-api"
 ---
 
 # Public Subagent Lifecycle API
-
 
 Plugins can launch and supervise fresh Hermes child sessions without importing
 `agent.subagents.spawn`, gateway internals, TUI state, or `AIAgent` fields.

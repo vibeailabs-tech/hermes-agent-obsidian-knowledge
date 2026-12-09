@@ -1,5 +1,5 @@
 ---
-title: Image Generation Provider Plugins
+title: "Image Generation Provider Plugins"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/image-gen-provider-plugin"
 aliases:
-  - image-gen-provider-plugin
-description: How to build an image-generation backend plugin for Hermes Agent
+  - "image-gen-provider-plugin"
+description: "How to build an image-generation backend plugin for Hermes Agent"
 ---
 
 # Image Generation Provider Plugins
@@ -319,7 +319,7 @@ Or interactively: `hermes tools` → "Image Generation" → select `my-backend` 
 my-backend-imggen = "my_backend_imggen_package"
 ```
 
-`my_backend_imggen_package` must expose a top-level `register` function. See [[Build a Hermes Plugin#Distribute via pip|Distribute via pip]] in the general plugin guide for the full setup.
+`my_backend_imggen_package` must expose a top-level `register` function. See [[Build a Hermes Plugin#Distribute via pip]] in the general plugin guide for the full setup.
 
 ## Related pages
 

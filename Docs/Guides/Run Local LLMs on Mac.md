@@ -1,5 +1,5 @@
 ---
-title: Run Local LLMs on Mac
+title: "Run Local LLMs on Mac"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/local-llm-on-mac"
 aliases:
-  - local-llm-on-mac
+  - "local-llm-on-mac"
 description: "Set up a local OpenAI-compatible LLM server on macOS with llama.cpp or MLX, including model selection, memory optimization, and real benchmarks on Apple Silicon"
 ---
 
 # Run Local LLMs on Mac
-
 
 > [!tip] Desktop users: there's a one-click path
 > On the Hermes desktop app, **Settings → Providers → Local Models** installs
@@ -253,4 +252,4 @@ HERMES_STREAM_READ_TIMEOUT=1800
 The stream read timeout is the one most likely to cause issues — it's the socket-level deadline for receiving the next chunk of data. During prefill on large contexts, local models may produce no output for minutes while processing the prompt. The auto-detection handles this transparently.
 
 > [!tip] A silent first turn is usually prefill, not a hang
-> Hermes sends its system prompt and tool schemas on every call, so on slower hardware the first turn can involve minutes of silence while the model processes that prompt before generating anything. That's prefill at work, not a stalled session. See [[Run Hermes Locally with Ollama — Zero API Cost#Slow first response (prefill)|Slow first response (prefill)]] in the Ollama guide for mitigations like keeping the model loaded and trimming the fixed prompt with `hermes prompt-size`.
+> Hermes sends its system prompt and tool schemas on every call, so on slower hardware the first turn can involve minutes of silence while the model processes that prompt before generating anything. That's prefill at work, not a stalled session. See [[Run Hermes Locally with Ollama — Zero API Cost#Slow first response (prefill)]] in the Ollama guide for mitigations like keeping the model loaded and trimming the fixed prompt with `hermes prompt-size`.

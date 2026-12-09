@@ -1,5 +1,5 @@
 ---
-title: MiniMax OAuth
+title: "MiniMax OAuth"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/minimax-oauth"
 aliases:
-  - minimax-oauth
-description: Log into MiniMax via browser OAuth and use MiniMax-M2.7 models in Hermes Agent — no API key required
+  - "minimax-oauth"
+description: "Log into MiniMax via browser OAuth and use MiniMax-M2.7 models in Hermes Agent — no API key required"
 ---
 
 # MiniMax OAuth
-
 
 Hermes Agent supports **MiniMax** through a browser-based OAuth login flow, using the same credentials as the [MiniMax portal](https://www.minimax.io). No API key or credit card is required — log in once and Hermes automatically refreshes your session.
 

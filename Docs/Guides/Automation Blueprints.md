@@ -1,5 +1,5 @@
 ---
-title: Automation Blueprints
+title: "Automation Blueprints"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/automation-blueprints"
 aliases:
-  - automation-blueprints
+  - "automation-blueprints"
 description: "Ready-to-use automation blueprints — scheduled tasks, GitHub event triggers, API webhooks, and multi-skill workflows"
 ---
 
 # Automation Blueprints
-
 
 Copy-paste blueprints for common automation patterns. Each blueprint uses Hermes's built-in [[Scheduled Tasks (Cron)|cron scheduler]] for time-based triggers and [[Webhooks|webhook platform]] for event-driven triggers.
 
@@ -26,8 +25,8 @@ For parameterized blueprints with forms instead of cron syntax, see the [[Automa
 > | **Schedule** | Runs on a cadence (hourly, nightly, weekly) | `cronjob_manage` tool or `/cron` slash command |
 > | **GitHub Event** | Fires on PR opens, pushes, issues, CI results | Webhook platform (`hermes webhook subscribe`) |
 > | **API Call** | External service POSTs JSON to your endpoint | Webhook platform (config.yaml routes or `hermes webhook subscribe`) |
->
-> All three support delivery to Telegram, Discord, Slack, SMS, email, GitHub comments, or local files.
+
+All three support delivery to Telegram, Discord, Slack, SMS, email, GitHub comments, or local files.
 
 ---
 
@@ -152,7 +151,7 @@ hermes cron create "0 6 * * *" \
 
 1. Locate the hermes-agent checkout and its pyproject.toml and uv.lock. Do not activate or mutate Hermes's dependency environment.
 2. Scan uv.lock with an independently installed scanner that supports that lock format (check its --help). Preserve the complete findings and errors. If no scanner is available, report the blocker; do not install one into Hermes.
-3. Run: npm audit --json in website/ if it exists. Preserve stderr and distinguish findings from a failed scan.
+3. Run: npm audit --json in apps/docs/ if it exists. Preserve stderr and distinguish findings from a failed scan.
 4. Check for any CVEs with CVSS score >= 7.0
 
 If vulnerabilities found:

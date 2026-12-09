@@ -1,5 +1,5 @@
 ---
-title: Language Packs
+title: "Language Packs"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/language-packs"
 aliases:
-  - language-packs
+  - "language-packs"
 description: "Add or override UI languages for the CLI, gateway, TUI and Desktop with a plugin or a personal overlay"
 ---
 
 # Language Packs
-
 
 Hermes ships 17 UI languages (`display.language`). The list is **pluggable**: a language pack is a
 plugin (or a folder in your Hermes home) that adds a new language or overrides the wording of an
@@ -28,7 +27,7 @@ When Hermes looks up a string it walks these layers, top first, and takes the fi
 
 1. **Plugin language packs** — every installed plugin that declares `provides_locales` (the last one
    loaded wins when two packs cover the same key).
-2. **Your overlay** — `<HERMES_HOME>/locales/<lang>.yaml` (per profile: each profile home has its own
+2. **Your overlay** — `<HERMES_HOME>/locales/<lang>.yaml` (per agent: each agent home has its own
    `locales/` folder).
 3. **Bundled** — the `locales/<lang>.yaml` files shipped with Hermes.
 4. The same three layers for English, then the raw key.
@@ -143,7 +142,7 @@ approval:
   denied: "      ✗ Nope."
 ```
 
-The overlay applies to that profile only (`~/.hermes/profiles/<name>/locales/` for a named profile).
+The overlay applies to that agent only (`~/.hermes/profiles/<name>/locales/` for a named agent).
 Overlay files for a language Hermes does not bundle make that language selectable too. Edits are read
 on the next start or the next `display.language` change.
 

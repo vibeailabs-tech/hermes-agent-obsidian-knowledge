@@ -1,5 +1,5 @@
 ---
-title: Provider Runtime Resolution
+title: "Provider Runtime Resolution"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/provider-runtime"
 aliases:
-  - provider-runtime
+  - "provider-runtime"
 description: "How Hermes resolves providers, credentials, API modes, and auxiliary models at runtime"
 ---
 
 # Provider Runtime Resolution
-
 
 Hermes has a shared provider runtime resolver used across:
 

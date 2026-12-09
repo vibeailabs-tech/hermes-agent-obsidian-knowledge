@@ -1,5 +1,5 @@
 ---
-title: Run Hermes Agent with Nous Portal
+title: "Run Hermes Agent with Nous Portal"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/run-hermes-with-nous-portal"
 aliases:
-  - run-hermes-with-nous-portal
+  - "run-hermes-with-nous-portal"
 description: "Start-to-finish walkthrough: subscribe, set up, switch models, enable gateway tools, and verify routing"
 ---
 
 # Run Hermes Agent with Nous Portal
-
 
 This guide walks you through running Hermes Agent on a [Nous Portal](https://portal.nousresearch.com) subscription end to end — from signing up to verifying that every tool routes correctly. If you just want the overview of what the Portal is and what's in the subscription, see the [[Nous Portal|Nous Portal integration page]]. This page is the task script.
 
@@ -85,7 +84,7 @@ You should see:
   Browser automation    via Nous Portal
 ```
 
-If any line shows something other than "via Nous Portal" or the auth line says "not logged in", jump to [[Run Hermes Agent with Nous Portal#Troubleshooting|Troubleshooting]] below.
+If any line shows something other than "via Nous Portal" or the auth line says "not logged in", jump to [[Run Hermes Agent with Nous Portal#Troubleshooting]] below.
 
 ## 4. Run your first conversation
 
@@ -108,7 +107,7 @@ You should see Hermes call `web_search` (through the gateway) and respond with a
 ```bash
 /model anthropic/claude-sonnet-4.6     # best general-purpose agentic
 /model openai/gpt-5.4                  # strong reasoning + tool calling
-/model google/gemini-2.5-pro           # huge context window
+/model google/gemini-3.8-flash         # huge context window
 /model deepseek/deepseek-v3.2          # cost-effective coder
 /model anthropic/claude-opus-4.6       # heavyweight for hard problems
 ```
@@ -178,9 +177,9 @@ hermes cron create "0 9 * * *" \
 
 The cron job runs unattended, calls the model + web search + summarization all through your Portal subscription.
 
-## Profiles and multi-user setups
+## Agents and multi-user setups
 
-If you use [[Profiles - Running Multiple Agents|Hermes profiles]] (e.g. a separate config per project), each profile is an independent credential island: a profile that has never signed in to the Portal fails closed instead of adopting another profile's session. Sign in once per profile with `hermes -p <name> portal` — when a shared Portal session already exists on the machine it offers to import it without a browser round-trip, and from then on the shared token store keeps that profile's token current. See [[Nous Portal#Profile setup|Profile setup]].
+If you use [[Agents - Running Multiple Agents|Hermes agents]] (e.g. a separate config per project), each agent is an independent credential island: an agent that has never signed in to the Portal fails closed instead of adopting another agent's session. Sign in once per agent with `hermes -p <name> portal` — when a shared Portal session already exists on the machine it offers to import it without a browser round-trip, and from then on the shared token store keeps that agent's token current. See [[Nous Portal|Agent setup]].
 
 For team setups where multiple humans share a machine, each human has their own Portal account → each home directory holds its own `~/.hermes/auth.json` → no token sharing across users. This is the right boundary.
 
@@ -251,7 +250,7 @@ If a model is genuinely unavailable, [open an issue](https://github.com/NousRese
 
 - `model.provider` set to `openrouter`/`anthropic`/etc. instead of `nous`
 - An OAuth refresh failure that fell back to a different configured provider
-- Multiple Hermes profiles where you're using the wrong one (check `hermes profile list`)
+- Multiple Hermes agents where you're using the wrong one (check `hermes profile list`)
 
 ### Want to revoke and start clean
 
@@ -281,4 +280,4 @@ That's the deal. If you're using more than two of those backends anyway, the sub
 - **[[Subscription Proxy|Subscription proxy]]** — Use your Portal subscription from non-Hermes tools
 - **[[Voice Mode|Voice mode]]** — Set up voice conversations on the Portal subscription
 - **[[OAuth over SSH - Remote Hosts|OAuth over SSH]]** — Remote / headless login patterns
-- **[[Profiles - Running Multiple Agents|Profiles]]** — Share one Portal login across multiple Hermes configurations
+- **[[Agents - Running Multiple Agents|Agents]]** — Share one Portal login across multiple Hermes configurations

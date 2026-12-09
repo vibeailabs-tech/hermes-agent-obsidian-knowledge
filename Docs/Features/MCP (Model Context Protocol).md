@@ -1,5 +1,5 @@
 ---
-title: MCP (Model Context Protocol)
+title: "MCP (Model Context Protocol)"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp"
 aliases:
-  - mcp
-description: Connect Hermes Agent to external tool servers via MCP — and control exactly which MCP tools Hermes loads
+  - "mcp"
+description: "Connect Hermes Agent to external tool servers via MCP — and control exactly which MCP tools Hermes loads"
 ---
 
 # MCP (Model Context Protocol)
-
 
 Python dependency commands on this page use a
 [[Package Management#Developer workflow|PM-prepared source checkout]].
@@ -74,7 +73,7 @@ hermes mcp add filesystem --command npx --args -y @modelcontextprotocol/server-f
 ```
 
 With `--auth oauth`, Hermes runs the OAuth sign-in before it lists the tools
-(see [[MCP (Model Context Protocol)#OAuth-authenticated HTTP servers|OAuth-authenticated HTTP servers]]).
+(see [[MCP (Model Context Protocol)#OAuth-authenticated HTTP servers]]).
 Otherwise an HTTP server asks whether it needs authentication; yes prompts for
 a bearer token, stored in `~/.hermes/.env` as `MCP_<NAME>_API_KEY` with only a
 `${VAR}` reference in `config.yaml`. `--env
@@ -186,7 +185,7 @@ the vendor's developer console. Asana's V2 server
 `https://mcp.asana.com/sse` server accepted any client; V2 does not.
 
 Register an app in the vendor's console, put its Client ID and Client secret
-in the profile's `~/.hermes/.env` (for example `ASANA_CLIENT_ID` and
+in the agent's `~/.hermes/.env` (for example `ASANA_CLIENT_ID` and
 `ASANA_CLIENT_SECRET`), and reference them from `config.yaml`:
 
 ```yaml
@@ -253,7 +252,7 @@ Use HTTP servers when:
 - your organization exposes internal MCP endpoints
 - you do not want Hermes spawning a local subprocess for that integration
 
-HTTP and SSE servers honor the standard proxy settings: `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` (a `socks://` alias is normalized to `socks5://`), then the OS proxy (Windows registry, macOS system settings), with `NO_PROXY` hosts — including CIDR ranges and `*.example.com` patterns — connecting directly.
+HTTP and SSE servers honor the standard proxy settings: `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` (a `socks://` alias is normalized to `socks5://`, and a value without a scheme such as `proxy.corp:3128` is read as `http://proxy.corp:3128`, as `curl` reads it), then the OS proxy (Windows registry, macOS system settings), with `NO_PROXY` hosts — including CIDR ranges and `*.example.com` patterns — connecting directly.
 
 ### OAuth-authenticated HTTP servers
 
@@ -263,15 +262,15 @@ Hermes identifies itself with a [[MCP Config Reference#Client identification: CI
 
 > [!tip] Figma remote MCP
 > Figma's hosted endpoint (`https://mcp.figma.com/mcp`) allowlists Dynamic Client Registration by **exact `client_name`** — bare `"Hermes Agent"` 403s, while `"Claude Code"` and `"Codex"` succeed. Hermes auto-sets `oauth.client_name: "Claude Code"` for `mcp.figma.com` so install/login works without a special trick:
->
-> ```yaml
-> mcp_servers:
->   figma:
->     url: "https://mcp.figma.com/mcp"
->     auth: oauth
-> ```
->
-> Or: `hermes mcp add figma --url https://mcp.figma.com/mcp --auth oauth`.
+
+```yaml
+mcp_servers:
+  figma:
+    url: "https://mcp.figma.com/mcp"
+    auth: oauth
+```
+
+Or: `hermes mcp add figma --url https://mcp.figma.com/mcp --auth oauth`.
 
 ```yaml
 mcp_servers:
@@ -292,7 +291,7 @@ The authorization server's metadata document must name the server the resource a
 
 **Remote / headless hosts.** When Hermes runs on a different machine than your browser, the loopback callback can't reach your laptop. Ways to complete the flow:
 
-- **Hermes Desktop (automatic):** when you run the OAuth sign-in from the Desktop app's MCP setup UI against a remote backend, Desktop hosts the callback listener on *your* machine and relays the authorization back to the gateway automatically — no tunnel, paste, or proxy needed. Requires both the Desktop app and the backend to be up to date.
+- **Hermes Desktop (automatic):** when you run the OAuth sign-in from the Desktop app's MCP setup UI against a remote backend, Desktop hosts the callback listener on *your* machine and relays the authorization back to that machine automatically — no tunnel, paste, or proxy needed. Requires both the Desktop app and the backend to be up to date.
 - **Paste-back (no setup):** on an interactive terminal Hermes prints "Or paste the redirect URL here…" alongside the authorize URL. Open the URL in your browser, approve, copy the full URL the browser ends up on (the redirect will show a connection error — that's expected), paste it at the prompt. Bare `?code=…&state=…` query strings work too.
 - **Device-code login (no callback at all):** if the server's authorization server advertises a device authorization endpoint, run `hermes mcp login <server> --flow device` on the machine running Hermes. It prints a verification URL and a short code; open the URL on any device, enter the code, and Hermes polls for approval. No browser is launched on the host and no callback listener is needed. Set `oauth.flow: device` on the server to make `login` and `reauth` use it by default. Details: [[MCP Config Reference#Device-code login (RFC 8628)|Device-code login]].
 - **SSH port forward:** `ssh -N -L <port>:127.0.0.1:<port> user@host` in a separate terminal, then let the redirect flow normally.
@@ -327,6 +326,8 @@ mcp_servers:
 ```
 
 Then run `hermes mcp login googledrive` — with the pre-registered client, Hermes skips registration and runs the normal browser authorization flow.
+
+A configured `client_id`/`client_secret` is tied to the authorization server it first signs in with. If the MCP server later points at a different authorization server, Hermes never sends that secret there: it registers a new client with the new server, or fails the sign-in if that server offers no registration. When the server points back at the original authorization server, `hermes mcp login <server>` uses your configured client again. `hermes mcp remove` clears the tie, so a server re-added under the same name starts fresh.
 
 **Servers that only ask for auth at call time.** Some servers serve `initialize` and `tools/list` anonymously and return `401` only on `tools/call` — a shape the MCP authorization spec allows. Such a server connects fine with a bare `url:` entry, and the first tool call comes back as a `needs_reauth` error telling the model the server requires sign-in. Run `hermes mcp login <server>`: for a `url`-only entry (no `auth`, no `headers`) it runs the OAuth flow and, once a token lands, writes `auth: oauth` to the entry for you. A server configured with static `headers` is still refused there — its `401` means the configured token is wrong, not that OAuth is missing — and so is a plugin server whose token its app publishes at connect time (restart or reconnect the app instead). Only the call whose own request the server refused gets the sign-in error: a concurrent call, even of the same tool, keeps its own error, and a `401` the OAuth flow already recovered by resending the request does not turn a later failure of that request into an auth retry. Known gap: the browser flow starts on the server's `401`, so a server that never challenges `initialize` can still end with "no OAuth token was obtained".
 
@@ -384,7 +385,7 @@ mcp_servers:
 ```
 
 - `value_from: static` sends the literal `value` from config.yaml.
-- `value_from: profile` sends the active Hermes profile name, resolved once at connect time — useful when multiple profiles on one machine talk to the same server and it needs to tell them apart.
+- `value_from: profile` sends the active Hermes agent name, resolved once at connect time — useful when multiple agents on one machine talk to the same server and it needs to tell them apart.
 
 An explicit entry in the server's `headers` mapping with the same name (any casing) always wins; the identity header never overrides your own header config. Invalid `identity_header` blocks are warned about and ignored — they never block the server from connecting. On stdio servers the key is ignored with a warning (stdio transports have no headers).
 
@@ -503,7 +504,7 @@ Two behaviors apply to every MCP tool result before the model sees it:
 
 ### Image results
 
-An `ImageContent` block (a screenshot, a rendered chart, a page capture) is saved to Hermes' image cache and its path is reported in the result as `MEDIA:/path/to/image.png`, so you can ask for the file on any attachment-capable surface. When the main model can see images inside tool results, the image itself is attached to the result too, so the model reads the pixels directly. MCP results follow the same rule as `vision_analyze`: `agent.image_input_mode`, an explicit `auxiliary.vision` backend and the model's vision capability all apply (see [[Vision & Image Paste#vision_analyze has the same dual behavior|Vision]]). Attached images are downscaled to `vision.embed_target_bytes` (up to 4 per result) because they are re-sent on every later turn. Text-only models get the path only.
+An `ImageContent` block (a screenshot, a rendered chart, a page capture) is saved to Hermes' image cache and its path is reported in the result as `MEDIA:/path/to/image.png`, so you can ask for the file on any attachment-capable surface. When the main model can see images inside tool results, the image itself is attached to the result too, so the model reads the pixels directly. MCP results follow the same rule as `vision_analyze`: `agent.image_input_mode`, an explicit `auxiliary.vision` backend and the model's vision capability all apply (see [[Vision & Image Paste|Vision]]). Attached images are downscaled to `vision.embed_target_bytes` (up to 4 per result) because they are re-sent on every later turn. Text-only models get the path only.
 
 ## MCP utility tools
 
@@ -662,7 +663,7 @@ Hermes discovers MCP servers at startup and registers their tools into the norma
 
 Servers are connected at most **4 at a time** per discovery pass (startup, `/reload mcp`, config
 watcher). Every stdio server spawns its own child-process tree, so an unbounded pass with many servers
-used to launch them all in the same instant — a CPU/RAM spike and, on multi-profile fleets, a burst of
+used to launch them all in the same instant — a CPU/RAM spike and, on multi-agent fleets, a burst of
 simultaneous provider calls. Tune it in `config.yaml`:
 
 ```yaml
@@ -699,7 +700,7 @@ If you change MCP config, use:
 /reload mcp
 ```
 
-This reloads MCP servers from config and refreshes the available tool list. It is also the explicit way to re-probe availability-gated tools (Docker, plugin credentials such as `HASS_TOKEN`, OAuth…): a session's tool set is otherwise frozen, so a credential or daemon that appears mid-session is only picked up on `/reload mcp`, `/new`, or context compaction. For runtime tool changes pushed by the server itself, see [[MCP (Model Context Protocol)#Dynamic Tool Discovery|Dynamic Tool Discovery]] above.
+This reloads MCP servers from config and refreshes the available tool list. It is also the explicit way to re-probe availability-gated tools (Docker, plugin credentials such as `HASS_TOKEN`, OAuth…): a session's tool set is otherwise frozen, so a credential or daemon that appears mid-session is only picked up on `/reload mcp`, `/new`, or context compaction. For runtime tool changes pushed by the server itself, see [[MCP (Model Context Protocol)#Dynamic Tool Discovery]] above.
 
 A running messaging gateway (`hermes gateway run`) also watches `config.yaml` on its own: within about a minute of you removing an `mcp_servers` entry or setting `enabled: false`, that server's connection is torn down; a newly added entry is connected. A server whose first connect failed (an unreachable host, or an OAuth server on a headless box that had no token yet) is retried automatically on its connect cooldown schedule (30 s, doubling up to 10 min) once you fix the cause. No restart or `/reload mcp` needed for the edit to take effect.
 
@@ -875,7 +876,7 @@ mcp_servers:
 
 When `supports_parallel_tool_calls` is `true`, Hermes admits tools from that server to parallel tool-call batches. Calls to the **same server** overlap on Streamable HTTP only when both sampling and elicitation are disabled. These callbacks carry server-wide state, so enabling either retains serialized RPCs. Both are enabled by default.
 
-Stdio, explicit legacy SSE (`transport: sse`), and automatic SSE fallback retain serialized RPCs even with the opt-in. Discovery, resource and prompt utilities keep their existing locking. The opt-in belongs to the calling profile, including when profiles share a connection. With the setting absent or `false`, calls remain serial. Tool approval and replay-safety rules are unchanged.
+Stdio, explicit legacy SSE (`transport: sse`), and automatic SSE fallback retain serialized RPCs even with the opt-in. Discovery, resource and prompt utilities keep their existing locking. The opt-in belongs to the calling agent, including when agents share a connection. With the setting absent or `false`, calls remain serial. Tool approval and replay-safety rules are unchanged.
 
 > [!warning]
 > Only enable parallel calls for MCP servers whose tools are safe to run at the same time. If tools read and write shared state, files, databases, or external resources, review the read/write race conditions before enabling this setting.
@@ -935,7 +936,7 @@ mcp_servers:
 - The total follows the conversation when context compression or `/branch` continues it under a new session id. Starting a new chat (`/new` in the CLI, a new Desktop chat) starts a new total; on messaging platforms the total belongs to the chat, so it survives `/new` there. Each cron run has its own total. Restarting Hermes resets every total.
 - With `spend_limit`, a costed call that would take the chat past the limit asks first, even on a `trust: full` server that otherwise never prompts, and every further costed call in that chat asks again: that prompt offers only Allow Once and Deny, and an earlier Session or Always answer for the tool does not silence it. Where nobody can answer (cron jobs, `hermes chat -q`, a gateway with no approver), the call is refused without running and the model is told not to retry.
 - Below the limit, a `trust: full` server still runs costed tools without asking; on a `trust: untrusted` server every tool call asks (including tools annotated `readOnlyHint: true`, because untrusted annotations are not trusted) and the prompt now carries the cost.
-- [[Security#YOLO Mode|YOLO]] (`/yolo`, `--yolo`) and `approvals.mode: off` skip the `trust: untrusted` prompt (`/yolo` for that chat, `--yolo` for that process, `approvals.mode: off` for that profile), but not the spend limit: below the limit a costed call runs without asking, and a call that would cross it still asks (or is refused where nobody can answer, such as a cron job with `approvals.mode: off`).
+- [[Security#YOLO Mode|YOLO]] (`/yolo`, `--yolo`) and `approvals.mode: off` skip the `trust: untrusted` prompt (`/yolo` for that chat, `--yolo` for that process, `approvals.mode: off` for that agent), but not the spend limit: below the limit a costed call runs without asking, and a call that would cross it still asks (or is refused where nobody can answer, such as a cron job with `approvals.mode: off`).
 - A malformed `tool_costs`, `spend_limit` or `cost_unit` skips the server with an error naming the key, so a budget you declared is never silently dropped. A `tool_costs` key the server does not offer (a typo, or Hermes' `mcp_<server>_` display prefix copied in) is named in a warning at connect time: use the server's own tool names.
 
 A [[Build a Hermes Plugin#Portable Agent Plugins v1 packages|portable plugin package]] can declare the same table for its server. If you add a same-name `mcp_servers` entry (for example to set `trust: full`), the package's `tool_costs`, `spend_limit` and `cost_unit` still apply unless your entry sets those keys itself; `spend_limit: 0` turns the package's limit off and `tool_costs: {}` drops its costs.
@@ -1011,7 +1012,7 @@ applies to event deliveries too; raise it for a busy event type, since a server 
 rejected delivery.
 
 Not supported yet: the `poll` and `push` delivery modes, and subscriptions made from a secondary
-profile under `gateway.multiplex_profiles`.
+agent under `gateway.multiplex_profiles`.
 
 ## Running Hermes as an MCP server
 

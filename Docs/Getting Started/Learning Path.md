@@ -1,5 +1,5 @@
 ---
-title: Learning Path
+title: "Learning Path"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - getting-started
 source: "https://hermes-agent.nousresearch.com/docs/getting-started/learning-path"
 aliases:
-  - learning-path
-description: Choose your learning path through the Hermes Agent documentation based on your experience level and goals.
+  - "learning-path"
+description: "Choose your learning path through the Hermes Agent documentation based on your experience level and goals."
 ---
 
 # Learning Path
-
 
 Hermes Agent can do a lot — CLI assistant, Telegram/Discord bot, task automation, RL training, and more. This page helps you figure out where to start and what to read based on your experience level and what you're trying to accomplish.
 
@@ -25,7 +24,7 @@ Hermes Agent can do a lot — CLI assistant, Telegram/Discord bot, task automati
 ## How to Use This Page
 
 - **Know your level?** Jump to the [[Learning Path#By Experience Level|experience-level table]] and follow the reading order for your tier.
-- **Have a specific goal?** Skip to [[Learning Path#By Use Case|By Use Case]] and find the scenario that matches.
+- **Have a specific goal?** Skip to [[Learning Path#By Use Case]] and find the scenario that matches.
 - **Just browsing?** Check the [[Learning Path#Key Features at a Glance|Key Features]] table for a quick overview of everything Hermes Agent can do.
 
 ## By Experience Level
@@ -84,13 +83,13 @@ Schedule recurring tasks, run batch jobs, or chain agent actions together.
 > [!tip]
 > Cron jobs let Hermes Agent run tasks on a schedule — daily summaries, periodic checks, automated reports — without you being present.
 
-### "I want a team of specialist Bots"
+### "I want a team of specialist agents"
 
-Create named Bots with their own model, memory, skills, routines, and chats, then bring them together in group chats or through `@mentions`.
+Create named agents with their own model, memory, skills, routines, and chats, then bring them together in group chats or through `@mentions`.
 
 1. [[Hermes Desktop|Desktop]]
-2. [[Profiles - Running Multiple Agents|Profiles]]
-3. [[Bot Mode]]
+2. [[Agents - Running Multiple Agents|Agents]]
+3. [[Agents|Agents view]]
 4. [[Scheduled Tasks (Cron)|Cron Scheduling]]
 5. [[Connecting Desktop to Many Hermes Instances|Multi-connection Desktop]]
 
@@ -144,7 +143,7 @@ Not sure what's available? Here's a quick directory of major features:
 | **Tools** | Built-in tools the agent can call (file I/O, search, shell, etc.) | [[Tools & Toolsets|Tools]] |
 | **Skills** | Installable plugin packages that add new capabilities | [[Skills System|Skills]] |
 | **Memory** | Persistent memory across sessions | [[Persistent Memory|Memory]] |
-| **Bot Mode** | Named specialist Bots with persistent chats, routines, group chats, and `@mentions` | [[Bot Mode]] |
+| **Agents** | Named specialist agents with persistent chats, routines, group chats, and `@mentions` | [[Agents|Agents view]] |
 | **Context Files** | Feed files and directories into conversations | [[Context Files]] |
 | **MCP** | Connect to external tool servers via Model Context Protocol | [[MCP (Model Context Protocol)|MCP]] |
 | **Cron** | Schedule recurring agent tasks | [[Scheduled Tasks (Cron)|Cron]] |

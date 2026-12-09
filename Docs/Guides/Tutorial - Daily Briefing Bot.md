@@ -7,8 +7,8 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/daily-briefing-bot"
 aliases:
+  - "daily-briefing-bot"
   - "Tutorial: Daily Briefing Bot"
-  - daily-briefing-bot
 description: "Build an automated daily briefing bot that researches topics, summarizes findings, and delivers them to Telegram or Discord every morning"
 ---
 

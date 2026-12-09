@@ -1,5 +1,5 @@
 ---
-title: Extending the CLI
+title: "Extending the CLI"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/extending-the-cli"
 aliases:
-  - extending-the-cli
+  - "extending-the-cli"
 description: "Build wrapper CLIs that extend the Hermes TUI with custom widgets, keybindings, and layout changes"
 ---
 
 # Extending the CLI
-
 
 Hermes exposes protected extension hooks on `HermesCLI` so wrapper CLIs can add widgets, keybindings, and layout customizations without overriding the `run()` method or the TUI construction in `hermes_cli/cli_tui_mixin.py` (where these hooks are defined; `HermesCLI` in `cli.py` mixes it in). This keeps your extension decoupled from internal changes.
 

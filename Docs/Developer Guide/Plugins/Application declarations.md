@@ -1,5 +1,5 @@
 ---
-title: Application declarations
+title: "Application declarations"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/application-declarations"
 aliases:
-  - application-declarations
+  - "application-declarations"
 ---
 
 # Application declarations
-
 
 A plugin whose MCP server fronts a desktop application declares which application that is and what the server needs of it. The core evaluates the declaration on the host and gates the server's tools, and any skill that names the application, on the answer. The parser imports only the standard library and `hermes_platform`.
 
@@ -31,7 +30,7 @@ declaration.register("my-server", decl)
 
 `register(server_name, decl)` stores one declaration under the configured server name in a process-local registry. Loader integration is separate work; core does not read plugin YAML automatically.
 
-An unregistered MCP server keeps its connection-only check. A skill that explicitly names an unregistered server is hidden. `clear()` removes every registration and is not a per-plugin unload operation. Registrations are process-wide, not profile-scoped.
+An unregistered MCP server keeps its connection-only check. A skill that explicitly names an unregistered server is hidden. `clear()` removes every registration and is not a per-plugin unload operation. Registrations are process-wide, not agent-scoped.
 
 ## `app` — how to find the application on each OS
 

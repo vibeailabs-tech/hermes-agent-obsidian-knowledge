@@ -1,5 +1,5 @@
 ---
-title: Provider Routing
+title: "Provider Routing"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing"
 aliases:
-  - provider-routing
+  - "provider-routing"
 description: "Configure OpenRouter provider preferences to optimize for cost, speed, or quality."
 ---
 
 # Provider Routing
-
 
 When using [OpenRouter](https://openrouter.ai) as your LLM provider, Hermes Agent supports **provider routing** — fine-grained control over which underlying AI providers handle your requests and how they're prioritized.
 
@@ -200,7 +199,7 @@ provider_routing:
 Provider routing preferences are passed to OpenRouter on agent chat requests and iteration-limit summaries via the `extra_body.provider` field. (`extra_body` is the OpenAI Python SDK argument; it becomes the top-level `provider` object in the JSON request.) Auxiliary tasks such as compression and title generation are configured independently under `auxiliary.<task>.extra_body`.
 
 - **CLI mode** — configured in `~/.hermes/config.yaml`, loaded at startup
-- **Gateway mode** — same config file. Messaging-platform turns use the copy loaded when the gateway starts. A local `hermes chat` / TUI session reads it from its own profile when the gateway creates the session: an edit applies to the next new session without a gateway restart, and open sessions keep the values they were created with
+- **Gateway mode** — same config file. Messaging-platform turns use the copy loaded when the gateway starts. A local `hermes chat` / TUI session reads it from its own agent's home when the gateway creates the session: an edit applies to the next new session without a gateway restart, and open sessions keep the values they were created with
 
 The routing config is read from `config.yaml` and passed as parameters when creating the `AIAgent`:
 
@@ -215,14 +214,14 @@ provider_data_collection    ← from provider_routing.data_collection
 
 > [!tip]
 > You can combine multiple options. For example, sort by price but exclude certain providers and require parameter support:
->
-> ```yaml
-> provider_routing:
->   sort: "price"
->   ignore: ["together"]
->   require_parameters: true
->   data_collection: "deny"
-> ```
+
+```yaml
+provider_routing:
+  sort: "price"
+  ignore: ["together"]
+  require_parameters: true
+  data_collection: "deny"
+```
 
 ## Default Behavior
 

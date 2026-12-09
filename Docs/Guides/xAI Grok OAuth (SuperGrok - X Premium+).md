@@ -1,5 +1,5 @@
 ---
-title: xAI Grok OAuth (SuperGrok / X Premium+)
+title: "xAI Grok OAuth (SuperGrok / X Premium+)"
 type: source
 tags:
   - hermes
@@ -7,15 +7,14 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/xai-grok-oauth"
 aliases:
-  - xAI Grok OAuth (SuperGrok / X Premium+)
-  - xai-grok-oauth
-description: Sign in with your SuperGrok or X Premium+ subscription to use Grok models in Hermes Agent — no API key required
+  - "xai-grok-oauth"
+  - "xAI Grok OAuth (SuperGrok / X Premium+)"
+description: "Sign in with your SuperGrok or X Premium+ subscription to use Grok models in Hermes Agent — no API key required"
 ---
 
 # xAI Grok OAuth (SuperGrok / X Premium+)
 
-
-Hermes Agent supports xAI Grok through a browser-based OAuth device-code login flow against [accounts.x.ai](https://accounts.x.ai), using either a **SuperGrok subscription** ([grok.com](https://x.ai/grok)) or an **X Premium+ subscription** (linked X account). No `XAI_API_KEY` is required — log in once and Hermes automatically refreshes your session in the background. Comparing the two products? [Hermes Agent vs Grok Bot](https://hermes-agent.nousresearch.com/compare/grok-bot) covers model choice, platforms and pricing with sources.
+Hermes Agent supports xAI Grok through a browser-based OAuth device-code login flow against [accounts.x.ai](https://accounts.x.ai), using either a **SuperGrok subscription** ([grok.com](https://x.ai/grok)) or an **X Premium+ subscription** (linked X account). No `XAI_API_KEY` is required — log in once and Hermes automatically refreshes your session in the background. Comparing the two products? [Hermes Agent vs Grok Bot](https://hermesagent.com/compare/grok-bot) covers model choice, platforms and pricing with sources.
 
 When you sign in with an X account that has Premium+, xAI automatically links the subscription status to your xAI session, so the OAuth flow works the same as it does for direct SuperGrok subscribers.
 

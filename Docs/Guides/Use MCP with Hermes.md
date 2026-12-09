@@ -1,5 +1,5 @@
 ---
-title: Use MCP with Hermes
+title: "Use MCP with Hermes"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/use-mcp-with-hermes"
 aliases:
-  - use-mcp-with-hermes
+  - "use-mcp-with-hermes"
 description: "A practical guide to connecting MCP servers to Hermes Agent, filtering their tools, and using them safely in real workflows"
 ---
 
 # Use MCP with Hermes
-
 
 Python dependency commands on this page use a
 [[Package Management#Developer workflow|PM-prepared source checkout]].

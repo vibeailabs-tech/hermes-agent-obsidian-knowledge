@@ -7,17 +7,16 @@ tags:
   - getting-started
 source: "https://hermes-agent.nousresearch.com/docs/getting-started/nix-setup"
 aliases:
-  - nix-setup
+  - "nix-setup"
 description: "Install and deploy Hermes Agent with Nix — from quick `nix run` to fully declarative NixOS module with container mode"
 ---
 
 # Nix & NixOS Setup
 
-
 > [!warning] Tier 2 platform
 > Nix and NixOS are [[Platform Support#Tier 2|Tier 2 platforms]]. The flake and NixOS module documented here are maintained on a best-effort basis only. Commits to `main` may break these packages at any point in time.
->
-> For a supported setup, use one of the standard [[Installation|installation]] paths - either Docker or an FHS environment.
+
+For a supported setup, use one of the standard [[Installation|installation]] paths - either Docker or an FHS environment.
 
 Hermes Agent ships a Nix flake, a NixOS module, and a Home Manager module.
 
@@ -30,10 +29,10 @@ Hermes Agent ships a Nix flake, a NixOS module, and a Home Manager module.
 
 > [!info] What's different from the standard install
 > The `curl | bash` installer manages Python, Node, and dependencies itself. The Nix flake replaces all of that — every Python dependency is a Nix derivation built by [uv2nix](https://github.com/pyproject-nix/uv2nix), and runtime tools (Node.js, git, ripgrep, ffmpeg) are wrapped into the binary's PATH. There is no runtime pip, no venv activation, no `npm install`.
->
-> **For non-NixOS users**, this only changes the install step. Everything after (`hermes setup`, `hermes gateway install`, config editing) works identically to the standard install.
->
-> **For NixOS module users**, the entire lifecycle is different: configuration lives in `configuration.nix`, secrets go through sops-nix/agenix, the service is a systemd unit, and CLI config commands are blocked. You manage hermes the same way you manage any other NixOS service.
+
+**For non-NixOS users**, this only changes the install step. Everything after (`hermes setup`, `hermes gateway install`, config editing) works identically to the standard install.
+
+**For NixOS module users**, the entire lifecycle is different: configuration lives in `configuration.nix`, secrets go through sops-nix/agenix, the service is a systemd unit, and CLI config commands are blocked. You manage hermes the same way you manage any other NixOS service.
 
 ## Runtime pins
 
@@ -88,9 +87,9 @@ After `nix profile install`, `hermes`, `hermes-agent`, and `hermes-acp` are on y
 
 > [!warning] Messaging platforms (Discord, Telegram, Slack)
 > The default package includes ALL libraries hermes-agent might need. if you want a smaller variant, check the other flake outputs. 
->
-> The `default` package adds ~700 MB to the closure. If you only need messaging platforms, `#messaging` adds just ~33 MB.
->
+
+The `default` package adds ~700 MB to the closure. If you only need messaging platforms, `#messaging` adds just ~33 MB.
+
 
 <details>
 <summary><strong>Running from a local clone</strong></summary>
@@ -152,15 +151,15 @@ The flake exports `nixosModules.default` — a full NixOS service module that de
 That's it. `nixos-rebuild switch` creates the `hermes` user, generates `config.yaml`, wires up secrets, and starts the gateway — a long-running service that connects the agent to messaging platforms (Telegram, Discord, etc.) and listens for incoming messages.
 
 > [!warning] Secrets are required
-> The `environmentFiles` line above assumes you have [sops-nix](https://github.com/Mic92/sops-nix) or [agenix](https://github.com/ryantm/agenix) configured. The file should contain at least one LLM provider key (e.g., `OPENROUTER_API_KEY=sk-or-...`). See [[Nix & NixOS Setup#Secrets Management|Secrets Management]] for full setup. If you don't have a secrets manager yet, you can use a plain file as a starting point — just ensure it's not world-readable:
->
-> ```bash
-> echo "OPENROUTER_API_KEY=sk-or-your-key" | sudo install -m 0600 -o hermes /dev/stdin /var/lib/hermes/env
-> ```
->
-> ```nix
-> services.hermes-agent.environmentFiles = [ "/var/lib/hermes/env" ];
-> ```
+> The `environmentFiles` line above assumes you have [sops-nix](https://github.com/Mic92/sops-nix) or [agenix](https://github.com/ryantm/agenix) configured. The file should contain at least one LLM provider key (e.g., `OPENROUTER_API_KEY=sk-or-...`). See [[Nix & NixOS Setup#Secrets Management]] for full setup. If you don't have a secrets manager yet, you can use a plain file as a starting point — just ensure it's not world-readable:
+
+```bash
+echo "OPENROUTER_API_KEY=sk-or-your-key" | sudo install -m 0600 -o hermes /dev/stdin /var/lib/hermes/env
+```
+
+```nix
+services.hermes-agent.environmentFiles = [ "/var/lib/hermes/env" ];
+```
 
 > [!tip] addToSystemPackages
 > Setting `addToSystemPackages = true` does two things: puts the `hermes` CLI on your system PATH **and** sets `HERMES_HOME` system-wide so the interactive CLI shares state (sessions, skills, cron) with the gateway service. Without it, running `hermes` in your shell creates a separate `~/.hermes/` directory.
@@ -169,37 +168,37 @@ That's it. `nixos-rebuild switch` creates the `hermes` user, generates `config.y
 
 > [!info]
 > When `container.enable = true` and `addToSystemPackages = true`, **every** `hermes` command on the host automatically routes into the managed container. This means your interactive CLI session runs inside the same environment as the gateway service — with access to all container-installed packages and tools.
->
-> - The routing is transparent: `hermes chat`, `hermes sessions list`, `hermes --version`, etc. all exec into the container under the hood
-> - All CLI flags are forwarded as-is
-> - If the container isn't running, the CLI retries briefly (5s with a spinner for interactive use, 10s silently for scripts) then fails with a clear error — no silent fallback
-> - For developers working on the hermes codebase, set `HERMES_DEV=1` to bypass container routing and run the local checkout directly
->
-> Set `container.hostUsers` to create a `~/.hermes` symlink to the service state directory, so the host CLI and the container share sessions, config, and memories:
->
-> ```nix
-> services.hermes-agent = {
->   container.enable = true;
->   container.hostUsers = [ "your-username" ];
->   addToSystemPackages = true;
-> };
-> ```
->
-> Users listed in `hostUsers` are automatically added to the `hermes` group for file permission access.
->
-> **Podman users:** The NixOS service runs the container as root. Docker users get access via the `docker` group socket, but Podman's rootful containers require sudo. Grant passwordless sudo for your container runtime:
->
-> ```nix
-> security.sudo.extraRules = [{
->   users = [ "your-username" ];
->   commands = [{
->     command = "/run/current-system/sw/bin/podman";
->     options = [ "NOPASSWD" ];
->   }];
-> }];
-> ```
->
-> The CLI auto-detects when sudo is needed and uses it transparently. Without this, you'll need to run `sudo hermes chat` manually.
+
+- The routing is transparent: `hermes chat`, `hermes sessions list`, `hermes --version`, etc. all exec into the container under the hood
+- All CLI flags are forwarded as-is
+- If the container isn't running, the CLI retries briefly (5s with a spinner for interactive use, 10s silently for scripts) then fails with a clear error — no silent fallback
+- For developers working on the hermes codebase, set `HERMES_DEV=1` to bypass container routing and run the local checkout directly
+
+Set `container.hostUsers` to create a `~/.hermes` symlink to the service state directory, so the host CLI and the container share sessions, config, and memories:
+
+```nix
+services.hermes-agent = {
+  container.enable = true;
+  container.hostUsers = [ "your-username" ];
+  addToSystemPackages = true;
+};
+```
+
+Users listed in `hostUsers` are automatically added to the `hermes` group for file permission access.
+
+**Podman users:** The NixOS service runs the container as root. Docker users get access via the `docker` group socket, but Podman's rootful containers require sudo. Grant passwordless sudo for your container runtime:
+
+```nix
+security.sudo.extraRules = [{
+  users = [ "your-username" ];
+  commands = [{
+    command = "/run/current-system/sw/bin/podman";
+    options = [ "NOPASSWD" ];
+  }];
+}];
+```
+
+The CLI auto-detects when sudo is needed and uses it transparently. Without this, you'll need to run `sudo hermes chat` manually.
 
 ### Verify It Works
 
@@ -364,7 +363,7 @@ Quick reference for the most common things Nix users want to customize:
 | Give the agent an identity | `hermesHomeFiles."SOUL.md"` | `"You are a terse ops assistant."` |
 | Add project context to the workspace | `documents."AGENTS.md"` | `./documents/AGENTS.md` |
 | Run the backend for the desktop app or the dashboard | `backend.mode` | `"serve"` or `"dashboard"` |
-| Add MCP tool servers | `mcpServers.<name>` | See [[Nix & NixOS Setup#MCP Servers|MCP Servers]] |
+| Add MCP tool servers | `mcpServers.<name>` | See [[Nix & NixOS Setup#MCP Servers]] |
 | Add an optional extra the package does not ship | `extraDependencyGroups` | `[ "mistral" ]` |
 | Mount host directories into container | `container.extraVolumes` | `[ "/data:/data:rw" ]` |
 | Pass GPU access to container | `container.extraOptions` | `[ "--gpus" "all" ]` |
@@ -655,18 +654,18 @@ Then import the module into your Home Manager configuration. The configuration c
 
 > [!warning] Enable linger, or the service stops at logout
 > CAUTION: Enable linger for your account. Without linger, systemd stops the user manager when your last session ends, and the gateway stops with it. Home Manager cannot set linger, because linger is a property of the account:
->
-> ```nix
-> # NixOS
-> users.users.your-username.linger = true;
-> ```
->
-> ```bash
-> # anywhere else
-> sudo loginctl enable-linger your-username
-> ```
->
-> macOS has no equivalent option. A `launchd` agent with `RunAtLoad` starts at login and continues to run.
+
+```nix
+# NixOS
+users.users.your-username.linger = true;
+```
+
+```bash
+# anywhere else
+sudo loginctl enable-linger your-username
+```
+
+macOS has no equivalent option. A `launchd` agent with `RunAtLoad` starts at login and continues to run.
 
 ### Running the Desktop / Dashboard Backend
 
@@ -706,7 +705,7 @@ The package ships the [[Hermes Desktop#Use the Desktop workspace from a browser|
 }
 ```
 
-Open it with `hermes webapp`. A non-loopback `host` or a `public_url` needs one of the [[Hermes Web Dashboard#Authentication (gated mode)|dashboard's sign-in providers]], as for the dashboard. `nix build .#webapp` builds the bundle on its own. The wrapper points `HERMES_WEBAPP_DIST` at it, so `hermes webapp --force-build` has nothing to rebuild and says so.
+Open it with `hermes webapp`. A non-loopback `host` or a `public_url` needs one of the [[Webapp Authentication|Webapp sign-in providers]]. `nix build .#webapp` builds the bundle on its own. The wrapper points `HERMES_WEBAPP_DIST` at it, so `hermes webapp --force-build` has nothing to rebuild and says so.
 
 ### Moving the Backend to the Gateway
 
@@ -751,7 +750,7 @@ Check it with `hermes webapp --status` (a gateway that has just restarted takes 
 - **The address.** `settings.webapp.host` takes `127.0.0.1`, `::1`, `localhost`, `0.0.0.0`, `::` or one IP address of this machine, not a hostname. A backend bound to a name (such as a Tailscale MagicDNS name) moves to that name's IP address. `settings.webapp` has no counterpart to `backend.waitFor` or `backend.interfaceName`: the gateway service waits up to 20 seconds for the address to be assigned to an interface, then keeps running without the Webapp until it restarts.
 - **Desktop.** With `backend.mode = "none"`, the `programs.hermes-agent.desktop` wrapper no longer points the app at the backend (`HERMES_DESKTOP_REMOTE_URL`), and `backend.sessionTokenFile` has no effect. The app attaches to the gateway on this machine instead.
 
-See [[Hermes Web Dashboard#What clients notice after the move|What clients notice after the move]].
+See [[Hermes Web Dashboard|What clients notice after the move]].
 
 ### Verify It Works
 
@@ -819,8 +818,8 @@ The container is only recreated when its **identity hash** changes. The hash cov
 
 > [!warning] Writable layer loss
 > When the identity hash changes (image upgrade, new volumes, new container options), the container is destroyed and recreated from a fresh pull of `container.image`. Any `apt install`, `pip install`, or `npm install` packages in the writable layer are lost. State in `/data` and `/home/hermes` is preserved (these are bind mounts).
->
-> If the agent relies on specific packages, consider baking them into a custom image (`container.image = "my-registry/hermes-base:latest"`) or scripting their installation in the agent's SOUL.md.
+
+If the agent relies on specific packages, consider baking them into a custom image (`container.image = "my-registry/hermes-base:latest"`) or scripting their installation in the agent's SOUL.md.
 
 ### GC Root Protection
 
@@ -904,9 +903,9 @@ requirements can still fail that resolution. The table lists common groups;
 | `firecrawl` | Firecrawl web search |
 | `fal` | FAL image generation |
 
-Memory providers that live in the [[Plugins|plugin catalog]] rather than in the Hermes tree (e.g. Hindsight) are not extras. Install them like any catalog plugin with `hermes plugins install hindsight`, or declaratively via [[Nix & NixOS Setup#Directory Plugins (extraPlugins)|`extraPlugins`]] pointing at the plugin's source tree.
+Memory providers that live in the [[Plugins|plugin catalog]] rather than in the Hermes tree (e.g. Hindsight) are not extras. Install them like any catalog plugin with `hermes plugins install hindsight`, or declaratively via [[Nix & NixOS Setup#Directory Plugins (`extraPlugins`)|`extraPlugins`]] pointing at the plugin's source tree.
 
-The same goes for Google Meet: the `google-meet` extra no longer exists, so drop it from `extraDependencyGroups`. Meet support is the [`google-meet`](https://github.com/NousResearch/hermes-official-plugins/tree/main/google-meet) catalog plugin, which brings its own Python dependencies (Playwright, `websockets`). On Nix the plugin source alone does not bring them: add the plugin through [[Nix & NixOS Setup#Directory Plugins (extraPlugins)|`extraPlugins`]] and Playwright through `extraPythonPackages` (`websockets` already ships with Hermes), e.g. `extraPythonPackages = with config.services.hermes-agent.package.python.pkgs; [ playwright ];`.
+The same goes for Google Meet: the `google-meet` extra no longer exists, so drop it from `extraDependencyGroups`. Meet support is the [`google-meet`](https://github.com/NousResearch/hermes-official-plugins/tree/main/google-meet) catalog plugin, which brings its own Python dependencies (Playwright, `websockets`). On Nix the plugin source alone does not bring them: add the plugin through [[Nix & NixOS Setup#Directory Plugins (`extraPlugins`)|`extraPlugins`]] and Playwright through `extraPythonPackages` (`websockets` already ships with Hermes), e.g. `extraPythonPackages = with config.services.hermes-agent.package.python.pkgs; [ playwright ];`.
 
 Or use the pre-built `#messaging` or `#full` flake packages instead of per-extra configuration (see [[Nix & NixOS Setup#Quick Start (Any Nix User)|Quick Start]]).
 
@@ -1324,6 +1323,6 @@ nix-store --query --roots $(docker exec hermes-agent readlink /data/current-pack
 | `hermes --version` shows old version | Container not restarted | `systemctl restart hermes-agent` |
 | Permission denied on `/var/lib/hermes` | State dir is `0750 hermes:hermes` | Use `docker exec` or `sudo -u hermes` |
 | `nix-collect-garbage` removed hermes | GC root missing | Restart the service (preStart recreates the GC root) |
-| `no container with name or ID "hermes-agent"` (Podman) | Podman rootful container not visible to regular user | Add passwordless sudo for podman (see [[Nix & NixOS Setup#Container Mode|Container Mode]] section) |
+| `no container with name or ID "hermes-agent"` (Podman) | Podman rootful container not visible to regular user | Add passwordless sudo for podman (see [[Nix & NixOS Setup#Container Mode]] section) |
 | `unable to find user hermes` | Container still starting (entrypoint hasn't created user yet) | Wait a few seconds and retry — the CLI retries automatically |
 | Tool added via `extraPackages` not found in terminal | Requires `nixos-rebuild switch` to update the per-user profile | Rebuild and restart: `nixos-rebuild switch && systemctl restart hermes-agent` |

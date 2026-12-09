@@ -1,5 +1,5 @@
 ---
-title: Plugin LLM Access
+title: "Plugin LLM Access"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/plugin-llm-access"
 aliases:
-  - plugin-llm-access
+  - "plugin-llm-access"
 description: "Run any LLM call from inside a plugin via ctx.llm — chat or structured, sync or async. Host-owned auth, fail-closed trust gate, optional JSON Schema validation."
 ---
 
 # Plugin LLM Access
-
 
 `ctx.llm` is the supported way for a plugin to make an LLM call.
 Chat completion, structured extraction, sync, async, with or without
@@ -459,7 +458,7 @@ def register(ctx):
 
 - **Resolved on every read, not copied at registration.** Change
   `auxiliary.compression` (CLI, dashboard, Desktop, or `config.yaml`) and the
-  classifier follows on its next call, per profile.
+  classifier follows on its next call, per agent.
 - **Precedence:** the inherited base, then the plugin's `defaults`, then the
   operator's `auxiliary.<task>` block.
 - **A chain counts as its root.** Inheriting another plugin's task that
@@ -691,8 +690,8 @@ capabilities:
   `None` back and does not spend it.
 * The token expires after **60 seconds**, and as soon as the session
   starts its next turn.
-* The token belongs to the profile whose turn issued it; a plugin
-  context of another profile gets `None` and does not spend it.
+* The token belongs to the agent whose turn issued it; a plugin
+  context of another agent gets `None` and does not spend it.
 * `prompt` is a non-empty string of at most **4096 characters**.
 * `timeout` defaults to **15 seconds** and is capped at 60. It covers
   the whole call, including setting up the request.
@@ -725,7 +724,7 @@ plugin, and the turn-scoped `pre_api_request` /
 ## Forking the session's own agent (`ctx.fork_session`)
 
 > [!warning] Experimental
-> `ctx.fork_session` and [[Plugin LLM Access#Idle tasks (ctx.register_idle_task)|`ctx.register_idle_task`]] are
+> `ctx.fork_session` and [[Plugin LLM Access|`ctx.register_idle_task`]] are
 > experimental. Their signatures and the fork handle's shape may change in a later release; keep
 > the handle inside one small function of your plugin that returns plain data, and do not store it
 > past the turn. Treat `fork_session` as optional: it returns `None` when the request is refused
@@ -789,10 +788,10 @@ input_budget=None, task=None, timeout=None, on_tool=None)` returns a handle, or 
 when nothing was started.
 
 * `token` is `post_llm_call`'s `side_question_token` (or a slash command's,
-  see [[Plugin LLM Access#From a slash command|From a slash command]]): the [lease
+  see [[Plugin LLM Access#From a slash command]]): the [lease
   rules](#lease-rules) above apply unchanged. One token backs one request
   per turn, a side question *or* a fork, shared by every plugin;
-  unattended turns (cron, subagents) get none; another profile's plugin
+  unattended turns (cron, subagents) get none; another agent's plugin
   gets `None` and does not spend it. A plugin without `llm.session_fork`
   gets `None` and does not spend it either, nor does a request naming a
   tool outside the fork allowlist (below); every other `None` spends it.
@@ -865,7 +864,7 @@ when nothing was started.
   arrived; a steer (steer mode or `/steer`) or an interrupt-mode
   correction that redirects the turn goes into the injected turn itself.
   Another plugin's injected message does not end the wait. A gateway
-  shutdown, restart or profile retirement ends the wait the same way,
+  shutdown, restart or agent retirement ends the wait the same way,
   inside the shutdown's drain budget. The
   injected turn starts from the gateway's own context: its tool calls
   carry no `turn_origin`, even when the fork injected it. `timeout`
@@ -908,7 +907,7 @@ plugins:
       fork_tools: [read_file, search_files, web_search, web_extract, terminal]
 ```
 
-The grant is read from the plugin's own profile at request time and again
+The grant is read from the plugin's own agent at request time and again
 when the fork starts, so removing a name takes effect on the next fork, and a
 fork queued while the plugin is disabled, uninstalled or reloaded starts with
 neither its tools nor the grant. Only
@@ -934,7 +933,7 @@ lease on the calling session's live agent, taken when the command runs, on
 every surface (classic CLI, TUI, Desktop, messaging). It is redeemed exactly
 like the turn's token, by `ctx.side_question` or `ctx.fork_session`, with the
 same rules: one request, 60 seconds, void once the session's next turn starts,
-another profile's plugin cannot spend it. It is `None` before the session's
+another agent's plugin cannot spend it. It is `None` before the session's
 first turn and when no plugin holding `llm.side_question` or
 `llm.session_fork` is granted. It does not spend or replace the turn's own
 `post_llm_call` token.
@@ -1036,13 +1035,13 @@ the turn-scoped `pre_api_request` / `post_api_request`.
 
 ## Idle tasks (`ctx.register_idle_task`)
 
-Experimental, like `fork_session` (see the note [[Plugin LLM Access#Forking the session's own agent (ctx.fork_session)|above]]).
+Experimental, like `fork_session` (see the note [[Plugin LLM Access|above]]).
 `ctx.register_idle_task(name, fn, *, interval_hours, min_idle_hours=2, first_run="defer")` runs a
 session-less job of the plugin on the skill curator's idle schedule; the full rules are in
-[[Build a Hermes Plugin#Run a job when Hermes is idle (ctx.register_idle_task)|Run a job when Hermes is idle]].
+[[Build a Hermes Plugin|Run a job when Hermes is idle]].
 The contract a task's `fn` is written against:
 
-* `fn` runs on its own thread, in the profile that registered it. The host's poll (gateway
+* `fn` runs on its own thread, in the agent that registered it. The host's poll (gateway
   housekeeping, CLI/TUI startup, the `hermes serve` maintenance tick) starts it and returns at
   once; it never waits for the run and sets no time limit of its own.
 * Keep a run short: give it its own time limit, and work in small batches with a checkpoint in the

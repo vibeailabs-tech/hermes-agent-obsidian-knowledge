@@ -1,5 +1,5 @@
 ---
-title: Automate Anything with Cron
+title: "Automate Anything with Cron"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/automate-with-cron"
 aliases:
-  - automate-with-cron
+  - "automate-with-cron"
 description: "Real-world automation patterns using Hermes cron — monitoring, reports, pipelines, and multi-skill workflows"
 ---
 
 # Automate Anything with Cron
-
 
 The [[Tutorial - Daily Briefing Bot|daily briefing bot tutorial]] covers the basics. This guide goes further — five real-world automation patterns you can adapt for your own workflows.
 
@@ -253,12 +252,12 @@ The `--deliver` flag controls where results go:
 | `slack` | `--deliver slack` | Your Slack home channel |
 | Specific chat | `--deliver telegram:-1001234567890` | A specific Telegram group |
 | Threaded | `--deliver telegram:-1001234567890:17585` | A specific Telegram topic thread |
-| Bot Chat | `--deliver bot-chat` | Inject output into this profile's canonical Bot Chat — the bot reads it and responds |
-| Bot Chat (named) | `--deliver bot-chat:research` | Another local profile's Bot Chat |
+| Bot Chat | `--deliver bot-chat` | Inject output into this agent's canonical Bot Chat — the bot reads it and responds |
+| Bot Chat (named) | `--deliver bot-chat:research` | Another local agent's Bot Chat |
 
 ### Bot Chat delivery
 
-`bot-chat` targets deliver the job's output **into a profile's canonical "Bot
+`bot-chat` targets deliver the job's output **into an agent's canonical "Bot
 Chat" session as a real message** — the bot receives it like any other message,
 acts on anything that needs action, and responds in that chat. This is the
 target to use when you want a bot to *see and react to* scheduled output
@@ -266,9 +265,9 @@ instead of just having it archived in Run history.
 
 Things to know:
 
-- **Machine-local.** The profile must exist on the machine running the
+- **Machine-local.** The agent must exist on the machine running the
   scheduler (`hermes profile list`). Names are validated at create time;
-  profiles on other gateways/machines cannot be targeted.
+  agents on other gateways/machines cannot be targeted.
 - **Costs a bot turn.** Each delivery runs a full agent turn in the target
   bot's Bot Chat — budget accordingly for high-frequency jobs.
 - **Combinable.** `--deliver bot-chat,telegram` posts to the bot AND your

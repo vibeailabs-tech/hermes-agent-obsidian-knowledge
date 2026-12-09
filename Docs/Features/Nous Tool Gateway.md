@@ -1,5 +1,5 @@
 ---
-title: Nous Tool Gateway
+title: "Nous Tool Gateway"
 type: source
 tags:
   - hermes
@@ -7,19 +7,18 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway"
 aliases:
-  - tool-gateway
+  - "tool-gateway"
 description: "One subscription, every tool. Web search, image generation, TTS, and cloud browsers — all routed through Nous Portal with no extra API keys."
 ---
 
 # Nous Tool Gateway
-
 
 **One subscription. Every tool built in.**
 
 The Tool Gateway is included with every paid [Nous Portal](https://portal.nousresearch.com) subscription. It routes Hermes' tool calls — web search, image generation, text-to-speech, and cloud browser automation — through infrastructure Nous already runs, so you don't have to sign up with a web search vendor, FAL, OpenAI, Browser Use, or anyone else just to make your agent useful.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', margin: '1.5rem 0'}}>
-  <a href="https://portal.nousresearch.com/manage-subscription" style={{background: 'var(--ifm-color-primary)', color: 'white', padding: '0.75rem 1.5rem', borderRadius: '6px', textDecoration: 'none', fontWeight: 'bold'}}>Start or manage subscription →</a>
+  <a href="https://portal.nousresearch.com/manage-subscription" style={{background: 'var(--color-fd-primary)', color: 'white', padding: '0.75rem 1.5rem', borderRadius: '6px', textDecoration: 'none', fontWeight: 'bold'}}>Start or manage subscription →</a>
 </div>
 
 ## What's included
@@ -124,7 +123,7 @@ The **Nous Subscription** row has one model picker that lists every model once. 
 
 **Krea 3** (generates and edits existing images — up to 4 reference images, `thinking` and `resolution` controls), **Krea 2** (Medium, Large, Medium Turbo — up to 10 style-reference images, optional Enhance upscale) and the Nous Portal image models sit in that same picker rather than behind rows of their own. They need a paid subscription — the free tool pool funds the FAL models only. The Krea-via-FAL ids (`fal-ai/krea/v2/...`) stay on the direct FAL.ai row. If the Krea gateway refuses a request before starting a job (unreachable, or 429 after the gateway's own retries), Hermes reruns it on the FAL default model and the result says so in `fallback_from`; set `image_gen.krea.fallback_to_fal: false` to turn that off. Requests with source images never fall back.
 
-Model ids, speeds, and prices live on the [[Image Generation#Supported Models]] page. The set evolves — `hermes tools` → Image Generation shows the current live list.
+Model ids, speeds, and prices live on the [[Image Generation#Supported Models|Image Generation]] page. The set evolves — `hermes tools` → Image Generation shows the current live list.
 
 ## Multiple connector accounts
 
@@ -145,7 +144,7 @@ Manage accounts in any of these places:
 
 - The desktop app's **Connectors** page.
 - The TUI: `/connectors` (see [[Slash Commands Reference#Tools & Skills|Slash Commands]]).
-- The CLI: `hermes connectors` (see [[CLI Commands Reference#hermes connectors|CLI Commands]]).
+- The CLI: `hermes connectors` (see [[CLI Commands Reference#`hermes connectors`|CLI Commands]]).
 - [Nous Portal](https://portal.nousresearch.com).
 
 ---

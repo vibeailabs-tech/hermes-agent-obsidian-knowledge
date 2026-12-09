@@ -1,5 +1,5 @@
 ---
-title: Which File Does What?
+title: "Which File Does What?"
 type: source
 tags:
   - hermes
@@ -7,13 +7,12 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/which-file-does-what"
 aliases:
-  - Which File Does What?
-  - which-file-does-what
+  - "which-file-does-what"
+  - "Which File Does What?"
 description: "SOUL.md vs USER.md vs MEMORY.md vs AGENTS.md — a one-page map of the agent's files, who writes each one, and when the agent actually sees them"
 ---
 
 # Which File Does What?
-
 
 "I told my agent something and it forgot." "Which file is my agent's brain?" "I edited SOUL.md — why doesn't it know my name?" These questions all come down to the same thing: Hermes Agent is shaped by several markdown files, and each one has a different job. This page maps them all in one place. For depth on any of them, follow the links to [[Persistent Memory]], [[Personality & SOUL.md]], and [[Context Files]].
 
@@ -39,17 +38,17 @@ A useful shorthand:
 
 ## "Why did it forget what I just said?"
 
-Memory (MEMORY.md and USER.md) is injected into the system prompt as a **frozen snapshot** captured once at session start — when the agent saves something mid-session, the change is persisted to disk immediately but won't appear in the system prompt until the next session starts. This is intentional: it preserves the LLM's prefix cache for performance, and tool responses always show the live state, so nothing is lost — start a new session and the updated memory is there. Full details in [[Persistent Memory#How Memory Appears in the System Prompt|How Memory Appears in the System Prompt]].
+Memory (MEMORY.md and USER.md) is injected into the system prompt as a **frozen snapshot** captured once at session start — when the agent saves something mid-session, the change is persisted to disk immediately but won't appear in the system prompt until the next session starts. This is intentional: it preserves the LLM's prefix cache for performance, and tool responses always show the live state, so nothing is lost — start a new session and the updated memory is there. Full details in [[Persistent Memory#How Memory Appears in the System Prompt]].
 
 ## Common Mix-Ups
 
 ### "I put facts about myself in SOUL.md, but USER.md stayed empty"
 
-`SOUL.md` and `USER.md` are separate systems that never feed each other. `SOUL.md` is a personality file **you** edit directly — it shapes tone and identity, and its content is injected verbatim as slot #1 of the prompt. `USER.md` is part of persistent memory and is written by **the agent** through the `memory` tool. If you want facts about yourself in USER.md, tell the agent ("remember that I prefer concise answers") and it saves them — editing SOUL.md won't populate memory, and memory entries won't change the persona. Use SOUL.md for durable voice and personality guidance; leave preferences and profile facts to memory. See [[Personality & SOUL.md#What should go in SOUL.md?|What should go in SOUL.md?]] and [[Persistent Memory#Two Targets Explained|Two Targets Explained]].
+`SOUL.md` and `USER.md` are separate systems that never feed each other. `SOUL.md` is a personality file **you** edit directly — it shapes tone and identity, and its content is injected verbatim as slot #1 of the prompt. `USER.md` is part of persistent memory and is written by **the agent** through the `memory` tool. If you want facts about yourself in USER.md, tell the agent ("remember that I prefer concise answers") and it saves them — editing SOUL.md won't populate memory, and memory entries won't change the persona. Use SOUL.md for durable voice and personality guidance; leave preferences and profile facts to memory. See [[Personality & SOUL.md#What should go in SOUL.md?]] and [[Persistent Memory#Two Targets Explained]].
 
 ### "I told it my name mid-session and it acted like it never heard it"
 
-If the agent saved your name to memory, the save worked — check with the `memory` tool's responses or `hermes journey list`. What you're seeing is the frozen-snapshot rule above: the system prompt doesn't refresh mid-session, so the *injected* memory block still shows the session-start state. The agent can still use what you told it within the current conversation (it's in the context), and the saved entry will be in the system prompt from the next session onward. The same applies to edits you make to `SOUL.md` or `AGENTS.md` while a session is running: context is assembled at session start, so restart the session to pick up changes. For long-running gateway conversations you do not want to reset, `hermes sessions refresh-prompts` makes them adopt the updated files on their next turn while keeping the history (see [[Sessions#Refresh Prompts After a Profile Update|Refresh Prompts After a Profile Update]]).
+If the agent saved your name to memory, the save worked — check with the `memory` tool's responses or `hermes journey list`. What you're seeing is the frozen-snapshot rule above: the system prompt doesn't refresh mid-session, so the *injected* memory block still shows the session-start state. The agent can still use what you told it within the current conversation (it's in the context), and the saved entry will be in the system prompt from the next session onward. The same applies to edits you make to `SOUL.md` or `AGENTS.md` while a session is running: context is assembled at session start, so restart the session to pick up changes. For long-running gateway conversations you do not want to reset, `hermes sessions refresh-prompts` makes them adopt the updated files on their next turn while keeping the history (see [[Sessions#Refresh Prompts After an Agent Update]]).
 
 > [!tip] Quick decision guide
 > - Want to change how the agent **talks**? Edit `~/.hermes/SOUL.md` — [[Personality & SOUL.md]].

@@ -26,6 +26,6 @@ Mỗi file markdown một việc. Nhầm file là lý do agent "quên" hoặc kh
 
 Chỉ một loại file dự án được nạp trong một phiên. Thứ tự: `.hermes.md`, rồi `AGENTS.md`, rồi `CLAUDE.md`, rồi `.cursorrules`. `SOUL.md` luôn nạp riêng, không nằm trong chuỗi đó.
 
-Fact lưu giữa phiên có trên đĩa ngay, nhưng chưa vào prompt cho đến phiên sau. Đó là snapshot đóng băng, để giữ prefix cache. Chi tiết: [[Persistent Memory]].
+Fact lưu giữa phiên có trên đĩa ngay, nhưng chưa vào prompt cho đến phiên sau. Đó là snapshot đóng băng, để giữ prefix cache. Phiên gateway đang mở có thể nhận file mới ở lượt kế tiếp bằng `hermes sessions refresh-prompts`, không cần phiên mới. Chi tiết: [[Persistent Memory]] và [[Sessions#Refresh Prompts After an Agent Update]].
 
 Đừng bỏ fact về bạn vào `SOUL.md`. `SOUL.md` là agent là ai. `USER.md` là bạn là ai. Xem [[Personality & SOUL.md]] và [[Use SOUL.md with Hermes]].

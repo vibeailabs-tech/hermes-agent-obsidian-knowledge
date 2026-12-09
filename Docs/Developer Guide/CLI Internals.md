@@ -1,5 +1,5 @@
 ---
-title: CLI Internals
+title: "CLI Internals"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/cli-internals"
 aliases:
-  - cli-internals
+  - "cli-internals"
 description: "How hermes_cli is shaped: slash dispatch, config loaders, the skin engine, the transactional update pipeline, and process-identity rules"
 ---
 
 # CLI Internals
-
 
 Companion to `hermes_cli/AGENTS.md` (the rules) — this page holds the longer explanations.
 
@@ -25,14 +24,14 @@ Fleet-update campaign #91277 (Aug 2026). A PR that weakens a stage must answer f
 it guards. `plan → snapshot → apply → restart-per-kind → verify → report`
 
 - **Plan** (`update_inventory.py`, `hermes update --plan`): read-only inventory — install kind, all
-  profiles, every live gateway with supervisor + running code version. Deployment kinds are
+  agents, every live gateway with supervisor + running code version. Deployment kinds are
   first-class: `git` updates in place; `docker`/`nix`/`apt` are NOT in-place-updatable and the
   updater reports the correct external command instead of fighting the deployment model.
-- **Snapshot** (`backup.py`): pre-update quick snapshot for EVERY profile (the code swap + fleet
+- **Snapshot** (`backup.py`): pre-update quick snapshot for EVERY agent (the code swap + fleet
   restart touch all of them), each into its own `state-snapshots/`, identical file set, 1 GiB
   per-file cap, keep=1. **Never add a partial/tiered snapshot set** — mixed coverage creates
   torn-restore states across schema generations. Quick snapshots are FILE-LOSS RECOVERY (the
-  per-profile cron-jobs safety net restores from them), NOT code-rollback insurance; `--backup`
+  per-agent cron-jobs safety net restores from them), NOT code-rollback insurance; `--backup`
   full mode owns rollback.
 - **Apply**: git pull, or the Windows ZIP fallback — which fires ONLY when git itself failed
   (`_should_zip_fallback_on_update_error`, argv-classified; a dependency-install failure must never
@@ -51,7 +50,7 @@ it guards. `plan → snapshot → apply → restart-per-kind → verify → repo
 - **Restart-per-kind**: systemd and launchd restarts are FLEET-WIDE within the updating install (every
   `hermes-gateway*` unit / `ai.hermes.gateway*` LaunchAgent whose home is the updating root or one of its
   `profiles/<name>`), drain-first (SIGUSR1), with per-unit/per-label failure isolation. Restarting only the
-  invoking profile's service leaves siblings on stale `sys.modules` until they crash — the largest dupe-PR
+  invoking agent's service leaves siblings on stale `sys.modules` until they crash — the largest dupe-PR
   cluster in the repo's history came from that bug. The fleet is bounded by HOME, not by namespace:
   `hermes_cli/update_fleet_scope.py` judges every unit/label/process by the home it actually runs on
   (live environ, unit `Environment=`, plist `HERMES_HOME`), and a runtime of another `HERMES_HOME` on the
@@ -74,7 +73,7 @@ it guards. `plan → snapshot → apply → restart-per-kind → verify → repo
   receipt is `partial` with a `user_action`, since nothing retries what only the user can re-apply
   (#122557).
 - **Report**: every run writes a machine-readable receipt to the ROOT home's
-  `logs/update_receipts/` (never a sticky profile's; `update.log` likewise) — `latest-update.json` pointer (`latest.json` also names PM syncs);
+  `logs/update_receipts/` (never a sticky agent's; `update.log` likewise) — `latest-update.json` pointer (`latest.json` also names PM syncs);
   steps, skips WITH reasons, restart outcome, plan, fleet snapshot, `followups`. The receipt is on
   disk as `outcome: "running"` from the start and refreshed at each stage boundary; the next
   update marks a `running` record whose processes are gone `interrupted` and says so. Readers
@@ -87,7 +86,7 @@ it guards. `plan → snapshot → apply → restart-per-kind → verify → repo
   this owner; never reload or purge modules to continue in the old interpreter. The parent keeps
   the lock, waits, and accepts only a correlated terminal result. `cmd_update` still finalizes
   early failures and missing/killed-child outcomes; PM refusal data survives the handoff.
-  See `website/docs/developer-guide/source-update-completion.md`. A begun-but-unwritten receipt is a bug.
+  See `apps/docs/content/en/developer-guide/source-update-completion.md`. A begun-but-unwritten receipt is a bug.
 - **Nothing runs pulled code in the pre-pull interpreter.** This tree finishes updates through
   `update_completion.run_completion` / `_update_takeover.py`.
   `hermes_cli/update_handoff.py` and `hermes_cli/update_serve_obligations.py` are the
@@ -101,7 +100,7 @@ Process-scan coordination between updater, serve/dashboard, and gateway is being
 gateway-owned control socket (#92091); scans are the fallback layer for old/crashed processes — read
 #92091 before adding any heuristic. Process identity rules (never argv substrings; canonical
 matchers; parser-derived flag sets; never blanket-exclude gateway ancestors, #87594): root
-`AGENTS.md` and `website/docs/developer-guide/cli-internals.md`.
+`AGENTS.md` and `apps/docs/content/en/developer-guide/cli-internals.md`.
 
 The systemd blunt-restart fallback waits for the unit's `TimeoutStopUSec` plus
 `TimeoutStartUSec`, with 15 seconds of client-side slack. It reads the target unit
@@ -169,21 +168,21 @@ answers once the record's `updated_at` changes). Two halves:
 - `note_replacement` runs at the two lowest write seams (`auth._store_provider_state` and
   `auth_nous._write_shared_nous_state`) under the caller's auth-store locks and only writes a pending
   record. Records live in `guest_handoff.json` beside the shared Nous store, keyed by a hash of the
-  `anon_` credential, so profiles sharing one free-tier identity share one record and one claim.
+  `anon_` credential, so agents sharing one free-tier identity share one record and one claim.
 - Only a sign-in changes which identity the shared store holds. Every `_write_shared_nous_state`
   caller declares `renewal`: a token refresh (`renewal=True`) never replaces another identity there
   (identity = the guest's `anon_` credential, or the account's JWT `sub`), so a refresh of one
-  profile's account never replaces a guest another profile minted. That refresh is kept beside the
-  held identity under `renewal`, where sibling profiles on the same account read their next
+  agent's account never replaces a guest another agent minted. That refresh is kept beside the
+  held identity under `renewal`, where sibling agents on the same account read their next
   single-use refresh token.
-- `drain` makes one attempt per due record of this profile and returns what each did. It sends a
+- `drain` makes one attempt per due record of this agent and returns what each did. It sends a
   request, so it runs only outside the auth-store locks: every sign-in surface calls it right after
   its save (`run_sign_in` after its `persist_guard` is released), and so do a free-tier reconcile,
   `hermes auth status` and `hermes auth upgrade`. It only moves apps; config completion
   (`settle_after_upgrade`) stays with the sign-in that saved the account.
 - A move a transient error left retrying is finished by a retry worker that every long-lived Nous
   process starts (`start_nous_auth_keepalive` starts it, guest or not); each tick drains the
-  process's own profile.
+  process's own agent.
 - Each attempt is counted and the record leased (not due for about 30 s) in one locked write before
   the request leaves, so a lost answer still counts and two runs never send the same record.
 
@@ -233,18 +232,18 @@ User skins are `~/.hermes/skins/<name>.yaml` with the same keys, activated with 
 `display.skin: <name>`; the full YAML template is in the
 [[Skins & Themes]] user guide.
 
-## Profiles: multi-instance support
+## Agents: multi-instance support
 
-Hermes supports profiles — fully isolated instances, each with its own `HERMES_HOME` (config, API
-keys, memory, sessions, skills, gateway). For single-profile commands (`hermes -p x <cmd>`),
+Hermes supports agents — fully isolated instances, each with its own `HERMES_HOME` (config, API
+keys, memory, sessions, skills, gateway). For single-agent commands (`hermes -p x <cmd>`),
 `_apply_profile_override()` in `hermes_cli/main.py` sets `HERMES_HOME` before any module imports, so
-every `get_hermes_home()` reference scopes to the active profile. The multiplex gateway and the
-Desktop/dashboard `serve` backend serve several profiles from one process instead: the active
-profile is a contextvar override bound per activity, `os.environ["HERMES_HOME"]` stays the launch
-profile's, and a module-level constant derived from the home freezes to that launch profile (see
-[[Gateway Internals#Multiplexed profiles|Gateway Internals § Multiplexed profiles]]). Profile
+every `get_hermes_home()` reference scopes to the active agent. The multiplex gateway and the
+Desktop/dashboard `serve` backend serve several agents from one process instead: the active
+agent is a contextvar override bound per activity, `os.environ["HERMES_HOME"]` stays the launch
+agent's, and a module-level constant derived from the home freezes to that launch agent (see
+[[Gateway Internals|Gateway Internals § Multiplexed agents]]). Agent
 operations are HOME-anchored (`_get_profiles_root()` returns
 `Path.home() / ".hermes" / "profiles"`, not `get_hermes_home() / "profiles"`) so
-`hermes -p coder profile list` sees all profiles regardless of which one is active — intentional.
-Profile-safe coding rules are in the root `AGENTS.md`; multiplex secret-scope rules in
+`hermes -p coder profile list` sees all agents regardless of which one is active — intentional.
+Agent-safe coding rules are in the root `AGENTS.md`; multiplex secret-scope rules in
 `gateway/AGENTS.md`.

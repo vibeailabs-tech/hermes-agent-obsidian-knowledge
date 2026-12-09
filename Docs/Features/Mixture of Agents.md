@@ -1,5 +1,5 @@
 ---
-title: Mixture of Agents
+title: "Mixture of Agents"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/mixture-of-agents"
 aliases:
-  - mixture-of-agents
-description: Create named MoA presets that appear as selectable models under the Mixture of Agents provider
+  - "mixture-of-agents"
+description: "Create named MoA presets that appear as selectable models under the Mixture of Agents provider"
 ---
 
 # Mixture of Agents
-
 
 Mixture of Agents is a virtual model provider. Each named MoA preset appears as a selectable model under the `moa` provider.
 

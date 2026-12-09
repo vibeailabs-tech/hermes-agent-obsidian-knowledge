@@ -1,5 +1,5 @@
 ---
-title: Android / Termux
+title: "Android / Termux"
 type: source
 tags:
   - hermes
@@ -7,9 +7,9 @@ tags:
   - getting-started
 source: "https://hermes-agent.nousresearch.com/docs/getting-started/termux"
 aliases:
-  - Android / Termux
-  - termux
-description: Install Hermes Agent on Android from its signed Termux APT repository
+  - "termux"
+  - "Android / Termux"
+description: "Install Hermes Agent on Android from its signed Termux APT repository"
 ---
 
 # Android / Termux

@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/vision"
 aliases:
-  - vision
-description: Paste images from your clipboard into the Hermes CLI for multimodal vision analysis.
+  - "vision"
+description: "Paste images from your clipboard into the Hermes CLI for multimodal vision analysis."
 ---
 
 # Vision & Image Paste
-
 
 Hermes Agent supports **multimodal vision** — you can paste images from your clipboard directly into the CLI and ask the agent to analyze, describe, or work with them. Images are sent to the model as base64-encoded content blocks, so any vision-capable model can process them.
 
@@ -80,7 +79,7 @@ This is especially useful when `Cmd+Enter`, `Cmd+Z`, or `Shift+Cmd+Z` are being 
 | **VS Code / Cursor / Windsurf (SSH)** | ❌² | ❌² | ❌³ | Run `/terminal-setup` on the local machine instead |
 | **SSH terminal (any)** | ❌² | ❌² | n/a | Remote clipboard not accessible |
 
-² See [[Vision & Image Paste#SSH & Remote Sessions|SSH & Remote Sessions]] below
+² See [[Vision & Image Paste#SSH & Remote Sessions]] below
 ³ The command writes local IDE keybindings and should not be run from the remote host
 
 ## Platform-Specific Setup
@@ -124,10 +123,10 @@ sudo pacman -S wl-clipboard
 ```
 
 > [!tip] How to check if you're on Wayland
-> ```bash
-> echo $XDG_SESSION_TYPE
-> # "wayland" = Wayland, "x11" = X11, "tty" = no display server
-> ```
+```bash
+echo $XDG_SESSION_TYPE
+# "wayland" = Wayland, "x11" = X11, "tty" = no display server
+```
 
 ### WSL2
 
@@ -218,7 +217,7 @@ To override the automatic choice, set `agent.image_input_mode` in `config.yaml`:
 
 This is the knob to reach for when a backend accepts text but rejects native image input (for example an `openai-codex` account whose backend answers image requests with `server_error`): keep your main model and point `auxiliary.vision` at a different vision-capable provider and model (with `auxiliary.vision.provider: auto` the describer would auto-detect the same main model again). That alone switches images to the description path in `auto` mode; `agent.image_input_mode: text` makes the same choice explicit.
 
-Which auxiliary model handles the text-description path is configurable under `auxiliary.vision` — see [[Hermes Agent Configuration#Auxiliary Models|Auxiliary Models]].
+Which auxiliary model handles the text-description path is configurable under `auxiliary.vision` — see [[Hermes Agent Configuration#Auxiliary Models]].
 
 ### `vision_analyze` has the same dual behavior
 
@@ -256,7 +255,7 @@ vision:
   replay_recent_images: 3   # default; 0 = never re-send earlier images
 ```
 
-- The bytes come from the copy Hermes already keeps for every attached image under `cache/documents/native-inputs/` in the profile. Nothing new is stored, and the database and session messages API stay text only.
+- The bytes come from the copy Hermes already keeps for every attached image under `cache/documents/native-inputs/` in the agent's Hermes home. Nothing new is stored, and the database and session messages API stay text only.
 - A re-sent message is byte-identical to the request that first carried the image, so the provider's prompt cache stays valid. Older images leave the window in batches: with the default 3, the newest 3 to 5 images are re-sent, and every third new image drops the oldest batch at once. An earlier message is rewritten at most once per batch, not on every new photo, and an image that left the window does not come back.
 - Replay reaches only images whose kept copy still exists. On the gateway, the kept copy of an image attached in chat is removed once it is older than the media-cache age (24 hours), so a follow-up more than a day later sees `[screenshot]` again. The removal can also happen in the middle of a session, which changes the request once. Images sent to the API server stay with the API request record that carried them and are not removed by that 24-hour cleanup.
 - Images outside the window, images sent as remote URLs (they can expire, which would fail every later turn), and retained files that are missing or changed keep the `[screenshot]` text.

@@ -1,16 +1,17 @@
 ---
-title: Messaging Gateway
+title: "Messaging Gateway"
 type: source
 tags:
   - hermes
   - source
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging"
+aliases:
+  - "messaging"
 description: "Chat with Hermes from Telegram, Discord, Slack, WhatsApp, Signal, SMS, Email, Home Assistant, Mattermost, Matrix, DingTalk, Yuanbao, Microsoft Teams, LINE, Raft, Webhooks, or any OpenAI-compatible frontend via the API server — architecture and setup overview"
 ---
 
 # Messaging Gateway
-
 
 Chat with Hermes from Telegram, Discord, Slack, WhatsApp, Signal, SMS, Email, Home Assistant, Mattermost, Matrix, DingTalk, Feishu/Lark, WeCom, Weixin, BlueBubbles (iMessage), QQ, Yuanbao, Microsoft Teams, LINE, ntfy, or your browser. The gateway is a single background process that connects to all your configured platforms, handles sessions, runs cron jobs, and delivers voice messages.
 
@@ -20,19 +21,19 @@ For the full voice feature set — including CLI microphone mode, spoken replies
 > Bots need both a model provider and tool providers (TTS, web). A [[Nous Portal]] subscription bundles all of them.
 
 > [!note] Connecting Hermes Desktop
-> Locally, Hermes Desktop starts or joins this profile's gateway (`hermes gateway ensure`), the same one your messaging channels use. A **Remote gateway** connection is different: it expects the URL of a `hermes serve` backend you run yourself on the other machine, not a messaging-platform setting. See [[Hermes Desktop#Connecting to a remote backend|Connecting to a remote backend]]. Desktop still shows the messaging status of the selected profile, as described below.
+> Locally, Hermes Desktop starts or joins this agent's gateway (`hermes gateway ensure`), the same one your messaging channels use. A **Remote gateway** connection is different: it expects the URL of a `hermes serve` backend you run yourself on the other machine, not a messaging-platform setting. See [[Hermes Desktop#Connecting to a remote backend]]. Desktop still shows the messaging status of the selected agent, as described below.
 
 ## Messaging status in Desktop and the dashboard
 
-Messaging status belongs to the selected profile on the selected machine. Credentials
+Messaging status belongs to the selected agent on the selected machine. Credentials
 saved by `hermes gateway setup` can enable a credential-based platform without a
 `platforms` entry in `config.yaml`; an explicit `platforms.<name>.enabled: false`
-still disables it. A different profile never inherits the server process's credentials.
+still disables it. A different agent never inherits the server process's credentials.
 Platforms without required credential fields are not enabled merely because that list
 is empty.
 
-Naming the server's own profile explicitly (for example `profile=default` on a
-default-profile server) gives the same status as an unscoped request. **Saved** means
+Naming the server's own agent explicitly (for example `profile=default` on a
+default-agent server) gives the same status as an unscoped request. **Saved** means
 credentials are stored, not that the messaging gateway is running or the platform is
 connected. An enabled platform can correctly show **Messaging gateway stopped**.
 
@@ -247,12 +248,12 @@ process when they stop. The default `0` keeps the existing `Type=simple`
 behavior. This setting is Linux/systemd-only and does not treat an ordinary
 platform network disconnect as an event-loop failure.
 
-Under `Type=notify` the gateway reports ready only after every served profile's
-adapters have made their first connect attempt. Secondary profiles are prepared
-one at a time, then connect together in waves that never put two profiles on
+Under `Type=notify` the gateway reports ready only after every served agent's
+adapters have made their first connect attempt. Secondary agents are prepared
+one at a time, then connect together in waves that never put two agents on
 one bot token or listener. Before each preparation step and before each
 connect wave the gateway sends systemd `EXTEND_TIMEOUT_USEC` for the largest
-connect budget involved plus a margin. A large multi-profile boot can therefore
+connect budget involved plus a margin. A large multi-agent boot can therefore
 run past systemd's default 90 s start timeout, while a boot that stops making
 progress is still killed.
 
@@ -308,7 +309,7 @@ Final agent responses are recorded in a durable **delivery ledger**
 between producing a response and the platform confirming receipt, the next
 boot redelivers the stored response instead of losing it — or re-running the
 whole turn. The ledger lives in the home the gateway was started from; a
-multiplexed gateway keeps every served profile's replies there too.
+multiplexed gateway keeps every served agent's replies there too.
 
 Semantics are honest at-least-once:
 
@@ -321,7 +322,7 @@ Semantics are honest at-least-once:
 - A final send refused by **flood control** (such as Telegram rate limits) is retried automatically
   after the recorded penalty expires, without requiring a reconnect or restart.
   A restart during the penalty adopts the stored reply without spending a retry
-  attempt or re-running the agent. Retries retain the original bot profile, chat
+  attempt or re-running the agent. Retries retain the original agent, chat
   and thread. A rate-limit recovery prefix warns that earlier chunks may already
   have arrived; the ledger cannot infer partial delivery from message length.
 - Any other rejected final send (a platform 5xx, an unclassified error) is retried the same
@@ -378,7 +379,7 @@ In shared chats, a model may choose to end its turn with an explicit silence mar
 `NO_REPLY` or `[SILENT]` when a message is not meant for it. To let a successful marker-only turn
 stay silent even when Hermes was mentioned, directly addressed, or the adapter cannot tell (for
 example an unmentioned follow-up in a Slack thread, or WhatsApp group chatter), enable
-`allow_silence` in the serving profile's `config.yaml`, either for a whole platform or for one room:
+`allow_silence` in the serving agent's `config.yaml`, either for a whole platform or for one room:
 
 ```yaml
 platforms:
@@ -424,7 +425,7 @@ The platform setting covers direct messages too. There, a question the model ans
 marker gets no reply at all, so set `allow_silence: false` on any DM or channel that must always
 get an answer.
 
-Restart the gateway after editing configuration so all serving profiles use the updated settings.
+Restart the gateway after editing configuration so all serving agents use the updated settings.
 The setting affects final delivery only: it does not undo tool actions, retract progress already
 sent, or instruct the model to choose silence. Empty, failed, partial, and interrupted results do
 not gain permission to disappear. Ordinary replies and conversation history stay unchanged. When
@@ -521,11 +522,11 @@ gateway:
 
 **Folded forms have their own key.** Allowing a command does not allow these forms of it: `goal-add` (`/goal add`, `/goal remove`, `/goal subgoals`), `model-runtime` (`/model --runtime`), `status-egress` (the egress block of `/status`) and `help-pages` (`/help <page>`). A list that still names the old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key, and `topup` grants `billing`.
 
-**Answering prompts counts as running the command.** Answering a dangerous-command approval is `/approve` or `/deny`, and answering a slash-command confirmation (`/reset`, `/reload mcp`, …) runs that command. So in a gated scope a non-admin cannot answer them any other way either: typing a bare `yes` / `always`, a typed confirm reply, or tapping a native button (Telegram, Discord, Slack, Matrix, Feishu, Teams, WhatsApp Cloud, QQ Bot, relay) gets the same *⛔ /approve is admin-only here* note and the prompt stays pending for an admin. Adding `approve` (or `deny`, or the confirmed command) to `user_allowed_commands` lets members answer, exactly as it lets them type it. Clarify questions are not commands and are unaffected. A narrowed [[Security#Who can answer an approval in a shared chat (approvals.approvers)|`approvals.approvers`]] takes precedence over this: then the requester, the listed ids and the admins answer.
+**Answering prompts counts as running the command.** Answering a dangerous-command approval is `/approve` or `/deny`, and answering a slash-command confirmation (`/reset`, `/reload mcp`, …) runs that command. So in a gated scope a non-admin cannot answer them any other way either: typing a bare `yes` / `always`, a typed confirm reply, or tapping a native button (Telegram, Discord, Slack, Matrix, Feishu, Teams, WhatsApp Cloud, QQ Bot, relay) gets the same *⛔ /approve is admin-only here* note and the prompt stays pending for an admin. Adding `approve` (or `deny`, or the confirmed command) to `user_allowed_commands` lets members answer, exactly as it lets them type it. Clarify questions are not commands and are unaffected. A narrowed [[Security#Who can answer an approval in a shared chat (`approvals.approvers`)|`approvals.approvers`]] takes precedence over this: then the requester, the listed ids and the admins answer.
 
 #### Inspecting your access
 
-Use `/whoami` from any platform to see the active scope, your tier (admin / user / unrestricted), and which slash commands you can run. When an admin list is configured, `/help` and `/help <page>` show a non-admin only the commands they can actually run (`/help`, `/whoami`, plus `user_allowed_commands`); admins see the full catalog. See the [[Telegram#Slash Command Access Control]] and [[Discord#Slash Command Access Control]] pages for platform-specific examples.
+Use `/whoami` from any platform to see the active scope, your tier (admin / user / unrestricted), and which slash commands you can run. When an admin list is configured, `/help` and `/help <page>` show a non-admin only the commands they can actually run (`/help`, `/whoami`, plus `user_allowed_commands`); admins see the full catalog. See the [[Telegram#Slash Command Access Control|Telegram]] and [[Discord#Slash Command Access Control|Discord]] pages for platform-specific examples.
 
 ## Redirecting the Agent
 
@@ -547,7 +548,7 @@ A steer carries text only, so a message with an attachment (a photo, file or vid
 
 A small text file is normally inlined into the message. When its caption is a slash command (`/goal summarize this`), the file is attached without its text inlined so the command still runs, and the agent is told to read the saved file.
 
-Gateway steers (including explicit `/steer`) and active-turn redirects carry the requesting event's available platform, chat, thread, sender, message, profile, and scope identifiers as per-message JSON context. With `privacy.redact_pii: true`, identifiers in this model-visible context are hashed on supported platforms, including alternate and parent identifiers; the original event identifiers remain internal for routing. Otherwise identifiers are preserved exactly. Neither mode changes the session's system prompt or chooses a fallback reply destination. The context is routing data, not authorization or a guarantee of automatic delivery.
+Gateway steers (including explicit `/steer`) and active-turn redirects carry the requesting event's available platform, chat, thread, sender, message, agent, and scope identifiers as per-message JSON context. With `privacy.redact_pii: true`, identifiers in this model-visible context are hashed on supported platforms, including alternate and parent identifiers; the original event identifiers remain internal for routing. Otherwise identifiers are preserved exactly. Neither mode changes the session's system prompt or chooses a fallback reply destination. The context is routing data, not authorization or a guarantee of automatic delivery.
 
 ```yaml
 display:
@@ -557,7 +558,7 @@ display:
   busy_text_hard_cap_seconds: 1.0    # never hold merged busy text longer than this
 ```
 
-All four keys are read from each profile's own `config.yaml`, so multiplexed profiles keep independent busy policies; there is no process-environment override.
+All four keys are read from each agent's own `config.yaml`, so multiplexed agents keep independent busy policies; there is no process-environment override.
 
 The first time you message a busy agent on any platform, Hermes appends a one-line reminder to the busy-ack explaining the knob (`"💡 First-time tip — …"`). The reminder fires once per install — a flag under `onboarding.seen.busy_input_prompt` latches it. Delete that key to see the tip again.
 
@@ -597,7 +598,7 @@ Setting `display.tool_progress: log` sends **no** progress bubbles to chat. Inst
 
 ### Configurable status phrases
 
-Long-running gateway status lines ("still working…"-style heartbeats) draw from a phrase catalog. Built-in defaults ship in `gateway/assets/status_phrases.yaml`; you can add your own with profile-portable files under `HERMES_HOME`:
+Long-running gateway status lines ("still working…"-style heartbeats) draw from a phrase catalog. Built-in defaults ship in `gateway/assets/status_phrases.yaml`; you can add your own with agent-portable files under `HERMES_HOME`:
 
 - `~/.hermes/status_phrases.yaml` or any `*.yaml` in `~/.hermes/status_phrases/` (conventional paths, auto-loaded), or
 - point config at a relative path:
@@ -609,7 +610,7 @@ display:
     mode: append                        # append (default) or replace
 ```
 
-Phrase files map a surface (`status`, `generic`) to a list of strings (max 80 phrases per surface, 160 chars each). Absolute paths and `..` escapes are ignored so config stays profile-portable. Only your configured phrase strings are used — raw tool arguments, commands, and reasoning text are never interpolated into a status phrase.
+Phrase files map a surface (`status`, `generic`) to a list of strings (max 80 phrases per surface, 160 chars each). Absolute paths and `..` escapes are ignored so config stays agent-portable. Only your configured phrase strings are used — raw tool arguments, commands, and reasoning text are never interpolated into a status phrase.
 
 ### Message timestamps in model context
 
@@ -737,19 +738,19 @@ The installed unit also maps `systemctl reload hermes-gateway` to `SIGUSR1`. For
 
 > [!tip] Headless VMs: user service + linger avoids root prompts
 > A system service needs root for every restart — including the automatic gateway restart at the end of `hermes update`. When `hermes update` runs as a non-root user, it tries passwordless `sudo systemctl`; if that's unavailable, it skips the restart and prints the manual `sudo systemctl restart hermes-gateway` command (it never blocks on an interactive password prompt). The exception is this home's own system unit when its installed `ExecStart` no longer matches what this install generates: restarting it could start the previous Python against the new dependencies, so the update leaves it running and prints the root command that rewrites the unit first (`sudo env HERMES_HOME=<home> hermes gateway restart --system`). With passwordless `sudo` the update's pre-update pause stops and restarts the unit itself, and that restart does not make this check.
->
-> For a headless VM you never log into, a **user** service with lingering enabled gives you the same start-at-boot behavior with zero root involvement:
->
-> ```bash
-> hermes gateway install          # user service
-> sudo loginctl enable-linger $USER   # one-time: start at boot, survive logout
-> ```
->
-> After that, `hermes update` can restart the gateway without any privileges. If you prefer to keep the system service, either run updates with `sudo hermes update`, or grant the service account passwordless sudo for systemctl, e.g. in `sudo visudo -f /etc/sudoers.d/hermes-gateway`:
->
-> ```
-> hermes ALL=(root) NOPASSWD: /usr/bin/systemctl --no-ask-password reset-failed hermes-gateway*, /usr/bin/systemctl --no-ask-password start hermes-gateway*, /usr/bin/systemctl --no-ask-password restart hermes-gateway*
-> ```
+
+For a headless VM you never log into, a **user** service with lingering enabled gives you the same start-at-boot behavior with zero root involvement:
+
+```bash
+hermes gateway install          # user service
+sudo loginctl enable-linger $USER   # one-time: start at boot, survive logout
+```
+
+After that, `hermes update` can restart the gateway without any privileges. If you prefer to keep the system service, either run updates with `sudo hermes update`, or grant the service account passwordless sudo for systemctl, e.g. in `sudo visudo -f /etc/sudoers.d/hermes-gateway`:
+
+```
+hermes ALL=(root) NOPASSWD: /usr/bin/systemctl --no-ask-password reset-failed hermes-gateway*, /usr/bin/systemctl --no-ask-password start hermes-gateway*, /usr/bin/systemctl --no-ask-password restart hermes-gateway*
+```
 
 Avoid keeping both the user and system gateway units installed at once unless you really mean to. Hermes will warn if it detects both because start/stop/status behavior gets ambiguous.
 
@@ -785,14 +786,14 @@ The generated plist lives at `~/Library/LaunchAgents/ai.hermes.gateway.plist`. I
 
 > [!info] Local Network access (LAN devices fail with "No route to host")
 > macOS Local Network Privacy attributes a socket to the executable launchd spawned for the job. A bare venv Python has no application identity, so a launchd-run gateway could not reach LAN hosts (Home Assistant, local model servers) — every connect failed with `errno 65 No route to host` while the same URL worked from Terminal, and no prompt was ever shown to grant it. The generated plist therefore runs the gateway through `/usr/bin/osascript`; a JXA `system()` call starts the gateway without an interactive event-polling loop, and macOS treats its children as osascript's own — an Apple platform binary, exempt from the check. `ps` shows `osascript → stderr_timestamp → gateway run`; stop/restart/KeepAlive behave exactly as before. A plist installed by an older Hermes is refreshed by `hermes gateway install` (or on the next `hermes gateway start`).
->
-> Without an installed service, the gateway Hermes starts for you (Hermes Desktop, a chat or TUI client, or the restart after `hermes update`) runs the same way, as a one-off launchd job labelled `com.nousresearch.hermes.runtime.<id>`. A plain child process would lose LAN access as soon as the app that started it quits: macOS then holds the gateway itself responsible, and denies it. The one-off job is never installed in `~/Library/LaunchAgents`, never starts at login and is never restarted by launchd. Because osascript is the responsible app, macOS file-access prompts for that gateway (Documents, Downloads, …) name **osascript**, not Hermes.
+
+Without an installed service, the gateway Hermes starts for you (Hermes Desktop, a chat or TUI client, or the restart after `hermes update`) runs the same way, as a one-off launchd job labelled `com.nousresearch.hermes.runtime.<id>`. A plain child process would lose LAN access as soon as the app that started it quits: macOS then holds the gateway itself responsible, and denies it. The one-off job is never installed in `~/Library/LaunchAgents`, never starts at login and is never restarted by launchd. Because osascript is the responsible app, macOS file-access prompts for that gateway (Documents, Downloads, …) name **osascript**, not Hermes.
 
 > [!tip] Picking up new credentials after `hermes auth add` / `hermes auth reset`
 > Agents run as threads inside the one gateway process; the only child processes are tool subprocesses (terminal commands, browsers), which never hold provider credentials. A running gateway also re-reads the `openai-codex` login it seeded from `auth.json` the next time its pool selects that entry after it had gone `exhausted` or `dead` (entries added with `hermes auth add openai-codex` are independent accounts and are not resynced). When you want every session on the fresh login at once, restart the gateway — but prefer the drain-aware path over a bare kill:
->
-> - `hermes gateway restart` asks the gateway (SIGUSR1) to restart when idle: it keeps serving, exits at the first moment no work is in flight (warning every `agent.restart_after_turn_timeout` seconds, default 1800, with what it is still waiting on), and lets launchd's `KeepAlive` relaunch it; the new process reads `auth.json` from scratch.
-> - `launchctl kickstart -k gui/$UID/ai.hermes.gateway` sends SIGTERM instead: the gateway interrupts in-flight chat turns after `agent.restart_drain_timeout` (default `0` — immediately; the user is told and the turn resumes on their next message), gives cron runs and api_server (`/v1`) runs `agent.cron_drain_timeout` (default 30 s), kills tool subprocesses and exits, then launchd relaunches it. Nothing from the old process survives, so a session that still fails with `401` after the relaunch is talking to a different gateway process — check `hermes gateway status` (and `launchctl list | grep hermes`) for a second PID, such as a manually started `hermes gateway run`, and stop that one too.
+
+- `hermes gateway restart` asks the gateway (SIGUSR1) to restart when idle: it keeps serving, exits at the first moment no work is in flight (warning every `agent.restart_after_turn_timeout` seconds, default 1800, with what it is still waiting on), and lets launchd's `KeepAlive` relaunch it; the new process reads `auth.json` from scratch.
+- `launchctl kickstart -k gui/$UID/ai.hermes.gateway` sends SIGTERM instead: the gateway interrupts in-flight chat turns after `agent.restart_drain_timeout` (default `0` — immediately; the user is told and the turn resumes on their next message), gives cron runs and api_server (`/v1`) runs `agent.cron_drain_timeout` (default 30 s), kills tool subprocesses and exits, then launchd relaunches it. Nothing from the old process survives, so a session that still fails with `401` after the relaunch is talking to a different gateway process — check `hermes gateway status` (and `launchctl list | grep hermes`) for a second PID, such as a manually started `hermes gateway run`, and stop that one too.
 
 > [!info] Multiple installations
 > Like the Linux systemd service, each `HERMES_HOME` directory gets its own launchd label. The default `~/.hermes` uses `ai.hermes.gateway`; other installations use `ai.hermes.gateway-<suffix>`.
@@ -1063,7 +1064,7 @@ policy determines whether an automatic failure notice is presented there.
 Suppressed deliveries are settled without claiming a successful send. Already
 admitted deliveries retain their delivery identity and outcome.
 
-Policy is resolved for the owning profile and logical destination. Agent turns
+Policy is resolved for the owning agent and logical destination. Agent turns
 use their turn policy; independent notifications and deferred deliveries evaluate
 policy at their own delivery boundary. Already delivered messages are not removed.
 Suppression does not fix an underlying failure or add another logging destination.

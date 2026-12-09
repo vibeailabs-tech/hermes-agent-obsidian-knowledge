@@ -1,5 +1,5 @@
 ---
-title: Codebase Ownership Map
+title: "Codebase Ownership Map"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/codebase-ownership"
 aliases:
-  - codebase-ownership
+  - "codebase-ownership"
 description: "Which directories belong to which subsystem, and where the right docs entry point lives for each"
 ---
 
 # Codebase Ownership Map
-
 
 Hermes is a large repository, and most contributions touch exactly one subsystem. This page maps each subsystem to its source directories and the documentation entry point you should read before changing it. Use it to find the right starting doc, the right place for a change, and the right test directory (tests mirror source: code in `tools/` is tested in `tests/tools/`, plugins in `tests/plugins/<type>/`, and so on).
 
@@ -33,7 +32,7 @@ Hermes is a large repository, and most contributions touch exactly one subsystem
 | ACP (IDE integration) | `acp_adapter/` | [[ACP Internals]] |
 | Desktop app | `apps/desktop/` | [[Desktop Plugin SDK (@hermes - plugin-sdk)|Desktop Plugin SDK]], [[TUI & Desktop from Worktrees|Worktree UI Development]] |
 | TUI | `ui-tui/`, `tui_gateway/` | [[TUI & Desktop from Worktrees|Worktree UI Development]] |
-| Docs site | `website/` | [[Contributing]] |
+| Docs site | `apps/docs/` | [[Contributing]] |
 | Tests | `tests/`, `tests-js/` | [[Contributing#Before Submitting|Contributing → Before Submitting]] |
 
 A few conventions that fall out of this map:

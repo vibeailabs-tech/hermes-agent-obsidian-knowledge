@@ -1,5 +1,5 @@
 ---
-title: Model Catalog
+title: "Model Catalog"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - reference
 source: "https://hermes-agent.nousresearch.com/docs/reference/model-catalog"
 aliases:
-  - model-catalog
-description: Remotely-hosted manifest driving curated model picker lists for OpenRouter and Nous Portal.
+  - "model-catalog"
+description: "Remotely-hosted manifest driving curated model picker lists for OpenRouter and Nous Portal."
 ---
 
 # Model Catalog
-
 
 Hermes fetches curated model lists for **OpenRouter** and **Nous Portal** from a JSON manifest hosted alongside the docs site. This lets maintainers update picker lists without shipping a new `hermes-agent` release.
 
@@ -24,7 +23,7 @@ When the manifest is unreachable (offline, network blocked, hosting failure), He
 https://hermes-agent.nousresearch.com/docs/api/model-catalog.json
 ```
 
-Published on every merge to `main` via the existing `deploy-site.yml` GitHub Pages pipeline. The source of truth lives in the repo at `website/static/api/model-catalog.json`.
+Published on every merge to `main` via the existing `deploy-site.yml` GitHub Pages pipeline. The canonical source lives at `apps/docs/public/api/model-catalog.json`. Keep `website/static/api/model-catalog.json` byte-identical for released clients that still fetch its raw GitHub URL.
 
 ## Schema
 
@@ -128,6 +127,6 @@ Maintainers:
 python scripts/build_model_catalog.py
 ```
 
-Then PR the resulting change to `website/static/api/model-catalog.json` to `main`. The docs site auto-deploys on merge and the new manifest is live within a few minutes.
+Then PR both generated copies, `apps/docs/public/api/model-catalog.json` and `website/static/api/model-catalog.json`, to `main`. The docs site auto-deploys on merge and the new manifest is live within a few minutes.
 
 You can also hand-edit the JSON directly for fine-grained metadata changes that don't belong in the in-repo snapshot — the generator script is a convenience, not the single source of truth.

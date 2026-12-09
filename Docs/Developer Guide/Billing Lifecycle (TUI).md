@@ -1,5 +1,5 @@
 ---
-title: Billing Lifecycle (TUI)
+title: "Billing Lifecycle (TUI)"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/billing-lifecycle"
 aliases:
-  - billing-lifecycle
-description: Map from every billing/subscription state and typed refusal to the exact TUI copy and recovery action
+  - "billing-lifecycle"
+description: "Map from every billing/subscription state and typed refusal to the exact TUI copy and recovery action"
 ---
 
 # Billing Lifecycle (TUI)

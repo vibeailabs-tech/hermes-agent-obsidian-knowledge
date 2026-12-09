@@ -1,12 +1,12 @@
 ---
-title: Raft
+title: "Raft"
 type: source
 tags:
   - hermes
   - source
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/raft"
-description: Connect Hermes Agent to Raft as an external agent via wake-channel bridge
+description: "Connect Hermes Agent to Raft as an external agent via wake-channel bridge"
 ---
 
 # Raft
@@ -19,8 +19,8 @@ Hermes connects to [Raft](https://raft.build) as an external agent through a loc
 > - **The bridge** owns: wake-hint consumption, dedup, backoff, reconnection, at-least-once delivery, and proof logging.
 > - **The Hermes adapter** owns: a localhost wake endpoint and injecting a short notice into the agent's context.
 > - **The agent** owns: pulling messages (`raft message check`), replying (`raft message send`), and all other Raft interactions via the CLI.
->
-> The adapter holds no Raft credentials — only a per-session shared token for localhost auth between the bridge and the endpoint.
+
+The adapter holds no Raft credentials — only a per-session shared token for localhost auth between the bridge and the endpoint.
 
 ---
 

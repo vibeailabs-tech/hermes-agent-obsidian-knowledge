@@ -1,5 +1,5 @@
 ---
-title: OAuth over SSH / Remote Hosts
+title: "OAuth over SSH / Remote Hosts"
 type: source
 tags:
   - hermes
@@ -7,13 +7,12 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/oauth-over-ssh"
 aliases:
-  - OAuth over SSH / Remote Hosts
-  - oauth-over-ssh
+  - "oauth-over-ssh"
+  - "OAuth over SSH / Remote Hosts"
 description: "How to complete browser-based OAuth (Spotify, MCP servers) when Hermes runs on a remote machine, container, or behind a jump box"
 ---
 
 # OAuth over SSH / Remote Hosts
-
 
 Some Hermes providers — **Spotify** (the `spotify` catalog plugin) and **remote MCP servers** (Linear, Sentry, Atlassian, Asana, Figma, …) — use a *loopback redirect* OAuth flow. The auth server redirects your browser to `http://127.0.0.1:<port>/callback` so a tiny HTTP listener started by Hermes can grab the authorization code.
 
@@ -55,9 +54,9 @@ If your provider isn't in the table, you don't need a tunnel.
 ## MCP Servers
 
 **Desktop Skills → MCP:** the native app receives the callback on your computer
-and relays it to the selected connection and profile, so this flow does not need
-an SSH callback tunnel or `dashboard.public_url`. Tokens stay on the owning
-backend profile. Leaving the MCP tab or changing its scope cancels pending
+and relays it to the selected machine and agent, so this flow does not need
+an SSH callback tunnel or `dashboard.public_url`. Tokens stay with the owning
+agent on that machine. Leaving the MCP tab or changing its scope cancels pending
 sign-in. If Desktop asks you to update the backend, update it before retrying;
 it does not fall back to a remote HTTP callback. The terminal workflows below
 are unchanged.

@@ -1,5 +1,5 @@
 ---
-title: Subscription Proxy
+title: "Subscription Proxy"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/subscription-proxy"
 aliases:
-  - subscription-proxy
-description: Use your Nous Portal subscription (or other OAuth provider) as an OpenAI-compatible endpoint for external apps
+  - "subscription-proxy"
+description: "Use your Nous Portal subscription (or other OAuth provider) as an OpenAI-compatible endpoint for external apps"
 ---
 
 # Subscription Proxy
-
 
 The subscription proxy is a local HTTP server that lets external apps —
 OpenViking, Karakeep, Open WebUI, anything that speaks OpenAI-compatible

@@ -1,12 +1,12 @@
 ---
-title: Email
+title: "Email"
 type: source
 tags:
   - hermes
   - source
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/email"
-description: Set up Hermes Agent as an email assistant via IMAP/SMTP
+description: "Set up Hermes Agent as an email assistant via IMAP/SMTP"
 ---
 
 # Email

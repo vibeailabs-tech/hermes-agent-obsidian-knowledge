@@ -1,5 +1,5 @@
 ---
-title: SMS (Twilio)
+title: "SMS (Twilio)"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/sms"
 aliases:
-  - sms
-description: Set up Hermes Agent as an SMS chatbot via Twilio
+  - "sms"
+description: "Set up Hermes Agent as an SMS chatbot via Twilio"
 ---
 
 # SMS (Twilio)
@@ -83,16 +83,16 @@ Twilio needs to know where to send incoming messages. In the [Twilio Console](ht
 
 > [!tip] Exposing Your Webhook
 > If you're running Hermes locally, use a tunnel to expose the webhook:
->
-> ```bash
-> # Using cloudflared
-> cloudflared tunnel --url http://localhost:8080
->
-> # Using ngrok
-> ngrok http 8080
-> ```
->
-> Set the resulting public URL as your Twilio webhook.
+
+```bash
+# Using cloudflared
+cloudflared tunnel --url http://localhost:8080
+
+# Using ngrok
+ngrok http 8080
+```
+
+Set the resulting public URL as your Twilio webhook.
 
 **Set `SMS_WEBHOOK_URL` to the same URL you configured in Twilio.** This is required for Twilio signature validation — the adapter will refuse to start without it:
 

@@ -1,5 +1,5 @@
 ---
-title: LSP — Semantic Diagnostics
+title: "LSP — Semantic Diagnostics"
 type: source
 tags:
   - hermes
@@ -7,7 +7,7 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/lsp"
 aliases:
-  - lsp
+  - "lsp"
 description: "Real language servers (ty, tsrs, gopls, rust-analyzer, …) wired into the post-write lint check used by write_file and patch."
 ---
 
@@ -445,7 +445,7 @@ staging dir.
 
 Nothing is ever installed to `/usr/local/`, `~/.local/`, or any other
 shared location — the staging dir is fully Hermes-owned and is
-removed when you reset the profile.
+removed when you reset the agent.
 
 ## Performance characteristics
 

@@ -7,8 +7,8 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/team-telegram-assistant"
 aliases:
+  - "team-telegram-assistant"
   - "Tutorial: Team Telegram Assistant"
-  - team-telegram-assistant
 description: "Step-by-step guide to setting up a Telegram bot that your whole team can use for code help, research, system admin, and more"
 ---
 

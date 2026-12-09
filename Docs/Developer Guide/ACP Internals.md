@@ -1,5 +1,5 @@
 ---
-title: ACP Internals
+title: "ACP Internals"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/acp-internals"
 aliases:
-  - acp-internals
+  - "acp-internals"
 description: "How the ACP adapter works: lifecycle, sessions, event bridge, approvals, and tool rendering"
 ---
 
 # ACP Internals
-
 
 The ACP adapter wraps Hermes' synchronous `AIAgent` in an async JSON-RPC stdio server.
 

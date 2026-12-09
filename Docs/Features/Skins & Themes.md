@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/skins"
 aliases:
-  - skins
-description: Customize the Hermes CLI with built-in and user-defined skins
+  - "skins"
+description: "Customize the Hermes CLI with built-in and user-defined skins"
 ---
 
 # Skins & Themes
-
 
 Skins control the **visual presentation** of the Hermes CLI: banner colors, spinner faces and verbs, response-box labels, branding text, and the tool activity prefix.
 
@@ -294,7 +293,7 @@ npm start
 6. Click **Save** to write the skin YAML to `~/.hermes/skins/`.
 7. Click **Activate** to set it as the current skin (updates `display.skin` in `config.yaml`).
 
-Hermes Mod respects the `HERMES_HOME` environment variable, so it works with [[Profiles - Running Multiple Agents|profiles]] too.
+Hermes Mod respects the `HERMES_HOME` environment variable, so it works with [[Agents - Running Multiple Agents|agents]] too.
 
 ## Operational notes
 

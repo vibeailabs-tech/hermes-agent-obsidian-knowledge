@@ -1,12 +1,12 @@
 ---
-title: Matrix
+title: "Matrix"
 type: source
 tags:
   - hermes
   - source
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/matrix"
-description: Set up Hermes Agent as a Matrix bot
+description: "Set up Hermes Agent as a Matrix bot"
 ---
 
 # Matrix
@@ -343,7 +343,7 @@ platforms:
       catch_up_window_seconds: 3600
 ```
 
-On restart, a saved per-profile sync cursor makes the newest 20 old messages per room within the window eligible, up to 100 overall; normal room, ignore-pattern, and mention rules still apply. The first start has no saved cursor and does not replay history. Catch-up excludes your account's own messages, events older than the saved checkpoint (with a 5-second tolerance), and rooms whose state or timeline contains your account's join or rejoin at or after that bound. Display-name or avatar changes with a previous membership of `join` do not count; without previous membership, a join is treated as real and the room is skipped (lossy, safe direction).
+On restart, a saved per-agent sync cursor makes the newest 20 old messages per room within the window eligible, up to 100 overall; normal room, ignore-pattern, and mention rules still apply. The first start has no saved cursor and does not replay history. Catch-up excludes your account's own messages, events older than the saved checkpoint (with a 5-second tolerance), and rooms whose state or timeline contains your account's join or rejoin at or after that bound. Display-name or avatar changes with a previous membership of `join` do not count; without previous membership, a join is treated as real and the room is skipped (lossy, safe direction).
 
 Limited timelines after long downtime are logged; their gaps are not recovered. The cursor is saved before dispatch: a crash mid-batch loses messages rather than duplicating them. Only the gateway reads or advances the cursor: a cron delivery or `hermes send` while the gateway is stopped leaves the offline messages for the gateway's next start. If the homeserver rate-limits the catch-up sync, Hermes backs off and retries; when the limit outlasts that, the connect fails with the cursor kept and the gateway's reconnect retries it. See also Telegram's [[Telegram|drop_pending_on_cold_boot]] and Discord's [[Discord|missed_message_backfill]].
 
@@ -392,7 +392,7 @@ E2EE requires the `mautrix` library with encryption extras (the `[matrix-e2ee]` 
 hermes pm install --extra matrix-e2ee
 ```
 
-With E2EE set to `optional` or `required` (`MATRIX_E2EE_MODE`, or the profile's `platforms.matrix.e2ee_mode` in `config.yaml`), the gateway also installs it when the adapter connects, and `hermes update` adds it, both judged by the same E2EE mode the adapter connects with. The `[matrix]` extra on its own is the plain client: it never resolves `python-olm`, so an E2EE-off deployment installs no crypto dependency and needs no C++ toolchain. `python-olm` ships wheels only for Linux on Python 3.11/3.12; elsewhere it compiles the bundled libolm, which needs `cmake` and a C++ compiler.
+With E2EE set to `optional` or `required` (`MATRIX_E2EE_MODE`, or the agent's `platforms.matrix.e2ee_mode` in `config.yaml`), the gateway also installs it when the adapter connects, and `hermes update` adds it, both judged by the same E2EE mode the adapter connects with. The `[matrix]` extra on its own is the plain client: it never resolves `python-olm`, so an E2EE-off deployment installs no crypto dependency and needs no C++ toolchain. `python-olm` ships wheels only for Linux on Python 3.11/3.12; elsewhere it compiles the bundled libolm, which needs `cmake` and a C++ compiler.
 
 You also need `libolm` installed on your system:
 
@@ -482,38 +482,38 @@ overwritten if it already exists.
 
 > [!warning] Deleting the crypto store
 > If you delete `~/.hermes/platforms/matrix/store/crypto.db`, the bot loses its encryption identity. Simply restarting with the same device ID will **not** fully recover — the homeserver still holds one-time keys signed with the old identity key, and peers cannot establish new Olm sessions.
->
-> Hermes detects this condition on startup and refuses to enable E2EE, logging: `device XXXX has stale one-time keys on the server signed with a previous identity key`.
->
-> **Easiest recovery: generate a new access token** (which gets a fresh device ID with no stale key history). See the "Upgrading from a previous version with E2EE" section below. This is the most reliable path and avoids touching the homeserver database.
->
-> **Manual recovery** (advanced — keeps the same device ID):
->
-> 1. Stop Synapse and delete the old device from its database:
->    ```bash
->    sudo systemctl stop matrix-synapse
->    sudo sqlite3 /var/lib/matrix-synapse/homeserver.db "
->      DELETE FROM e2e_device_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
->      DELETE FROM e2e_one_time_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
->      DELETE FROM e2e_fallback_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
->      DELETE FROM devices WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
->    "
->    sudo systemctl start matrix-synapse
->    ```
->    Or via the Synapse admin API (note the URL-encoded user ID):
->    ```bash
->    curl -X DELETE -H "Authorization: Bearer ADMIN_TOKEN" \
->      'https://your-server/_synapse/admin/v2/users/%40hermes%3Ayour-server/devices/DEVICE_ID'
->    ```
->    Note: deleting a device via the admin API may also invalidate the associated access token. You may need to generate a new token afterward.
->
-> 2. Delete the local crypto store and restart Hermes:
->    ```bash
->    rm -f ~/.hermes/platforms/matrix/store/crypto.db*
->    # restart hermes
->    ```
->
-> Other Matrix clients (Element, matrix-commander) may cache the old device keys. After recovery, type `/discardsession` in Element to force a new encryption session with the bot.
+
+Hermes detects this condition on startup and refuses to enable E2EE, logging: `device XXXX has stale one-time keys on the server signed with a previous identity key`.
+
+**Easiest recovery: generate a new access token** (which gets a fresh device ID with no stale key history). See the "Upgrading from a previous version with E2EE" section below. This is the most reliable path and avoids touching the homeserver database.
+
+**Manual recovery** (advanced — keeps the same device ID):
+
+1. Stop Synapse and delete the old device from its database:
+   ```bash
+   sudo systemctl stop matrix-synapse
+   sudo sqlite3 /var/lib/matrix-synapse/homeserver.db "
+     DELETE FROM e2e_device_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
+     DELETE FROM e2e_one_time_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
+     DELETE FROM e2e_fallback_keys_json WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
+     DELETE FROM devices WHERE device_id = 'DEVICE_ID' AND user_id = '@hermes:your-server';
+   "
+   sudo systemctl start matrix-synapse
+   ```
+   Or via the Synapse admin API (note the URL-encoded user ID):
+   ```bash
+   curl -X DELETE -H "Authorization: Bearer ADMIN_TOKEN" \
+     'https://your-server/_synapse/admin/v2/users/%40hermes%3Ayour-server/devices/DEVICE_ID'
+   ```
+   Note: deleting a device via the admin API may also invalidate the associated access token. You may need to generate a new token afterward.
+
+2. Delete the local crypto store and restart Hermes:
+   ```bash
+   rm -f ~/.hermes/platforms/matrix/store/crypto.db*
+   # restart hermes
+   ```
+
+Other Matrix clients (Element, matrix-commander) may cache the old device keys. After recovery, type `/discardsession` in Element to force a new encryption session with the bot.
 
 > [!info]
 > If `mautrix[encryption]` (the `[matrix-e2ee]` extra) cannot be installed or `libolm` is missing, `optional` mode falls back to a plain (unencrypted) client with a warning in the logs, and `required` mode refuses to start the Matrix adapter with an error. With `MATRIX_E2EE_MODE=off` (the default) nothing is installed and no warning is logged.
@@ -729,12 +729,12 @@ changed identity keys for the same device as suspicious.
 > [!tip]
 > **New installations are not affected.** This migration is only needed if you had
 > a working E2EE setup with a previous version of Hermes and are upgrading.
->
-> **Why a new access token?** Each Matrix access token is bound to a specific device
-> ID. Reusing the same device ID with new encryption keys causes other Matrix
-> clients to distrust the device (they see changed identity keys as a potential
-> security breach). A new access token gets a new device ID with no stale key
-> history, so other clients trust it immediately.
+
+**Why a new access token?** Each Matrix access token is bound to a specific device
+ID. Reusing the same device ID with new encryption keys causes other Matrix
+clients to distrust the device (they see changed identity keys as a potential
+security breach). A new access token gets a new device ID with no stale key
+history, so other clients trust it immediately.
 
 ## Proxy Mode (E2EE on macOS)
 

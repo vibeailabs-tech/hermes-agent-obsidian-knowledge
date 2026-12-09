@@ -1,5 +1,5 @@
 ---
-title: Git Worktrees
+title: "Git Worktrees"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/git-worktrees"
 aliases:
-  - git-worktrees
-description: Run multiple Hermes agents safely on the same repository using git worktrees and isolated checkouts
+  - "git-worktrees"
+description: "Run multiple Hermes agents safely on the same repository using git worktrees and isolated checkouts"
 ---
 
 # Git Worktrees
-
 
 Hermes Agent is often used on large, long‑lived repositories. When you want to:
 
@@ -209,7 +208,7 @@ later. A clean tree whose commits are pushed is removed without asking.
 
 Every repository Hermes creates a worktree in (`hermes -w`, `/worktree new`,
 subagent worktree isolation, the desktop app's git pane) is recorded in
-`<HERMES_HOME>/worktree_repos.json` for the active profile. At `hermes -w`
+`<HERMES_HOME>/worktree_repos.json` for the active agent. At `hermes -w`
 startup and every 6 hours from the cron ticker, Hermes sweeps each of those
 repositories' `.worktrees/`:
 

@@ -1,5 +1,5 @@
 ---
-title: Pipe Script Output to Messaging Platforms
+title: "Pipe Script Output to Messaging Platforms"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/pipe-script-output"
 aliases:
-  - pipe-script-output
+  - "pipe-script-output"
 description: "Send text from any shell script, cron job, CI hook, or monitoring daemon to Telegram, Discord, Slack, Signal, and other platforms using `hermes send`."
 ---
 
 # Pipe Script Output to Messaging Platforms
-
 
 `hermes send` is a small, scriptable CLI that pushes a message to any
 messaging platform Hermes is already configured for. Think of it as a
@@ -194,7 +193,7 @@ msg_id=$(hermes send --to discord:#ops --json "build started" \
 Signal, SMS, WhatsApp Cloud API, and most others — `hermes send` calls
 the platform's REST endpoint directly using credentials from
 `~/.hermes/.env` and `~/.hermes/config.yaml` (or the equivalent files under
-your resolved Hermes home — `%LOCALAPPDATA%\hermes` on Windows, or the profile
+your resolved Hermes home — `%LOCALAPPDATA%\hermes` on Windows, or the agent
 directory when `HERMES_HOME` / `-p` is set). It's a standalone subprocess
 that exits as soon as the message is delivered.
 
@@ -205,9 +204,9 @@ C:\Users\me\AppData\Local\hermes\config.yaml (no platforms.discord block),
 environment (DISCORD_BOT_TOKEN unset), external secret sources (none configured)`.
 When a gateway started from the same home has that platform connected, the
 token only exists in the gateway's process environment — add it to that home's
-`.env` so `hermes send` can use it. When your shell is scoped to a profile home
+`.env` so `hermes send` can use it. When your shell is scoped to an agent home
 (`HERMES_HOME=<root>/profiles/<name>`) but the connected gateway runs from the
-default root, the error says so — the gateway never read the profile's `.env`,
+default root, the error says so — the gateway never read the agent's `.env`,
 and `hermes send --list` points at the root's `channel_directory.json`.
 
 A live gateway is only required for **plugin platforms** that rely on a

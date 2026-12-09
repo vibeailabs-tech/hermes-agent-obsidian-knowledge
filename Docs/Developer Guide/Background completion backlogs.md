@@ -1,5 +1,5 @@
 ---
-title: Background completion backlogs
+title: "Background completion backlogs"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/completion-backlog-delivery"
 aliases:
-  - completion-backlog-delivery
+  - "completion-backlog-delivery"
 ---
 
 # Background completion backlogs
-
 
 Interactive surfaces coalesce consecutive background-process completions that are
 already ready for one conversation into a single notification turn. This does not

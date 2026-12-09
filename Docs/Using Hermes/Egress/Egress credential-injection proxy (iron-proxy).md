@@ -1,5 +1,5 @@
 ---
-title: Egress credential-injection proxy (iron-proxy)
+title: "Egress credential-injection proxy (iron-proxy)"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/egress/iron-proxy"
 aliases:
-  - iron-proxy
+  - "iron-proxy"
 ---
 
 # Egress credential-injection proxy (iron-proxy)
-
 
 When Hermes runs your agent inside a Docker terminal sandbox, that sandbox normally holds your real upstream API keys (`OPENROUTER_API_KEY`, `OPENAI_API_KEY`, etc.). A prompt-injected agent in that sandbox can `cat ~/.config/openrouter/auth.json` or `printenv | grep -i key` and exfiltrate them.
 
@@ -59,7 +58,7 @@ Once running, the Docker terminal backend automatically:
 
 - Mounts `~/.hermes/proxy/ca.crt` into the sandbox at `/etc/ssl/certs/hermes-egress-ca.crt`
 - Sets `HTTPS_PROXY`, `HTTP_PROXY`, `REQUESTS_CA_BUNDLE`, `SSL_CERT_FILE`, `CURL_CA_BUNDLE`, `NODE_EXTRA_CA_CERTS` to make every common HTTP runtime route through the proxy and trust the CA
-- Sets `NODE_OPTIONS=--use-openssl-ca` (appended to whatever you already have in `docker_env.NODE_OPTIONS`) so Node.js routes through the OpenSSL store the other CA-bundle vars control — see [[Egress credential-injection proxy (iron-proxy)#Node.js asymmetric CA caveat|Node.js asymmetric CA caveat]] below for the residual gap
+- Sets `NODE_OPTIONS=--use-openssl-ca` (appended to whatever you already have in `docker_env.NODE_OPTIONS`) so Node.js routes through the OpenSSL store the other CA-bundle vars control — see [[Egress proxy|Node.js asymmetric CA caveat]] below for the residual gap
 - Adds `--add-host=host.docker.internal:host-gateway` so the sandbox can reach the host-side proxy on Linux (Docker Desktop handles this automatically on macOS/Windows)
 - Exports the proxy token under the standard provider env name (for example `OPENROUTER_API_KEY`) plus one `HERMES_PROXY_TOKEN_<ENV_NAME>` diagnostic alias per minted mapping
 
@@ -184,7 +183,7 @@ These env vars are present on most developer laptops for unrelated tooling (terr
 
 ## Bitwarden integration
 
-If you already use Bitwarden Secrets Manager via [`hermes secrets bitwarden setup`](../secrets/bitwarden), the egress proxy can pull real credentials from there instead of `os.environ`:
+If you already use Bitwarden Secrets Manager via [[Bitwarden Secrets Manager|`hermes secrets bitwarden setup`]], the egress proxy can pull real credentials from there instead of `os.environ`:
 
 ```bash
 hermes egress setup --from-bitwarden
@@ -296,7 +295,7 @@ to PM's lazy-install policy. Explicit installation checks and repairs managed
 entries without forcing a new download of valid files. See
 [[Package Management#Optional security tools|PM security tools]] for hash and signature checks.
 
-Daemon configuration, credentials, and logs remain profile-scoped under
+Daemon configuration, credentials, and logs remain agent-scoped under
 `$HERMES_HOME/proxy/` (`~/.hermes/proxy/` by default):
 
 | Path | Mode | Purpose |
@@ -355,7 +354,7 @@ Both files are appended to across restarts. Rotate them with logrotate if you ca
 4. iron-proxy mints a leaf cert signed by our CA for `openrouter.ai`, terminates the TLS connection, inspects the request.
 5. The `secrets` transform matches the proxy-token string in the `Authorization` header and substitutes the real `OPENROUTER_API_KEY` value, sourced from iron-proxy's own environment.
 6. Request is re-encrypted and forwarded to OpenRouter.
-7. The request is logged to `~/.hermes/proxy/iron-proxy.log` on v0.39. When the pinned binary version supports the split stream (v0.40+), per-request records will flow to `~/.hermes/proxy/audit.log` and daemon-level diagnostics will stay in `iron-proxy.log`. See [[Egress credential-injection proxy (iron-proxy)#Logging on iron-proxy v0.39|Logging on iron-proxy v0.39]].
+7. The request is logged to `~/.hermes/proxy/iron-proxy.log` on v0.39. When the pinned binary version supports the split stream (v0.40+), per-request records will flow to `~/.hermes/proxy/audit.log` and daemon-level diagnostics will stay in `iron-proxy.log`. See [[Egress proxy|Logging on iron-proxy v0.39]].
 
 A request to a non-allowlisted host (e.g. `https://attacker.example.com/leak?key=...`) is rejected with HTTP 403 before any bytes leave the host. The denial is recorded in `iron-proxy.log` with the upstream host and the source sandbox.
 
@@ -439,7 +438,7 @@ If the nonce check fails, the code falls back to matching `argv[0]` basename aga
 - Sandbox processes that bypass `HTTPS_PROXY` by using a raw socket. The proxy can't intercept what doesn't route to it. Node.js is partially mitigated via `NODE_OPTIONS=--use-openssl-ca` (see caveat above).
 - Credential files explicitly mounted into Docker (`terminal.credential_files` or skill-registered mounts). Egress protects provider env vars; it does not inspect arbitrary mounted files. Do not mount real provider credentials into an enforced egress sandbox.
 - Allowlisted-host data exfiltration. If `api.openai.com` is allowed, an agent could embed exfil data in a request body to that host. The daemon log captures the request happened but doesn't prevent it.
-- Uncovered providers (AWS Bedrock SigV4, GCP Vertex service-account OAuth). Their env vars stay in the sandbox; if you enable them, those credentials bypass the proxy entirely. See [[Egress credential-injection proxy (iron-proxy)#Uncovered providers|Uncovered providers]].
+- Uncovered providers (AWS Bedrock SigV4, GCP Vertex service-account OAuth). Their env vars stay in the sandbox; if you enable them, those credentials bypass the proxy entirely. See [[Egress proxy|Uncovered providers]].
 - iron-proxy in-memory secret zeroisation. The Go binary holds swapped-in real credentials in process memory; a core-dump or `/proc/<pid>/mem` read from a same-uid attacker would expose them. Out of scope for this layer.
 
 ## Failure modes
@@ -574,7 +573,7 @@ When the pinned version moves to v0.40+ (which adds `log.audit_path`), per-reque
 ## Limitations (v1)
 
 - Docker backend only. Modal, Daytona, and SSH wiring will follow in separate PRs.
-- Providers with signature-based auth (AWS SigV4, GCP service-account OAuth) bypass the proxy entirely — see [[Egress credential-injection proxy (iron-proxy)#Uncovered providers|Uncovered providers]]. Header-token providers (bearer, `x-api-key`, `api-key`, `x-goog-api-key`) are all covered.
+- Providers with signature-based auth (AWS SigV4, GCP service-account OAuth) bypass the proxy entirely — see [[Egress proxy|Uncovered providers]]. Header-token providers (bearer, `x-api-key`, `api-key`, `x-goog-api-key`) are all covered.
 - No native Windows binary upstream. Run on Linux / macOS / WSL.
 - The CA is a 10-year self-signed cert on first generation. Rotation requires `openssl genrsa ...` by hand (or wait for a follow-up that adds `hermes egress rotate-ca`).
 - Re-running setup stops a running daemon after rewriting config or mappings; restart (or `hermes egress reload` for ruleset-only changes) and restart already-running sandboxes after token rotation.
@@ -585,6 +584,6 @@ When the pinned version moves to v0.40+ (which adds `log.audit_path`), per-reque
 
 - Upstream project: [github.com/ironsh/iron-proxy](https://github.com/ironsh/iron-proxy)
 - Upstream docs: [docs.iron.sh](https://docs.iron.sh/)
-- Bitwarden integration: [`hermes secrets bitwarden`](../secrets/bitwarden)
-- Hermes Docker terminal backend: [Docker](../docker)
-- Developer / contributor reference: [Egress proxy internals](../../developer-guide/egress-internals)
+- Bitwarden integration: [[Bitwarden Secrets Manager|`hermes secrets bitwarden`]]
+- Hermes Docker terminal backend: [[Hermes Docker Setup|Docker]]
+- Developer / contributor reference: [[Egress proxy internals]]

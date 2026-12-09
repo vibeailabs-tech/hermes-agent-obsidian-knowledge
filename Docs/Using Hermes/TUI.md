@@ -1,5 +1,5 @@
 ---
-title: TUI
+title: "TUI"
 type: source
 tags:
   - hermes
@@ -10,7 +10,6 @@ description: "Launch the modern terminal UI for Hermes — mouse-friendly, rich 
 ---
 
 # TUI
-
 
 The TUI is the modern front-end for Hermes — a terminal UI backed by the same Python runtime as the [[CLI Interface|Classic CLI]]. Same agent, same sessions, same slash commands; a cleaner, more responsive surface for interacting with them.
 
@@ -41,7 +40,6 @@ hermes --tui --dev
 You can also enable it via env var:
 
 ```bash
-export HERMES_TUI=1
 hermes          # now uses the TUI
 hermes chat     # same
 ```
@@ -97,7 +95,6 @@ On first launch Hermes installs the TUI's Node dependencies into `ui-tui/node_mo
 Distributions that ship a prebuilt bundle (Nix, system packages) can point Hermes at it:
 
 ```bash
-export HERMES_TUI_DIR=/path/to/prebuilt/ui-tui
 hermes --tui
 ```
 
@@ -109,7 +106,7 @@ Keybindings match the [[CLI Interface#Keybindings|Classic CLI]] exactly. The onl
 
 On macOS, `F7` means the physical F7 function key. MacBook keyboards may use that row for system controls instead; hold **Fn** (the **globe** key on newer keyboards) while pressing **F7**, or enable **Use F1, F2, etc. keys as standard function keys** in **System Settings → Keyboard → Keyboard Shortcuts → Function Keys**. If the terminal still does not forward it, use the equivalent **Ctrl+R** binding below.
 
-- **`Ctrl+T`** expands the automatic live-work dock (subagents, plus a **Processes** block for `terminal(background=true)` spawns) into the full-height `/agents` roster. Select a worker and press **Enter** (or **`t`**) for its live transcript, **`d`** for rich details, **`e`** to steer, or **`x`** to stop it. The dock fits its row count to terminal height and preserves your composer draft. See [[Subagent Delegation#Monitoring Running Subagents (/agents)|Monitoring subagents]].
+- **`Ctrl+T`** expands the automatic live-work dock (subagents, plus a **Processes** block for `terminal(background=true)` spawns) into the full-height `/agents` roster. Select a worker and press **Enter** (or **`t`**) for its live transcript, **`d`** for rich details, **`e`** to steer, or **`x`** to stop it. The dock fits its row count to terminal height and preserves your composer draft. See [[Subagent Delegation#Monitoring Running Subagents (`/agents`)|Monitoring subagents]].
 - A standing **`/goal`** gets its own row above the live dock (`⊙ goal · 3/20 turns · 2 subgoals · …`, or `⏳ goal parked` / `⏸ goal paused` with the reason); it repaints as soon as anything changes the goal, a tool mid-turn included, and leaves once the goal is done or cleared. Queued follow-ups are listed above it.
 - **`Ctrl+R`** toggles the live dock between its default preview and one summary line. **`F7`** remains an optional alias where the terminal sends function keys through. This does not open the monitor or move composer focus; the choice lasts for this TUI process without changing config.
 - **Mouse drag** highlights text with a uniform selection background.
@@ -185,7 +182,6 @@ The TUI auto-detects light terminals and swaps to the light theme accordingly. D
 If you want the light theme permanently regardless of terminal:
 
 ```bash
-export HERMES_TUI_THEME=light
 ```
 
 ## Busy indicator styles
@@ -204,9 +200,7 @@ Or in-session: `/statusbar indicator emoji` (etc.). Styles ship with matched gly
 By default, `hermes --tui` starts a fresh session each launch. To re-attach to the most recent TUI session automatically (useful when your terminal or SSH connection drops unexpectedly), opt in:
 
 ```bash
-export HERMES_TUI_RESUME=1          # most-recent TUI session
 # or:
-export HERMES_TUI_RESUME=<session-id>   # specific session
 ```
 
 Unset the variable or pass `--resume <id>` explicitly to override on a per-launch basis.
@@ -237,7 +231,7 @@ The status line also shows:
 
 ## Configuration
 
-The TUI respects all standard Hermes config: `~/.hermes/config.yaml`, profiles, personalities, skins, quick commands, credential pools, memory providers, tool/skill enablement. No TUI-specific config file exists.
+The TUI respects all standard Hermes config: `~/.hermes/config.yaml`, agents, personalities, skins, quick commands, credential pools, memory providers, tool/skill enablement. No TUI-specific config file exists.
 
 A handful of keys tune the TUI surface specifically:
 
@@ -302,7 +296,7 @@ See [[Sessions]] for lifecycle, search, compression, and export.
 
 ## How the TUI talks to its gateway
 
-By default the TUI attaches to the profile's shared gateway, the same process that serves `hermes chat`, the Desktop app and your messaging platforms. When no gateway is running, the TUI starts one; a gateway started this way stops itself after it has been idle for a while. The TUI connects to it over a local WebSocket (`/api/ws`) that speaks the `hermes-gateway-v1` protocol, with a single-use ticket from the attach step. There is nothing to configure. Other local programs attach the same way with [[CLI Commands Reference#Local runtime discovery and startup|`hermes gateway attach --json`]].
+By default the TUI attaches to the agent's shared gateway, the same process that serves `hermes chat`, the Desktop app and your messaging platforms. When no gateway is running, the TUI starts one; a gateway started this way stops itself after it has been idle for a while. The TUI connects to it over a local WebSocket (`/api/ws`) that speaks the `hermes-gateway-v1` protocol, with a single-use ticket from the attach step. There is nothing to configure. Other local programs attach the same way with [[CLI Commands Reference#Local runtime discovery and startup|`hermes gateway attach --json`]].
 
 You may see a `HERMES_TUI_GATEWAY_URL` env var referenced in the codebase or logs. This is an **internal wiring detail of the web dashboard**, not a user-facing remote-attach knob. When you open the dashboard's "Chat" tab (`hermes dashboard` → `/chat`), the dashboard's web server spawns an embedded TUI child process and injects `HERMES_TUI_GATEWAY_URL` so that child attaches to the dashboard's own in-process `tui_gateway` over a loopback WebSocket (`/api/ws`). That endpoint lives in the dashboard server (`hermes_cli/web_server.py`) and is bound to that process's lifetime and auth.
 
@@ -313,7 +307,7 @@ There is no general "point any TUI at any gateway port" mode: the gateway's own 
 - **The WebSocket drops:** the TUI says *Connection to Hermes lost — reconnecting and reopening your chat…*, reconnects with growing backoff and reattaches to the same session — including a reply that is still streaming on the gateway. Nothing is resubmitted.
 - **The gateway is gone** (a crash, its idle exit, `hermes gateway stop`): the TUI starts it again, at most a few times per minute, and reopens the same saved session. A reply that was in flight when the gateway crashed is lost with it.
 
-The TUI, `hermes chat`, the Desktop app and your messaging platforms already share the profile's gateway and its sessions (see [[Sessions]]); a hand-set gateway URL adds nothing.
+The TUI, `hermes chat`, the Desktop app and your messaging platforms already share the agent's gateway and its sessions (see [[Sessions]]); a hand-set gateway URL adds nothing.
 
 ## Reverting to the classic CLI
 

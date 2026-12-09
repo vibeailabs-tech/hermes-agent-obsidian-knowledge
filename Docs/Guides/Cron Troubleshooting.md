@@ -1,5 +1,5 @@
 ---
-title: Cron Troubleshooting
+title: "Cron Troubleshooting"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/cron-troubleshooting"
 aliases:
-  - cron-troubleshooting
+  - "cron-troubleshooting"
 description: "Diagnose and fix common Hermes cron issues — jobs not firing, delivery failures, skill loading errors, and performance problems"
 ---
 
 # Cron Troubleshooting
-
 
 When a cron job isn't behaving as expected, work through these checks in order. Most issues fall into one of four categories: timing, delivery, permissions, or skill loading.
 
@@ -48,7 +47,7 @@ Cron jobs are fired by the gateway's background ticker thread, which ticks every
 
 If you're expecting jobs to fire automatically, you need a running gateway (`hermes gateway` for foreground, or `hermes gateway start` for the installed service). For one-off debugging, you can manually trigger a tick with `hermes cron tick` — but that tick still needs the gateway: it never starts one, and with no gateway running it skips agent jobs (logged, shown in `hermes cron list`) until the next tick after `hermes gateway start`.
 
-**Desktop app:** a local Desktop attaches to this machine's gateway, which ticks **every local profile's** cron store, so jobs on a secondary profile fire whether or not that profile is open in the app. An SSH-connected Desktop's remote backend runs its own ticker over every profile on that host. You do not need to keep a profile open for its scheduled jobs to run.
+**Desktop app:** a local Desktop attaches to this machine's gateway, which ticks **every local agent's** cron store, so jobs on a secondary agent fire whether or not that agent is open in the app. An SSH-connected Desktop's remote backend runs its own ticker over every agent on that host. You do not need to keep an agent open for its scheduled jobs to run.
 
 ### Check 4: Check the system clock and timezone
 

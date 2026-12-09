@@ -1,5 +1,5 @@
 ---
-title: Register a Microsoft Graph Application
+title: "Register a Microsoft Graph Application"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/microsoft-graph-app-registration"
 aliases:
-  - microsoft-graph-app-registration
-description: Azure portal walkthrough for creating the app registration that powers the Teams meeting pipeline
+  - "microsoft-graph-app-registration"
+description: "Azure portal walkthrough for creating the app registration that powers the Teams meeting pipeline"
 ---
 
 # Register a Microsoft Graph Application
-
 
 The Teams meeting pipeline reads meeting transcripts, recordings, and related artifacts from Microsoft Graph using **app-only** (daemon) authentication — no user sign-in, no interactive consent per meeting. That requires an Azure AD application registration with admin-consented application permissions.
 

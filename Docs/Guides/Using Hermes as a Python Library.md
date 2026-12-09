@@ -1,5 +1,5 @@
 ---
-title: Using Hermes as a Python Library
+title: "Using Hermes as a Python Library"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/python-library"
 aliases:
-  - python-library
+  - "python-library"
 description: "Embed AIAgent in your own Python scripts, web apps, or automation pipelines — no CLI required"
 ---
 
 # Using Hermes as a Python Library
-
 
 Hermes isn't just a CLI tool. You can import `AIAgent` directly and use it programmatically in your own Python scripts, web applications, or automation pipelines. This guide shows you how.
 

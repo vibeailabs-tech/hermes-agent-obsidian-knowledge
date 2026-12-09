@@ -1,5 +1,5 @@
 ---
-title: Operate the Teams Meeting Pipeline
+title: "Operate the Teams Meeting Pipeline"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/operate-teams-meeting-pipeline"
 aliases:
-  - operate-teams-meeting-pipeline
+  - "operate-teams-meeting-pipeline"
 description: "Runbook, go-live checklist, and operator worksheet for the Microsoft Teams meeting pipeline"
 ---
 
 # Operate the Teams Meeting Pipeline
-
 
 Use this guide after you have already installed the `teams-pipeline` catalog plugin (`hermes plugins install teams-pipeline --enable`) and enabled the feature from [[Teams Meetings]].
 

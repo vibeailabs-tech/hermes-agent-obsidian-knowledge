@@ -30,8 +30,8 @@ Mục trong docs gốc: Guides & Tutorials.
 - [[Microsoft Foundry]] — Use Hermes Agent with Microsoft Foundry — OpenAI-style and Anthropic-style endpoints, auto-detection of transport and deployed models
 - [[Script-Only Cron Jobs (No LLM)]] — Classic watchdog cron jobs that skip the LLM entirely — a script runs on schedule and its stdout gets delivered to your messaging platform. Memory alerts, disk alerts, CI pings, periodic health checks.
 - [[Cron Troubleshooting]] — Diagnose and fix common Hermes cron issues — jobs not firing, delivery failures, skill loading errors, and performance problems
-- [[Desktop Native Sign-In (RFC 8252)]] — How the Hermes Desktop app signs in to a gated gateway using your system browser and PKCE, and how Hermes Cloud accounts and machines are signed in
-- [[Google Gemini]] — Use Hermes Agent with Google Gemini — native AI Studio API, API-key setup, tool calling, streaming, and quota guidance
+- [[Desktop Native Sign-In (RFC 8252)]] — How the Hermes Desktop app signs in to a gated machine using your system browser and PKCE, and how Hermes Cloud accounts and machines are signed in
+- [[Hermes Agent with Gemini]] — Run Gemini models from Google in Hermes Agent using your Google AI Ultra plan or a Gemini API key — setup, models, thinking levels, monthly allowance, remote SSH sign-in, and data terms
 - [[Google Vertex AI]] — Use Hermes Agent with Gemini on Google Cloud Vertex AI — OAuth2 service account or ADC, GCP billing and quotas, no static API key
 - [[Run Hermes Locally with Ollama — Zero API Cost]] — Step-by-step guide to running Hermes Agent entirely on your own machine with Ollama and open-weight models like Gemma 4, no cloud API keys or paid subscriptions needed
 - [[Manage Hermes Cloud with MCP]] — Connect Hermes Agent to the Nous Portal MCP server so your local agent can list, start, stop, and manage your Hermes Cloud instances conversationally
@@ -44,6 +44,6 @@ Mục trong docs gốc: Guides & Tutorials.
 - [[Run Hermes Agent with Nous Portal]] — Start-to-finish walkthrough: subscribe, set up, switch models, enable gateway tools, and verify routing
 - [[Run Nemotron 3 Ultra free in Hermes Agent]] — Try NVIDIA Nemotron 3 Ultra on Nous Portal — free June 4–18 — with day 0 support in Hermes Agent
 - [[Running Hermes on a Personal or Work Machine]] — A security-posture walkthrough for running Hermes Agent on the machine you live on — what the defaults protect, how to tighten further, and how to undo mistakes
-- [[Troubleshooting - My Agent Feels Dumber|Troubleshooting: \"My Agent Feels Dumber\"]] — A diagnostic checklist for when Hermes seems less capable than before or forgets things mid-session — model switches, context pressure, wrong context detection, and the frozen memory snapshot
+- [[Troubleshooting - My Agent Feels Dumber|Troubleshooting: "My Agent Feels Dumber"]] — A diagnostic checklist for when Hermes seems less capable than before or forgets things mid-session — model switches, context pressure, wrong context detection, and the frozen memory snapshot
 - [[Automated GitHub PR Comments with Webhooks]] — Connect Hermes to GitHub so it automatically fetches PR diffs, reviews code changes, and posts comments — triggered by webhooks with no manual prompting
 - [[xAI Grok OAuth (SuperGrok - X Premium+)|xAI Grok OAuth (SuperGrok / X Premium+)]] — Sign in with your SuperGrok or X Premium+ subscription to use Grok models in Hermes Agent — no API key required

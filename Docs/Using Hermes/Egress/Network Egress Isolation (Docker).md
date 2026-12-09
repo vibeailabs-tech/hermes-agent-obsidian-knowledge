@@ -1,5 +1,5 @@
 ---
-title: Network Egress Isolation (Docker)
+title: "Network Egress Isolation (Docker)"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/egress/network-isolation"
 aliases:
-  - network-isolation
-description: Segment Docker networks so the agent sandbox can only reach allowlisted hosts
+  - "network-isolation"
+description: "Segment Docker networks so the agent sandbox can only reach allowlisted hosts"
 ---
 
 # Network Egress Isolation (Docker)

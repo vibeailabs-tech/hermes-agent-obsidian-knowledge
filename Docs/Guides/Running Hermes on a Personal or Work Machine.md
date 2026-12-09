@@ -1,5 +1,5 @@
 ---
-title: Running Hermes on a Personal or Work Machine
+title: "Running Hermes on a Personal or Work Machine"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/secure-hermes-on-a-work-machine"
 aliases:
-  - secure-hermes-on-a-work-machine
+  - "secure-hermes-on-a-work-machine"
 description: "A security-posture walkthrough for running Hermes Agent on the machine you live on — what the defaults protect, how to tighten further, and how to undo mistakes"
 ---
 
 # Running Hermes on a Personal or Work Machine
-
 
 You're about to run an agent on the machine you live on — a personal laptop or an employer-managed workstation. What's the safe posture?
 
@@ -64,7 +63,7 @@ approvals:
     - "dd if=* of=/dev/*"
 ```
 
-Patterns are case-insensitive [fnmatch](https://docs.python.org/3/library/fnmatch.html) globs matched against the whole command text, and matching runs over the same normalized/deobfuscated variants the dangerous-pattern detector uses, so simple quoting tricks don't slip past a rule. Always quote patterns — a bare leading `*` is a YAML parse error. Changes take effect immediately, no restart needed. Details: [[Security#User-Defined Deny Rules (approvals.deny)|User-Defined Deny Rules]].
+Patterns are case-insensitive [fnmatch](https://docs.python.org/3/library/fnmatch.html) globs matched against the whole command text, and matching runs over the same normalized/deobfuscated variants the dangerous-pattern detector uses, so simple quoting tricks don't slip past a rule. Always quote patterns — a bare leading `*` is a YAML parse error. Changes take effect immediately, no restart needed. Details: [[Security#User-Defined Deny Rules (`approvals.deny`)|User-Defined Deny Rules]].
 
 ### Sandbox file writes
 
@@ -77,7 +76,7 @@ export HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
 Sensitive paths inside the safe root are still blocked — pointing it at `$HOME` does not allow writing `~/.ssh/id_rsa`.
 
 > [!warning]
-> Don't add this to `~/.hermes/.env` casually. If you set it to a project directory only, the agent cannot write to `~/.hermes/cron/jobs.json`, profile skills, or other Hermes state outside that prefix. Include your Hermes home as a second root, as above.
+> Don't add this to `~/.hermes/.env` casually. If you set it to a project directory only, the agent cannot write to `~/.hermes/cron/jobs.json`, agent skills, or other Hermes state outside that prefix. Include your Hermes home as a second root, as above.
 
 ### Move command execution off the host
 
@@ -98,7 +97,7 @@ terminal:
 
 Every Docker container runs with hardened settings — all Linux capabilities dropped (with a minimal add-back set), `no-new-privileges`, a process-count limit, and size-limited tmpfs mounts. With a container backend, destructive commands inside the container can't harm the host, which is why dangerous-command checks are skipped there.
 
-For `ssh`, set `terminal.backend: ssh` in `config.yaml` and provide host details via `TERMINAL_SSH_HOST`, `TERMINAL_SSH_USER`, and `TERMINAL_SSH_KEY` in `~/.hermes/.env`. See [[Security#Network Isolation|Network Isolation]].
+For `ssh`, set `terminal.backend: ssh` in `config.yaml` and provide host details via `TERMINAL_SSH_HOST`, `TERMINAL_SSH_USER`, and `TERMINAL_SSH_KEY` in `~/.hermes/.env`. See [[Security#Network Isolation]].
 
 ### If messaging is on: allowlists and pairing
 
@@ -143,7 +142,7 @@ Then, in a session:
 
 ## What This Threat Model Is — and Isn't
 
-Be clear-eyed about what these controls defend against. As the [[Security#User-Defined Deny Rules (approvals.deny)]] guide puts it:
+Be clear-eyed about what these controls defend against. As the [[Security#User-Defined Deny Rules (`approvals.deny`)|Security]] guide puts it:
 
 > Deny rules are a guardrail against an honest-but-wrong agent, the same threat model as the dangerous-pattern detector. They are not a sandbox against a deliberately adversarial process — for that, use an isolated backend (Docker, Modal) or an egress-restricted environment.
 

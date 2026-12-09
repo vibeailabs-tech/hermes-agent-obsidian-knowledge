@@ -1,5 +1,5 @@
 ---
-title: Tools Runtime
+title: "Tools Runtime"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/tools-runtime"
 aliases:
-  - tools-runtime
+  - "tools-runtime"
 description: "Runtime behavior of the tool registry, toolsets, dispatch, and terminal environments"
 ---
 
 # Tools Runtime
-
 
 Hermes tools are self-registering functions grouped into toolsets and executed through a central registry/dispatch system.
 
@@ -233,7 +232,7 @@ It also supports:
 
 `terminal_backends/process_registry_checkpoint.py` owns running-process checkpoints and
 PID-safe adoption. Completed output is separate: `terminal_backends/process_registry_results.py`
-writes one atomic, redacted receipt per process under the profile's
+writes one atomic, redacted receipt per process under the agent's
 `logs/process-results/`. Producers cannot overwrite another parent's results by
 rewriting the shared PID checkpoint. The registry persists the receipt before
 releasing its completion event; one-shot linger waits on that event. The existing
@@ -241,7 +240,7 @@ process query methods load retained snapshots without adopting PIDs or enqueuing
 notifications. Reads require the commissioning durable session or its compression
 continuation; knowing a handle alone does not authorize a retained result read.
 The registry captures that owner before starting any output reader, including on
-CLI and non-notifying processes, and preserves the producer's profile context in
+CLI and non-notifying processes, and preserves the producer's agent context in
 reader threads. Receipt redaction is forced independently of live-output opt-out;
 retention is bounded by age and count.
 

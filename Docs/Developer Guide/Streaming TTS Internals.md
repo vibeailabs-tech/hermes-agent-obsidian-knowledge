@@ -1,5 +1,5 @@
 ---
-title: Streaming TTS Internals
+title: "Streaming TTS Internals"
 type: source
 tags:
   - hermes
@@ -7,7 +7,7 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/streaming-tts"
 aliases:
-  - streaming-tts
+  - "streaming-tts"
 description: "Sentence chunker, streaming provider ABC, capability matrix and how to add a streaming TTS provider"
 ---
 

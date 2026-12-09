@@ -1,5 +1,5 @@
 ---
-title: Gateway command parity
+title: "Gateway command parity"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-command-parity"
 aliases:
-  - gateway-command-parity
-description: What each local client does with every slash command on the shared gateway
+  - "gateway-command-parity"
+description: "What each local client does with every slash command on the shared gateway"
 ---
 
 # Gateway command parity

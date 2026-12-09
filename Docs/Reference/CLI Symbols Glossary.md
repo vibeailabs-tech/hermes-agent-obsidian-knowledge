@@ -1,5 +1,5 @@
 ---
-title: CLI Symbols Glossary
+title: "CLI Symbols Glossary"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - reference
 source: "https://hermes-agent.nousresearch.com/docs/reference/cli-symbols"
 aliases:
-  - cli-symbols
+  - "cli-symbols"
 description: "What every symbol in the Hermes terminal UI means — transcript markers, status-bar badges, overlay glyphs, and approval prompts."
 ---
 
 # CLI Symbols Glossary
-
 
 The Hermes terminal interfaces speak a compact visual language: dots, chevrons, braille spinners, and status glyphs. This page is the decoder ring. It covers the [[TUI]] (where most of these render) and notes the pieces shared with the [[CLI Interface|Classic CLI]].
 

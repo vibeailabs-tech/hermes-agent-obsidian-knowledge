@@ -1,5 +1,5 @@
 ---
-title: Spotify
+title: "Spotify"
 type: source
 tags:
   - hermes
@@ -9,7 +9,6 @@ source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/spotify"
 ---
 
 # Spotify
-
 
 Hermes can control Spotify — playback, queue, search, playlists, saved tracks/albums, and listening history — through the official **`spotify` plugin** from the [[Plugins|plugin catalog]]. It uses Spotify's Web API with PKCE OAuth. The plugin is maintained by Nous Research in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/spotify) and is not part of Hermes core. Tokens are stored in `~/.hermes/auth.json` and refreshed automatically on 401; you only log in once per machine (refresh tokens expire after ~6 months; re-run `hermes spotify login` when they do).
 
@@ -21,10 +20,10 @@ Unlike Hermes' built-in OAuth integrations, Spotify requires every user to regis
 hermes plugins install spotify
 ```
 
-Plugins are installed per profile. To use Spotify in another profile, install it there too (`hermes -p <profile> plugins install spotify`).
+Plugins are installed per agent. To use Spotify in another agent, install it there too (`hermes -p <profile> plugins install spotify`).
 
 > [!info] Upgrading from a release that bundled Spotify
-> Nothing to do. Every profile that was already using Spotify (a Spotify login in its `auth.json`, or the `spotify` toolset listed in `platform_toolsets`) gets the plugin installed automatically from the catalog by `hermes update`, or the first time the profile starts if that step could not run (this honours `security.allow_lazy_installs`). Your login, the `spotify` toolset and the tool names carry over unchanged. The one visible change: `hermes auth spotify` is now `hermes spotify login` (and `hermes auth status spotify` / `hermes auth logout spotify` are `hermes spotify status` / `hermes spotify logout`); the old spelling prints the new one. If you later remove the plugin (`hermes plugins remove spotify`), it stays removed.
+> Nothing to do. Every agent that was already using Spotify (a Spotify login in its `auth.json`, or the `spotify` toolset listed in `platform_toolsets`) gets the plugin installed automatically from the catalog by `hermes update`, or the first time the agent starts if that step could not run (this honours `security.allow_lazy_installs`). Your login, the `spotify` toolset and the tool names carry over unchanged. The one visible change: `hermes auth spotify` is now `hermes spotify login` (and `hermes auth status spotify` / `hermes auth logout spotify` are `hermes spotify status` / `hermes spotify logout`); the old spelling prints the new one. If you later remove the plugin (`hermes plugins remove spotify`), it stays removed.
 
 ## Prerequisites
 
@@ -223,7 +222,7 @@ hermes cron add \
 - **The cron agent inherits your active toolsets.** Spotify must be enabled in `hermes tools` for the cron session to see the Spotify tools.
 - **Cron jobs run with `skip_memory=True`** so they don't write to your memory store.
 
-Full cron reference: [Cron Jobs](./cron).
+Full cron reference: [[Scheduled Tasks (Cron)|Cron Jobs]].
 
 ## Sign out
 

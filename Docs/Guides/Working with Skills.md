@@ -1,5 +1,5 @@
 ---
-title: Working with Skills
+title: "Working with Skills"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/work-with-skills"
 aliases:
-  - work-with-skills
+  - "work-with-skills"
 description: "Find, install, use, and create skills — on-demand knowledge that teaches Hermes new workflows"
 ---
 
 # Working with Skills
-
 
 Skills are on-demand knowledge documents that teach Hermes how to handle specific tasks — from generating ASCII art to managing GitHub PRs. This guide walks you through using them day to day.
 

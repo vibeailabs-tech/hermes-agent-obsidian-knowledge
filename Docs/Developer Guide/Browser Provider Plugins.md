@@ -1,5 +1,5 @@
 ---
-title: Browser Provider Plugins
+title: "Browser Provider Plugins"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/browser-provider-plugin"
 aliases:
-  - browser-provider-plugin
-description: How to build a cloud browser backend plugin for Hermes Agent
+  - "browser-provider-plugin"
+description: "How to build a cloud browser backend plugin for Hermes Agent"
 ---
 
 # Browser Provider Plugins

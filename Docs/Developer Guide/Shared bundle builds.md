@@ -1,5 +1,5 @@
 ---
-title: Shared bundle builds
+title: "Shared bundle builds"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/shared-bundle-builds"
 aliases:
-  - shared-bundle-builds
+  - "shared-bundle-builds"
 ---
 
 # Shared bundle builds
-
 
 Hermes separates dependency preparation, product builds, and distribution
 packaging. The compiler and agent-assembly interfaces live in

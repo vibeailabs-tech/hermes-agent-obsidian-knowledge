@@ -1,5 +1,5 @@
 ---
-title: Microsoft Teams
+title: "Microsoft Teams"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/teams"
 aliases:
-  - teams
-description: Set up Hermes Agent as a Microsoft Teams bot
+  - "teams"
+description: "Set up Hermes Agent as a Microsoft Teams bot"
 ---
 
 # Microsoft Teams
@@ -84,7 +84,7 @@ Copy the `https://` URL from the output — you'll use it in the next step. Leav
 
 The public tunnel URL uses HTTPS, but Hermes' local webhook listener uses plain HTTP. The tunnel terminates TLS and forwards HTTP to port `3978`; do not configure the local tunnel port as HTTPS.
 
-For production, point your bot's endpoint at your server's public domain instead (see [[Microsoft Teams#Production Deployment|Production Deployment]]).
+For production, point your bot's endpoint at your server's public domain instead (see [[Messaging Gateway|Production Deployment]]).
 
 ---
 
@@ -291,8 +291,8 @@ Make sure the public HTTPS endpoint is reachable from the internet and uses a va
 
 > [!warning]
 > **Always set `TEAMS_ALLOWED_USERS`** with the AAD object IDs of authorized users. Without this, anyone who can find or install your bot can interact with it.
->
-> Treat `TEAMS_CLIENT_SECRET` like a password — rotate it periodically via the Azure portal or Teams CLI.
+
+Treat `TEAMS_CLIENT_SECRET` like a password — rotate it periodically via the Azure portal or Teams CLI.
 
 - Store credentials in `~/.hermes/.env` with permissions `600` (`chmod 600 ~/.hermes/.env`)
 - The bot only accepts messages from users in `TEAMS_ALLOWED_USERS`; unauthorized messages are silently dropped

@@ -1,5 +1,5 @@
 ---
-title: Browser Automation
+title: "Browser Automation"
 type: source
 tags:
   - hermes
@@ -7,18 +7,17 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/browser"
 aliases:
-  - browser
+  - "browser"
 description: "Drive a real browser with browser_exec — Hermes-launched Chromium, cloud browsers, Lightpanda, or your own Chrome via CDP — for web interaction, form filling, scraping, and more."
 ---
 
 # Browser Automation
 
-
 The `browser` toolset gives the agent a real web browser. One tool does the
 driving — **`browser_exec`**, which runs model-written Python against the
 browser over the Chrome DevTools Protocol (CDP) — with three companion tools
 (`browser_cdp` and `browser_dialog` only while a CDP endpoint is configured, see
-[[Browser Automation#Companion tools|Companion tools]]):
+[[Browser Automation#Companion tools]]):
 
 | Tool | Purpose |
 |------|---------|
@@ -293,7 +292,7 @@ which hands them to the cloud provider — usually useless, since Browserbase et
 can't reach your LAN. Cloud-metadata URLs (`169.254.169.254`,
 `metadata.google.internal`) written in `browser_exec` code or in a URL a raw CDP call fetches are refused on
 every route, sidecar included; a page that redirects there on its own is not (see
-[[Security#What allow_private_urls covers, and what it doesn't]]).
+[[Security]]).
 
 The sidecar is the same local Chromium described [[Browser Automation#Local Chromium (default)|above]],
 so it needs that Chromium installed. Routing is decided from the URLs written in
@@ -362,38 +361,38 @@ credentials don't linger after you revoke consent.
 > profile, the agent gets a fresh browser **without your logins** for that session,
 > and its first browser result says why (`real_profile_unavailable`), so it can tell
 > you instead of acting as if it were signed in. That happens when:
->
-> - **Windows, first use only:** a running Chrome/Edge/Brave holds its cookie
->   database with an exclusive (deny-all) lock, so the first copy needs the browser
->   **fully quit**, including any background/tray instance (Chrome's "continue
->   running background apps when closed" keeps a `chrome.exe` alive after you close
->   the window). After one successful copy, a later launch with the browser open
->   reuses that copy instead: your logins are as of the last copy, and they refresh
->   the next time Hermes starts its browser while yours is closed.
-> - **Your default browser isn't a supported Chromium** (Firefox, a Beta/Dev/Canary
->   channel), or the pinned profile doesn't exist.
-> - **The cookie database is unreadable or corrupt**: the message names it and the
->   SQLite error.
-> - **Your browser deletes the copied cookies when it starts on the copy**: it can't
->   decrypt them because the copy's encryption key differs from your own profile's
->   (Chrome's app-bound cookie encryption on Windows does this). Hermes checks the
->   started copy's cookie jar against the snapshot, stops a copy that lost them and
->   says so. To browse signed in there, start your browser with a debugging port and
->   attach it with `/browser connect`.
->
-> On macOS and Linux a running Chrome holds `Login Data`, `Login Data For Account`
-> and `Web Data` (saved passwords and autofill) with a write lock, but `Cookies`
-> still copies, and cookies are what keep you signed in to sites. Hermes copies the
-> cookies and skips the locked password/autofill files, so you can keep your browser
-> open. Each database is copied through SQLite's online backup (never a raw file
-> copy, which could lose recent logins).
->
-> Set `browser.real_profile_autoclose: true` to let Hermes **offer to close the
-> browser for you** when it's holding the profile lock (the Windows case). Even with
-> this on, Hermes never closes it automatically: the agent asks you first, and only on
-> your approval runs `hermes browser close-profile` (terminates the browser process
-> tree bound to that profile, losing unsaved tabs). A new browser session then picks
-> up your profile.
+
+- **Windows, first use only:** a running Chrome/Edge/Brave holds its cookie
+  database with an exclusive (deny-all) lock, so the first copy needs the browser
+  **fully quit**, including any background/tray instance (Chrome's "continue
+  running background apps when closed" keeps a `chrome.exe` alive after you close
+  the window). After one successful copy, a later launch with the browser open
+  reuses that copy instead: your logins are as of the last copy, and they refresh
+  the next time Hermes starts its browser while yours is closed.
+- **Your default browser isn't a supported Chromium** (Firefox, a Beta/Dev/Canary
+  channel), or the pinned profile doesn't exist.
+- **The cookie database is unreadable or corrupt**: the message names it and the
+  SQLite error.
+- **Your browser deletes the copied cookies when it starts on the copy**: it can't
+  decrypt them because the copy's encryption key differs from your own profile's
+  (Chrome's app-bound cookie encryption on Windows does this). Hermes checks the
+  started copy's cookie jar against the snapshot, stops a copy that lost them and
+  says so. To browse signed in there, start your browser with a debugging port and
+  attach it with `/browser connect`.
+
+On macOS and Linux a running Chrome holds `Login Data`, `Login Data For Account`
+and `Web Data` (saved passwords and autofill) with a write lock, but `Cookies`
+still copies, and cookies are what keep you signed in to sites. Hermes copies the
+cookies and skips the locked password/autofill files, so you can keep your browser
+open. Each database is copied through SQLite's online backup (never a raw file
+copy, which could lose recent logins).
+
+Set `browser.real_profile_autoclose: true` to let Hermes **offer to close the
+browser for you** when it's holding the profile lock (the Windows case). Even with
+this on, Hermes never closes it automatically: the agent asks you first, and only on
+your approval runs `hermes browser close-profile` (terminates the browser process
+tree bound to that profile, losing unsaved tabs). A new browser session then picks
+up your profile.
 
 - **Supported browsers:** Chrome, Edge, Brave, Brave Origin, Chromium (whichever is your OS
   default). A non-Chromium default (e.g. Firefox) gets a fresh browser and a clear
@@ -483,44 +482,44 @@ If a browser isn't already running with remote debugging, Hermes will attempt to
 
 > [!tip]
 > To start a Chromium-family browser manually with CDP enabled, use a dedicated user-data-dir so the debug port actually comes up even if the browser is already running with your normal profile:
->
-> ```bash
-> # Linux — Brave
-> brave-browser \
->   --remote-debugging-port=9222 \
->   --user-data-dir=$HOME/.hermes/chrome-debug \
->   --no-first-run \
->   --no-default-browser-check &
->
-> # Linux — Google Chrome
-> google-chrome \
->   --remote-debugging-port=9222 \
->   --user-data-dir=$HOME/.hermes/chrome-debug \
->   --no-first-run \
->   --no-default-browser-check &
->
-> # macOS — Brave
-> "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" \
->   --remote-debugging-port=9222 \
->   --user-data-dir="$HOME/.hermes/chrome-debug" \
->   --no-first-run \
->   --no-default-browser-check &
->
-> # macOS — Google Chrome
-> "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
->   --remote-debugging-port=9222 \
->   --user-data-dir="$HOME/.hermes/chrome-debug" \
->   --no-first-run \
->   --no-default-browser-check &
-> ```
->
-> Then launch the Hermes CLI and run `/browser connect`.
->
-> **Why `--user-data-dir`?** Without it, launching a Chromium-family browser while a regular instance is already running typically opens a new window on the existing process — and that existing process was not started with `--remote-debugging-port`, so port 9222 never opens. A dedicated user-data-dir forces a fresh browser process where the debug port actually listens. `--no-first-run --no-default-browser-check` skips the first-launch wizard for the fresh profile.
->
-> **Chrome 136+ makes the dedicated profile mandatory.** Two separate mechanisms are in play, and neither applies once you pass a non-default `--user-data-dir`. First, since [Chrome 136](https://developer.chrome.com/blog/remote-debugging-port) `--remote-debugging-port` and `--remote-debugging-pipe` "will no longer be respected if attempting to debug the default Chrome data directory" — the flag is silently ignored, no dialog, and `/browser connect` (or `curl http://127.0.0.1:9222/json/version`) gets connection refused even from a cold start. Second, [Chrome 144+](https://developer.chrome.com/blog/chrome-devtools-mcp-debug-your-browser-session) adds an opt-in *approval* flow for debugging your real profile: you enable it under `chrome://inspect/#remote-debugging`, and Chrome then shows an **"Allow remote debugging?"** dialog for **every incoming connection** (not once per launch), with nothing listening until you press **Allow**. If you see that dialog, you are on the approval path, not the flag path. The fix is exactly the commands above: point `--user-data-dir` somewhere other than your default profile directory (e.g. `$HOME/.hermes/chrome-debug`), which needs neither the toggle nor the dialog. This applies to Chrome, Chromium, Edge, and Brave builds that have picked up the change.
->
-> A dedicated profile starts out signed out of everything. If you want the agent to browse with your existing logins *and* no approval dialog, use [[Browser Automation#Real profile browsing (use your own logins)|`browser.use_real_profile`]] instead: it snapshots your active profile into a copy and drives that, which is a non-default user-data-dir and so never triggers either mechanism.
+
+```bash
+# Linux — Brave
+brave-browser \
+  --remote-debugging-port=9222 \
+  --user-data-dir=$HOME/.hermes/chrome-debug \
+  --no-first-run \
+  --no-default-browser-check &
+
+# Linux — Google Chrome
+google-chrome \
+  --remote-debugging-port=9222 \
+  --user-data-dir=$HOME/.hermes/chrome-debug \
+  --no-first-run \
+  --no-default-browser-check &
+
+# macOS — Brave
+"/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" \
+  --remote-debugging-port=9222 \
+  --user-data-dir="$HOME/.hermes/chrome-debug" \
+  --no-first-run \
+  --no-default-browser-check &
+
+# macOS — Google Chrome
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --remote-debugging-port=9222 \
+  --user-data-dir="$HOME/.hermes/chrome-debug" \
+  --no-first-run \
+  --no-default-browser-check &
+```
+
+Then launch the Hermes CLI and run `/browser connect`.
+
+**Why `--user-data-dir`?** Without it, launching a Chromium-family browser while a regular instance is already running typically opens a new window on the existing process — and that existing process was not started with `--remote-debugging-port`, so port 9222 never opens. A dedicated user-data-dir forces a fresh browser process where the debug port actually listens. `--no-first-run --no-default-browser-check` skips the first-launch wizard for the fresh profile.
+
+**Chrome 136+ makes the dedicated profile mandatory.** Two separate mechanisms are in play, and neither applies once you pass a non-default `--user-data-dir`. First, since [Chrome 136](https://developer.chrome.com/blog/remote-debugging-port) `--remote-debugging-port` and `--remote-debugging-pipe` "will no longer be respected if attempting to debug the default Chrome data directory" — the flag is silently ignored, no dialog, and `/browser connect` (or `curl http://127.0.0.1:9222/json/version`) gets connection refused even from a cold start. Second, [Chrome 144+](https://developer.chrome.com/blog/chrome-devtools-mcp-debug-your-browser-session) adds an opt-in *approval* flow for debugging your real profile: you enable it under `chrome://inspect/#remote-debugging`, and Chrome then shows an **"Allow remote debugging?"** dialog for **every incoming connection** (not once per launch), with nothing listening until you press **Allow**. If you see that dialog, you are on the approval path, not the flag path. The fix is exactly the commands above: point `--user-data-dir` somewhere other than your default profile directory (e.g. `$HOME/.hermes/chrome-debug`), which needs neither the toggle nor the dialog. This applies to Chrome, Chromium, Edge, and Brave builds that have picked up the change.
+
+A dedicated profile starts out signed out of everything. If you want the agent to browse with your existing logins *and* no approval dialog, use [[Browser Automation#Real profile browsing (use your own logins)|`browser.use_real_profile`]] instead: it snapshots your active profile into a copy and drives that, which is a non-default user-data-dir and so never triggers either mechanism.
 
 When connected, `browser_exec`, `browser_cdp`, `browser_dialog` and `browser_vault` all drive your live browser instead of launching their own. The endpoint can also be set persistently with `browser.cdp_url` in `config.yaml` or the `BROWSER_CDP_URL` environment variable.
 
@@ -538,13 +537,13 @@ For that setup, prefer `chrome-devtools-mcp` through Hermes MCP support.
 
 See the MCP guide for the practical setup:
 
-- [[Use MCP with Hermes#WSL2: bridge Hermes in WSL to Windows Chrome]]
+- [[Use MCP with Hermes#WSL2: bridge Hermes in WSL to Windows Chrome|Use MCP with Hermes]]
 
-## Bot Desktop screen
+## Agent Screen
 
-On a gateway with the [[Bot Screen|Bot Desktop screen]] running, the bot's
+On a machine with the [[Agent Screen]] running, the agent's
 browser and the dock's **Browser** icon are the same headed Chromium with one
-persistent profile per bot, so you can take over, sign in to a site, and hand
+persistent browser profile per agent, so you can take over, sign in to a site, and hand
 the session back to the agent. See that page for the profile location and how
 `browser.executable_path` / `browser.user_data_dir` apply there.
 
@@ -632,10 +631,10 @@ hermes tools disable browser --platform telegram  # one gateway platform
 
 Camofox moved to a plugin: `hermes plugins install camofox`. Existing Camofox
 setups (`CAMOFOX_URL` set, or `browser.cloud_provider: camofox`) are migrated automatically on
-update: the plugin is installed and the core `browser` toolset is turned off in that profile. A
-profile that had disabled `browser` everywhere (`agent.disabled_toolsets`) gets `camofox` disabled
+update: the plugin is installed and the core `browser` toolset is turned off in that agent. An
+agent that had disabled `browser` everywhere (`agent.disabled_toolsets`) gets `camofox` disabled
 too, so browsing stays off.
-A `browser.camofox` block with no `CAMOFOX_URL` is not a Camofox setup. A profile that sets up the
+A `browser.camofox` block with no `CAMOFOX_URL` is not a Camofox setup. An agent that sets up the
 plugin after the update keeps `browser_exec` alongside it.
 
 ## Practical examples

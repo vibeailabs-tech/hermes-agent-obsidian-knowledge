@@ -1,5 +1,5 @@
 ---
-title: State DB Recovery
+title: "State DB Recovery"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/state-db-recovery"
 aliases:
-  - state-db-recovery
-description: How Hermes recovers state.db when the FTS index or the file itself is corrupt
+  - "state-db-recovery"
+description: "How Hermes recovers state.db when the FTS index or the file itself is corrupt"
 ---
 
 # State DB Recovery
@@ -85,7 +85,7 @@ or restore the newest snapshot from `state-snapshots/`.
 
 ## Explicit repair
 
-Stop every process that can open the profile database before repairing it.
+Stop every process that can open the agent's database before repairing it.
 Keep them stopped for the complete repair and verification window.
 
 ```bash

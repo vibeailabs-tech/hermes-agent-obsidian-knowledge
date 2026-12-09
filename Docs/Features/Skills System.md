@@ -1,5 +1,5 @@
 ---
-title: Skills System
+title: "Skills System"
 type: source
 tags:
   - hermes
@@ -7,18 +7,17 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills"
 aliases:
-  - skills
+  - "skills"
 description: "On-demand knowledge documents — progressive disclosure, agent-managed skills, and the Skills Hub"
 ---
 
 # Skills System
 
-
 Skills are on-demand knowledge documents the agent can load when needed. They follow a **progressive disclosure** pattern to minimize token usage and are compatible with the [agentskills.io](https://agentskills.io/specification) open standard.
 
 All skills live in **`~/.hermes/skills/`** — the primary directory and source of truth. On fresh install, bundled skills are copied from the repo. Hub-installed and agent-created skills also go here. The agent can modify or delete any skill.
 
-You can also point Hermes at **external skill directories** — additional folders scanned alongside the local one. See [[Skills System#External Skill Directories|External Skill Directories]] below.
+You can also point Hermes at **external skill directories** — additional folders scanned alongside the local one. See [[Skills System#External Skill Directories]] below.
 
 See also:
 
@@ -27,7 +26,7 @@ See also:
 
 ## Desktop install links
 
-Skill cards on the [Hermes Marketplace](https://hermes-agent.nousresearch.com/marketplace) have an **Install in Hermes**
+Skill cards on the [Hermes Marketplace](https://hermesagent.com/marketplace) have an **Install in Hermes**
 button that opens one of these links. Hermes Desktop accepts install links with a URL-encoded, source-qualified skill
 target: `official/...` for optional skills, `clawhub/...` for ClawHub, and an
 explicit repository path for bundled skills rather than an ambiguous bare name.
@@ -41,9 +40,9 @@ Desktop shows **Install “skill-name”?** with separate **Source** and **Insta
 rows. Cancel makes no changes. After confirmation the dialog shows **Installing…**,
 then **Installed** and a completion notification; errors stay in the dialog so you
 can retry. Installation goes through the normal Skills Hub pipeline (security scan,
-action log, installed-list refresh). If you switch profile or connection while the
+action log, installed-list refresh). If you switch agent or connection while the
 confirmation is open, reopen the link for the new destination; a link cannot bypass
-scanning or pick a different profile. Open conversations are told about the new skill on their next message.
+scanning or pick a different agent. Open conversations are told about the new skill on their next message.
 
 The `skill/install` route needs an updated Desktop build. If the app is missing or
 does not recognize the link, run `hermes skills install <identifier>` with the
@@ -51,21 +50,21 @@ same source-qualified target.
 
 ## Starting with a blank slate
 
-By default every profile is seeded with the bundled skill catalog, and each `hermes update` adds any newly bundled skills. If you want a profile with **no bundled skills** — and that stays empty across updates — you have two paths:
+By default every agent is seeded with the bundled skill catalog, and each `hermes update` adds any newly bundled skills. If you want an agent with **no bundled skills** — and that stays empty across updates — you have two paths:
 
-**At install time** (applies to the default `~/.hermes` profile): the
+**At install time** (applies to the default `~/.hermes` agent): the
 installer has no `--no-skills` flag. Its setup stage asks whether to seed the
 bundled catalog when you pick the Blank Slate setup; answering no writes the
 opt-out marker described below. Non-interactive installs seed the catalog, so
-run `hermes skills opt-out` afterwards if you want the profile empty.
+run `hermes skills opt-out` afterwards if you want the agent empty.
 
-**At profile-create time** (named profiles):
+**At agent creation time** (named agents):
 
 ```bash
 hermes profile create research --no-skills
 ```
 
-**On an already-installed profile** (default or named), toggle it at runtime:
+**On an already-installed agent** (default or named), toggle it at runtime:
 
 ```bash
 hermes skills opt-out            # stop future seeding — nothing on disk is touched
@@ -73,7 +72,7 @@ hermes skills opt-out --remove   # also delete UNMODIFIED bundled skills (confir
 hermes skills opt-in --sync      # undo: remove the marker and re-seed now
 ```
 
-All of these paths write a `.no-bundled-skills` marker into the profile directory. While the marker is present, the installer, `hermes update`, and any skill sync all skip bundled-skill seeding for that profile. Delete the marker (or run `hermes skills opt-in`) to re-enable.
+All of these paths write a `.no-bundled-skills` marker into the agent directory. While the marker is present, the installer, `hermes update`, and any skill sync all skip bundled-skill seeding for that agent. Delete the marker (or run `hermes skills opt-in`) to re-enable.
 
 > [!note] Safe by default
 > `hermes skills opt-out` only stops *future* seeding — it never deletes anything already on disk. The optional `--remove` flag deletes bundled skills **only** when they are unmodified (byte-identical to the version Hermes installed). Skills you have edited, skills installed from the hub, and skills you wrote yourself are always kept.
@@ -174,7 +173,7 @@ with a directory field, a URL field, and an open-ended text box; it composes a
 
 There is no model-tool footprint: `/learn` builds a standards-guided prompt and
 hands it to the agent as a normal turn. The agent saves the result with the
-`skill_manage` tool, so the [[Skills System#Gating agent skill writes (skills.write_approval)|write-approval gate]]
+`skill_manage` tool, so the [[Skills System|write-approval gate]]
 applies if you have it on.
 
 ## Progressive Disclosure
@@ -320,7 +319,7 @@ required_environment_variables:
 
 When a missing value is encountered, Hermes asks for it securely only when the skill is actually loaded in the local CLI. You can skip setup and keep using the skill. Messaging surfaces never ask for secrets in chat — they tell you to use `hermes setup` or `~/.hermes/.env` locally instead.
 
-Once set, declared env vars are **automatically passed through** to `execute_code` and `terminal` sandboxes — the skill's scripts can use `$TENOR_API_KEY` directly. For non-skill env vars, use the `terminal.env_passthrough` config option. See [[Security#Environment Variable Passthrough|Environment Variable Passthrough]] for details.
+Once set, declared env vars are **automatically passed through** to `execute_code` and `terminal` sandboxes — the skill's scripts can use `$TENOR_API_KEY` directly. For non-skill env vars, use the `terminal.env_passthrough` config option. See [[Security#Environment Variable Passthrough]] for details.
 
 ### Skill Config Settings
 
@@ -338,7 +337,7 @@ metadata:
 
 Settings are stored under `skills.config` in your config.yaml. `hermes config migrate` prompts for unconfigured settings, and `hermes config show` displays them. When a skill loads, its resolved config values are injected into the context so the agent knows the configured values automatically.
 
-See [[Hermes Agent Configuration#Skill Settings|Skill Settings]] and [[Creating Skills#Config Settings (config.yaml)|Creating Skills — Config Settings]] for details.
+See [[Hermes Agent Configuration#Skill Settings]] and [[Creating Skills#Config Settings (config.yaml)|Creating Skills — Config Settings]] for details.
 
 ## Skill Directory Structure
 
@@ -430,8 +429,8 @@ Paths support `~` expansion and `${VAR}` environment variable substitution.
 ### How it works
 
 - **Create locally, update in place**: New agent-created skills are written to `~/.hermes/skills/` (or `skills.create_dir` when configured — see below). Existing skills are modified where they are found, including skills under `external_dirs`, when the agent uses `skill_manage` actions such as `patch` (targeted or full rewrite), `write_file`, `remove_file`, or `delete`.
-- **External dirs are not a write-protection boundary**: If an external skill directory is writable by the Hermes process, agent-managed skill updates can change files in that directory. Use filesystem permissions or a separate profile/toolset setup if shared external skills must stay read-only.
-- **Precedence**: If the same skill name exists in more than one directory, the higher-precedence directory wins everywhere — skill index, `skills_list`, `hermes skills list`, `skill_view`, slash commands, `-s` preload and cron: `project → local (~/.hermes/skills/) → skills.create_dir → external_dirs`. The hidden copy is logged as shadowed. See [[Skills System#Duplicate skill names|Duplicate skill names]].
+- **External dirs are not a write-protection boundary**: If an external skill directory is writable by the Hermes process, agent-managed skill updates can change files in that directory. Use filesystem permissions or a separate agent/toolset setup if shared external skills must stay read-only.
+- **Precedence**: If the same skill name exists in more than one directory, the higher-precedence directory wins everywhere — skill index, `skills_list`, `hermes skills list`, `skill_view`, slash commands, `-s` preload and cron: `project → local (~/.hermes/skills/) → skills.create_dir → external_dirs`. The hidden copy is logged as shadowed. See [[Skills System#Duplicate skill names]].
 - **Full integration**: External skills appear in the system prompt index, `skills_list`, `skill_view`, and as `/skill-name` slash commands — no different from local skills.
 - **Non-existent paths are silently skipped**: If a configured directory doesn't exist, Hermes ignores it without errors. Useful for optional shared directories that may not be present on every machine.
 
@@ -455,7 +454,7 @@ All four skills appear in your skill index. If you create a new skill called `my
 
 ## Redirecting Skill Creation (`skills.create_dir`)
 
-By default the agent writes new skills to the profile-local `~/.hermes/skills/`. If you want agent-created skills to land somewhere else — a shared "brain" directory, a git-tracked repo, or a fleet-wide skills volume — set `create_dir` under the `skills` section:
+By default the agent writes new skills to the agent-local `~/.hermes/skills/`. If you want agent-created skills to land somewhere else — a shared "brain" directory, a git-tracked repo, or a fleet-wide skills volume — set `create_dir` under the `skills` section:
 
 ```yaml
 skills:
@@ -467,7 +466,7 @@ What this changes:
 - **`skill_manage` create writes there.** New skills (including category subdirectories) are created under `create_dir` instead of the local skills dir. The directory is created on first write if it doesn't exist.
 - **The agent's instructions follow the config.** Every agent-facing instruction that names the skill-creation path — the `skill_manage` tool description and related prompt text — dynamically renders the configured directory, so the agent is told to create skills there. No system-prompt overrides or filesystem tricks needed.
 - **The directory is fully integrated.** Skills under `create_dir` are scanned alongside the local dir: they appear in the skill index, `skills_list`, `skill_view`, slash commands, and can be patched or deleted like any local skill.
-- **Everything else stays local.** Existing skills are still modified in place wherever they live; bundled skill sync, the hub, and the curator keep operating on the profile-local dir.
+- **Everything else stays local.** Existing skills are still modified in place wherever they live; bundled skill sync, the hub, and the curator keep operating on the agent-local dir.
 
 Paths support `~` expansion and `${VAR}` substitution; relative paths resolve against your Hermes home. Setting `create_dir` to the local skills dir is the same as leaving it unset.
 
@@ -503,7 +502,7 @@ Trusted roots are stored in `skills.trusted_project_dirs` in `~/.hermes/config.y
 
 ### Precedence
 
-Project skills are the **highest-precedence tier**: `project → local (~/.hermes/skills/) → skills.create_dir → external_dirs`. A project skill named `deploy` overrides a same-named profile or bundled skill for sessions inside that repo — that's the point: vendored repo skills win on their home turf, without touching your global profile. Project skills are tagged `[project]` in the agent's skill index so provenance stays visible.
+Project skills are the **highest-precedence tier**: `project → local (~/.hermes/skills/) → skills.create_dir → external_dirs`. A project skill named `deploy` overrides a same-named agent or bundled skill for sessions inside that repo — that's the point: vendored repo skills win on their home turf, without touching your agent's own skills. Project skills are tagged `[project]` in the agent's skill index so provenance stays visible.
 
 Like external dirs, project skill directories are treated as repo-owned: autonomous skill maintenance (the curator) never modifies them, and new agent-created skills always go to `~/.hermes/skills/`.
 
@@ -675,7 +674,7 @@ applied**, with an error naming the key the text sits in and where to move it.
 ### Gating agent skill writes (`skills.write_approval`)
 
 By default the agent writes skills freely — including from the [background
-self-improvement review](./memory.md#controlling-memory-writes-write_approval)
+self-improvement review](https://hermesagent.com/docs/user-guide/features/memory#controlling-memory-writes-write_approval)
 that runs after a turn. If you'd rather approve every skill write first
 (small models that misjudge what they learned, secure environments, or just
 wanting eyes on the self-improvement loop), turn on the write-approval gate:
@@ -705,17 +704,17 @@ reviewed with the same familiar approve/deny flow as dangerous commands:
 The review surface works in the interactive CLI and on messaging platforms
 (diff output is truncated for chat bubbles — read the full diff on the CLI or
 in the pending JSON file). Memory writes have the same gate under
-`memory.write_approval` — see [[Persistent Memory#Controlling memory writes (write_approval)|Controlling memory writes]].
+`memory.write_approval` — see [[Persistent Memory|Controlling memory writes]].
 
 To stop the agent from changing one *specific* skill at all, lock it:
 `hermes curator lock <skill>` (or the lock switch in Desktop). A locked skill stays
 readable and auto-loadable, but `skill_manage`, `write_file`, `patch` and `terminal`
 all refuse to change it, in every kind of session; your own edits still work. See
-[[Curator#Locking a skill|Locking a skill]].
+[[Curator#Locking a skill]].
 
 > The separate `skills.guard_agent_created` setting is a content scanner
 > (dangerous-pattern heuristics), not an approval gate — the two are
-> independent. See [[Hermes Agent Configuration#Guard on agent-created skill writes|Guard on agent-created skill writes]].
+> independent. See [[Hermes Agent Configuration#Guard on agent-created skill writes]].
 
 ## Skills Hub
 
@@ -769,7 +768,7 @@ Hermes currently integrates with these skills ecosystems and discovery sources:
 
 These are maintained in the Hermes repository itself and install with built-in trust.
 
-- Catalog: [Official Optional Skills Catalog](../../reference/optional-skills-catalog)
+- Catalog: [[Optional Skills Catalog|Official Optional Skills Catalog]]
 - Source in repo: `optional-skills/`
 - Example:
 
@@ -832,7 +831,7 @@ hermes skills tap add myorg/skills-repo
 [skills.sh schema](https://skills.sh/schemas/skills.sh.schema.json). Its
 `groupings` (each with a `title` and a list of skill names) are read at index
 time and become the category labels shown in the
-[Hermes Marketplace](https://hermes-agent.nousresearch.com/marketplace) — instead of a
+[Hermes Marketplace](https://hermesagent.com/marketplace) — instead of a
 tag-derived guess. This is generic: any tap that ships the file gets real
 categorization, no Hermes-side changes required.
 
@@ -953,7 +952,7 @@ hermes skills update react --force   # Overwrite a skill you've edited locally
 
 This uses the stored source identifier plus the current upstream bundle content hash to detect drift.
 
-Checks skip network requests for missing or non-directory installs (`orphaned`) and unsafe or unresolvable recorded paths (`invalid_install`). Missing-directory entries can be removed with `hermes skills uninstall <name>`; invalid paths require inspecting and repairing the active profile's `skills/.hub/lock.json` before retrying. No entries are removed automatically.
+Checks skip network requests for missing or non-directory installs (`orphaned`) and unsafe or unresolvable recorded paths (`invalid_install`). Missing-directory entries can be removed with `hermes skills uninstall <name>`; invalid paths require inspecting and repairing the active agent's `skills/.hub/lock.json` before retrying. No entries are removed automatically.
 
 Valid installs continue to use their source adapter’s existing synchronous fetch and transport timeouts. There is no strict total deadline for an update check: an unreachable or slow source for an existing install can still delay later entries.
 
@@ -1110,8 +1109,8 @@ The same command works in chat as a slash command:
 /skills reset google-workspace --restore
 ```
 
-> [!note] Profiles
-> Each profile has its own `.bundled_manifest` under its own `HERMES_HOME`, so `hermes -p coder skills reset <name>` only affects that profile.
+> [!note] Agents
+> Each agent has its own `.bundled_manifest` under its own `HERMES_HOME`, so `hermes -p coder skills reset <name>` only affects that agent.
 
 ### Slash commands (inside chat)
 

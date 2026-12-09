@@ -1,5 +1,5 @@
 ---
-title: Session Heartbeats
+title: "Session Heartbeats"
 type: source
 tags:
   - hermes
@@ -7,7 +7,7 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/heartbeat"
 aliases:
-  - heartbeat
+  - "heartbeat"
 description: "/heartbeat retired into /loop: /heartbeat every 10m X is now /loop 10m X --later --forever."
 ---
 
@@ -42,4 +42,4 @@ A heartbeat saved before the change keeps firing, uncapped, on its old schedule.
 
 `/loop pause`, `/loop resume` and `/loop stop` act on it while the session has no `/loop` of its own.
 
-See [[Recurring Loops]] for everything `/loop` does, and [`hermes cron`](./cron) for durable schedules that run outside a conversation.
+See [[Recurring Loops]] for everything `/loop` does, and [[Scheduled Tasks (Cron)|`hermes cron`]] for durable schedules that run outside a conversation.

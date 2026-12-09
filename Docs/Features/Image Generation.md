@@ -1,5 +1,5 @@
 ---
-title: Image Generation
+title: "Image Generation"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/image-generation"
 aliases:
-  - image-generation
+  - "image-generation"
 description: "Generate images via FAL.ai — 11 models including FLUX 2, GPT Image (1.5 & 2), Nano Banana Pro, Ideogram, Recraft V4 Pro, Krea 2, and more, selectable via `hermes tools`."
 ---
 
 # Image Generation
-
 
 Hermes Agent generates images from text prompts via FAL.ai. Eleven models are supported out of the box, each with different speed, quality, and cost tradeoffs. The active model is user-configurable via `hermes tools` and persists in `config.yaml`.
 
@@ -38,10 +37,10 @@ Prices are FAL's pricing at time of writing; check [fal.ai](https://fal.ai/) for
 
 > [!tip] Nous Subscribers
 > If you have a paid [Nous Portal](https://portal.nousresearch.com) subscription, you can use image generation through the **[[Nous Tool Gateway|Tool Gateway]]** without a FAL API key. Your model selection persists across both paths. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** as the image-gen backend via `hermes tools`.
->
-> The **Nous Subscription** row is the only managed row. Its model picker spans every gateway the subscription runs — the FAL catalog above, native **Krea 3** (`krea-3`) and **Krea 2** (`krea-2-medium`, `krea-2-large`, `krea-2-medium-turbo`) and any Nous Portal image models — each model listed once, and the model you pick decides which gateway serves the request. Free tool-pool accounts see the FAL models only; Krea and Portal models are paid-subscription. With Krea 3 selected, `image_url` is a picture to edit (up to 4 reference images in total; an edit keeps the picture's own framing) and `image_generate` offers `thinking` (`fast` or `high`) and `resolution` (`1K` or `2K`). With a Krea 2 model selected, it offers Krea's `creativity` setting and its `intensity`, `complexity` and `movement` sliders (-100 to 100) instead.
->
-> If the managed gateway returns `HTTP 4xx` for a specific model, that model isn't yet proxied on the portal side — the agent will tell you so, with remediation steps (switch to FAL.ai in `hermes tools` with your own `FAL_KEY` for direct access, or pick a different model).
+
+The **Nous Subscription** row is the only managed row. Its model picker spans every gateway the subscription runs — the FAL catalog above, native **Krea 3** (`krea-3`) and **Krea 2** (`krea-2-medium`, `krea-2-large`, `krea-2-medium-turbo`) and any Nous Portal image models — each model listed once, and the model you pick decides which gateway serves the request. Free tool-pool accounts see the FAL models only; Krea and Portal models are paid-subscription. With Krea 3 selected, `image_url` is a picture to edit (up to 4 reference images in total; an edit keeps the picture's own framing) and `image_generate` offers `thinking` (`fast` or `high`) and `resolution` (`1K` or `2K`). With a Krea 2 model selected, it offers Krea's `creativity` setting and its `intensity`, `complexity` and `movement` sliders (-100 to 100) instead.
+
+If the managed gateway returns `HTTP 4xx` for a specific model, that model isn't yet proxied on the portal side — the agent will tell you so, with remediation steps (switch to FAL.ai in `hermes tools` with your own `FAL_KEY` for direct access, or pick a different model).
 
 ### Get a FAL API Key
 
@@ -321,18 +320,18 @@ FAL models with an editing endpoint: `flux-2/klein/9b`, `flux-2-pro`,
 edit-capable model.
 
 > [!note] OpenAI (Codex auth): the backend decides quality and size
->
-> Hermes posts straight to the Codex backend's native
-> `images/generations` / `images/edits` endpoints (the same route the official
-> Codex client uses), so no chat model is involved and the call does not depend
-> on which chat models your ChatGPT plan currently has. The backend, however,
-> treats `model`, `quality` and `size` as advisory: it may return a different
-> quality tier or geometry than requested (a portrait request can come back
-> square). The result carries `reported_quality`, `reported_size` and
-> `pixel_size` alongside what was requested, plus `imagegen_request_id` for
-> OpenAI support. For exact control over quality and size, configure the
-> **OpenAI** (API key), **FAL**, or **xAI** backend instead.
->
+
+Hermes posts straight to the Codex backend's native
+`images/generations` / `images/edits` endpoints (the same route the official
+Codex client uses), so no chat model is involved and the call does not depend
+on which chat models your ChatGPT plan currently has. The backend, however,
+treats `model`, `quality` and `size` as advisory: it may return a different
+quality tier or geometry than requested (a portrait request can come back
+square). The result carries `reported_quality`, `reported_size` and
+`pixel_size` alongside what was requested, plus `imagegen_request_id` for
+OpenAI support. For exact control over quality and size, configure the
+**OpenAI** (API key), **FAL**, or **xAI** backend instead.
+
 
 The active model's editing capability is surfaced in the tool description at
 runtime, so the agent knows whether `image_url` will be honored before it

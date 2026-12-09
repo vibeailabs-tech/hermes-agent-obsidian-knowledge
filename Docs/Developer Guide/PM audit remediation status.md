@@ -1,5 +1,5 @@
 ---
-title: PM audit remediation status
+title: "PM audit remediation status"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/pm-audit-status"
 aliases:
-  - pm-audit-status
+  - "pm-audit-status"
 ---
 
 # PM audit remediation status
-
 
 This is a historical audit record, not a current-head release status page.
 Counts and native receipts below apply only to the revisions they name.

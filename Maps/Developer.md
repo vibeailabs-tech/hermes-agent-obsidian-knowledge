@@ -34,7 +34,7 @@ Mục trong docs gốc: Developer Guide.
 - [[CLI Internals]] — How hermes_cli is shaped: slash dispatch, config loaders, the skin engine, the transactional update pipeline, and process-identity rules
 - [[Codebase Ownership Map]] — Which directories belong to which subsystem, and where the right docs entry point lives for each
 - [[Background completion backlogs]]
-- [[Config Backend Seam]] — Where a profile's user config.yaml is read and written: the ConfigBackend seam, the file and remote backends, and the CI lints that keep every caller on it
+- [[Config Backend Seam]] — Where an agent's user config.yaml is read and written: the ConfigBackend seam, the file and remote backends, and the CI lints that keep every caller on it
 - [[Context Engine Plugins]] — How to build a context engine plugin that replaces the built-in ContextCompressor
 - [[Cron Internals]] — How Hermes stores, schedules, edits, pauses, skill-loads, and delivers cron jobs
 - [[Delegation Provider Plugins]]
@@ -46,14 +46,14 @@ Mục trong docs gốc: Developer Guide.
 - [[Gateway Monitoring]] — Health export, structured diagnostics, fleet queries and how to extend the monitoring plane
 - [[Gateway Session Lifecycle]] — SessionSource, SessionEntry, SessionStore, session-key rules and multi-user isolation in the gateway
 - [[Gateway over SSH - client contract|Gateway over SSH: client contract]] — How an SSH-tunnel client (Desktop or mobile SSH mode) reaches the gateway with hermes gateway attach and hermes gateway tickets
-- [[Hosted rooms across local profile owners]]
+- [[Hosted rooms across local agent owners]]
 - [[Image Generation Provider Plugins]] — How to build an image-generation backend plugin for Hermes Agent
 - [[macOS bundle updates]]
 - [[Memory Provider Plugins]] — How to build a memory provider plugin for Hermes Agent
 - [[Micro-compaction]] — How micro-compaction amortizes context compression cost: triggers, tail sizing, the cached-prefix trade-off
 - [[Middleware]] — Behavior-changing plugin middleware for LLM and tool calls: contract, execution order, examples
 - [[Model Provider Plugins]] — How to build a model provider (inference backend) plugin for Hermes Agent
-- [[Multiplexing Gateway Internals]] — Design of the one-gateway-for-all-profiles mode: scope composition, secret scope, inbound routing, persistence
+- [[Multiplexing Gateway Internals]] — Design of the one-gateway-for-all-agents mode: scope composition, secret scope, inbound routing, persistence
 - [[Observer Hooks]] — Read-only telemetry contract for plugins: event families, correlation IDs, payload safety
 - [[Plugin LLM Access]] — Run any LLM call from inside a plugin via ctx.llm — chat or structured, sync or async. Host-owned auth, fail-closed trust gate, optional JSON Schema validation.
 - [[Build a Hermes Plugin]] — Step-by-step guide to building a complete Hermes plugin with tools, hooks, data files, and skills

@@ -1,5 +1,5 @@
 ---
-title: Persistent Goals
+title: "Persistent Goals"
 type: source
 tags:
   - hermes
@@ -7,7 +7,7 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/goals"
 aliases:
-  - goals
+  - "goals"
 description: "Set a standing goal and let Hermes keep working across turns until it's done. Our take on the Ralph loop."
 ---
 
@@ -32,16 +32,16 @@ Tasks where the agent does one turn and stops don't need `/goal`. Tasks where *y
 
 ## Goals vs Kanban: which one do I want?
 
-`/goal` and [Kanban](./kanban) both keep Hermes working without you re-prompting, so it's tempting to assume one flows into the other. It doesn't — the boundary is sharp:
+`/goal` and [[Kanban (Multi-Agent Board)|Kanban]] both keep Hermes working without you re-prompting, so it's tempting to assume one flows into the other. It doesn't — the boundary is sharp:
 
-- **`/goal` is single-session.** The loop feeds continuation prompts back into *this* conversation until the judge says done. Setting a goal never creates a kanban card, never assigns work to another profile, and never fans out. There is no handoff to the board, implicit or otherwise.
+- **`/goal` is single-session.** The loop feeds continuation prompts back into *this* conversation until the judge says done. Setting a goal never creates a kanban card, never assigns work to another agent, and never fans out. There is no handoff to the board, implicit or otherwise.
 - **Kanban is a board of many tasks.** Each card is dispatched to its own worker process with its own session. Cards, dependencies, assignees, and handoffs live on the board — not in `/goal`.
-- **The overlap is deliberate, and small.** A kanban card created with `--goal` runs the same Ralph-style continuation engine as `/goal` — but *inside that one card's worker session*. It borrows the engine, not the board. See [Goal-mode cards](./kanban#goal-mode-cards---goal).
+- **The overlap is deliberate, and small.** A kanban card created with `--goal` runs the same Ralph-style continuation engine as `/goal` — but *inside that one card's worker session*. It borrows the engine, not the board. See [[Kanban (Multi-Agent Board)#Goal-mode cards (`--goal`)|Goal-mode cards]].
 
 | You want | Reach for |
 |---|---|
 | Keep iterating on one task in this chat until it's done | `/goal <text>` |
-| Many independent tasks, with dependencies, handoffs, or multiple profiles | [Kanban](./kanban) — `hermes kanban create …` |
+| Many independent tasks, with dependencies, handoffs, or multiple agents | [[Kanban (Multi-Agent Board)|Kanban]] — `hermes kanban create …` |
 | One card on the board that should keep iterating until its acceptance criteria are met | A kanban card with `--goal` |
 
 > [!note]
@@ -67,7 +67,7 @@ What you'll see:
 |---|---|
 | `/goal <text>` | Set (or replace) the standing goal. Kicks off the first turn immediately so you don't need to send a separate message. On a messaging platform, a `/goal` sent as the caption of a photo or file keeps that attachment on the kickoff turn. |
 | `/goal -- <text>` | Set goal text that starts with a control word (`/goal -- pause the nightly cron`). Without `--`, `resume`/`continue`/`unpause`/`pause`/`status`/`show`/`unwait` followed by words run the control command and ignore the rest. |
-| `/goal draft <text>` | Draft a structured completion contract from a plain-language objective, then set it. See [[Persistent Goals#Completion contracts|Completion contracts]]. |
+| `/goal draft <text>` | Draft a structured completion contract from a plain-language objective, then set it. See [[Persistent Goals#Completion contracts]]. |
 | `/goal show` | Print the active goal's completion contract. |
 | `/goal` or `/goal status` | Show the current goal, its status, and turns used. |
 | `/goal pause` | Stop the auto-continuation loop without clearing the goal. |
@@ -75,7 +75,8 @@ What you'll see:
 | `/goal clear` | Drop the goal entirely. |
 | `/goal wait <pid> [reason]` | Park the loop on a background process — it stops re-poking the agent every turn while the process runs, and auto-resumes when it exits. |
 | `/goal unwait` | Drop the wait barrier and resume the loop immediately. |
-| `/goal gate add <command>` | Add a **quality gate**: a shell command that must pass before the goal can be judged done. See [[Persistent Goals#Quality gates|Quality gates]]. |
+| `/goal gate add <command>` | Add a **quality gate**: a shell command that must pass before the goal can be judged done. See [[Persistent Goals#Quality gates]]. |
+| `/goal gate add --freeze <path> <command>` | Add a gate and freeze the files it checks, so the agent cannot pass it by editing them. See [[Persistent Goals#Freezing what a gate checks]]. |
 | `/goal gate` or `/goal gate list` | List the goal's gates and their pass/fail state. |
 | `/goal gate remove <N>` | Remove the Nth gate (1-based). |
 | `/goal gate clear` | Remove all gates. |
@@ -161,6 +162,27 @@ Gates persist with the goal in the session store's `state_meta` (they survive `/
 
 Gates and contracts compose: use a contract to shape *what the agent aims for*, and gates to make *"done" mechanically checkable*. When both are set, gates run first.
 
+### Freezing what a gate checks
+
+A gate proves the goal is done only if the agent can't change the check itself. Without a freeze, an agent stuck on a failing test can edit the test until it passes (an assert weakened, the expectation rewritten to match the bug, a `conftest.py` that skips the file), and the gate goes green.
+
+`--freeze <path>` hashes the named files or directories when you add the gate:
+
+```
+/goal gate add --freeze tests/test_auth.py --freeze tests/fixtures scripts/run_tests.sh tests/test_auth.py
+/goal gate add --freeze tests,conftest.py pytest tests
+```
+
+At each turn boundary the gate first re-hashes its frozen paths. If any byte changed, or a file was added, removed or renamed under a frozen directory, the gate fails *without running*. The agent is told which paths changed and asked to restore them, and the attempt counts toward the gate's retries like any other failure. Once the files match again, the gate runs normally.
+
+- Paths are relative to the directory the gate runs in; quote one that contains spaces (`--freeze "my tests"`). When you add the gate, these are refused: a missing path, a directory with more than 10,000 entries, a directory containing a symlink (its target could change without the snapshot noticing; freeze the target instead), and a directory containing a repository (`.git` hooks and config run code but change on every commit; freeze the test files, not the repo root).
+- Only the cache directories a check regenerates on each run (`__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`) are left out of the snapshot, so a passing run never counts as tampering. Everything else is included, a stray `.pyc` too. A frozen gate runs with a fresh private Python bytecode cache (`PYTHONPYCACHEPREFIX`), so bytecode the agent leaves in those directories is never loaded in place of the frozen source.
+- The frozen paths are checked again after the command finishes, and a pass is discarded if one is still changed. A process that swaps a file in and restores it before the command exits is not caught. The freeze stops an agent from taking the shortcut of editing its check; it is not a sandbox against an agent racing the gate on purpose.
+- Freeze every input the check reads that must not change: configuration such as a root `conftest.py`, `pytest.ini` or a runner script counts too.
+- Freezing is opt-in per gate. A goal that legitimately adds tests should freeze only the files that must not change.
+- To change a frozen file on purpose, `/goal gate remove` the gate and add it again. This takes a new snapshot.
+- `/goal gate list` shows each gate's frozen paths. Freezes persist with the gate across `/resume` and context compression.
+
 ## Parking on a background process: automatic, with a manual override
 
 Some goals are gated on something that takes minutes and runs on its own — CI on a pushed PR, a long build, a test matrix, a deploy, a rate-limit cooldown. Without help, the goal loop would re-poke the agent every turn into "is it done yet?" busy-work while it waits.
@@ -244,7 +266,7 @@ goals:
 
 ### Choosing the judge model
 
-The judge uses the `goal_judge` auxiliary task. By default it resolves to your main model (see [[Hermes Agent Configuration#Auxiliary Models|Auxiliary Models]]). If you want to route the judge to a cheap fast model to keep costs down, add an override:
+The judge uses the `goal_judge` auxiliary task. By default it resolves to your main model (see [[Hermes Agent Configuration#Auxiliary Models]]). If you want to route the judge to a cheap fast model to keep costs down, add an override:
 
 ```yaml
 auxiliary:

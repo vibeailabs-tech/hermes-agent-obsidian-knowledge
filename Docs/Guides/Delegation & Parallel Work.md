@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/delegation-patterns"
 aliases:
-  - delegation-patterns
+  - "delegation-patterns"
 description: "When and how to use subagent delegation — patterns for parallel research, code review, and multi-file work"
 ---
 
 # Delegation & Parallel Work
-
 
 Hermes can spawn isolated child agents to work on tasks in parallel. Each subagent gets its own conversation, terminal session, and toolset. Only the final summary comes back — intermediate tool calls never enter your context window.
 

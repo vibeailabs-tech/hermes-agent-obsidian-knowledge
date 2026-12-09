@@ -1,5 +1,5 @@
 ---
-title: Local Models
+title: "Local Models"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/local-models"
 aliases:
-  - local-models
+  - "local-models"
 description: "Run models entirely on your own machine — no account, no API key, nothing leaves your computer."
 ---
 
 # Local Models
-
 
 Hermes can run open models entirely on your own machine. It downloads and
 manages the inference engine (llama.cpp), picks the right build of each

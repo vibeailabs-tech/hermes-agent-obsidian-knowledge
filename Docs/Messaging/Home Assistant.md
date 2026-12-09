@@ -1,5 +1,5 @@
 ---
-title: Home Assistant
+title: "Home Assistant"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/homeassistant"
 aliases:
-  - homeassistant
-description: Control your smart home with Hermes Agent via the Home Assistant plugin from the plugin catalog.
+  - "homeassistant"
+description: "Control your smart home with Hermes Agent via the Home Assistant plugin from the plugin catalog."
 ---
 
 # Home Assistant
@@ -26,7 +26,7 @@ Hermes Agent integrates with [Home Assistant](https://www.home-assistant.io/) th
 hermes plugins install homeassistant
 ```
 
-Plugins are installed per profile. To use Home Assistant in another profile, install it there too:
+Plugins are installed per agent. To use Home Assistant in another agent, install it there too:
 
 ```bash
 hermes -p <profile> plugins install homeassistant
@@ -35,9 +35,9 @@ hermes -p <profile> plugins install homeassistant
 The plugin declares its own Python dependency (`aiohttp`), so there is no pip extra to install. The old `hermes-agent[homeassistant]` extra has been removed.
 
 > [!info] Upgrading from a release that bundled Home Assistant
-> Nothing to do. Every profile that was already using Home Assistant — `HASS_TOKEN` in its `.env`, `platforms.homeassistant` enabled (or given a `token`) in `config.yaml`, or the `homeassistant` toolset listed in `platform_toolsets` — gets the plugin installed automatically from the catalog by `hermes update` (for all profiles sharing the install). If that step could not run, Hermes installs it the first time the profile starts (agent or gateway start; this honours `security.allow_lazy_installs`). After a failed attempt (offline, catalog unreachable) starts retry at most once an hour; `hermes update` always retries. The outcome is reported in the terminal, the Desktop app and chat. This happens once per profile: if you later remove the plugin (`hermes plugins remove homeassistant`), it stays removed.
->
-> Your configuration carries over unchanged: the same `HASS_TOKEN` / `HASS_URL` variables, the same `homeassistant` platform name and `platforms.homeassistant` keys, the same `homeassistant` toolset and tool names, and the same cron `deliver: homeassistant:<notify target>` syntax. One difference: like every plugin tool, the `ha_*` tools sit behind [[Tools & Toolsets|Tool Search]] (`tool_search` / `tool_call`) when it is on, instead of being listed directly.
+> Nothing to do. Every agent that was already using Home Assistant — `HASS_TOKEN` in its `.env`, `platforms.homeassistant` enabled (or given a `token`) in `config.yaml`, or the `homeassistant` toolset listed in `platform_toolsets` — gets the plugin installed automatically from the catalog by `hermes update` (for all agents sharing the install). If that step could not run, Hermes installs it the first time the agent runs (CLI or gateway start; this honours `security.allow_lazy_installs`). After a failed attempt (offline, catalog unreachable) starts retry at most once an hour; `hermes update` always retries. The outcome is reported in the terminal, the Desktop app and chat. This happens once per agent: if you later remove the plugin (`hermes plugins remove homeassistant`), it stays removed.
+
+Your configuration carries over unchanged: the same `HASS_TOKEN` / `HASS_URL` variables, the same `homeassistant` platform name and `platforms.homeassistant` keys, the same `homeassistant` toolset and tool names, and the same cron `deliver: homeassistant:<notify target>` syntax. One difference: like every plugin tool, the `ha_*` tools sit behind [[Tools & Toolsets|Tool Search]] (`tool_search` / `tool_call`) when it is on, instead of being listed directly.
 
 ## Setup
 
@@ -235,15 +235,15 @@ The Home Assistant tools enforce security restrictions:
 
 > [!warning] Blocked Domains
 > The following service domains are **blocked** to prevent arbitrary code execution on the HA host:
->
-> - `shell_command` — arbitrary shell commands
-> - `command_line` — sensors/switches that execute commands
-> - `python_script` — scripted Python execution
-> - `pyscript` — broader scripting integration
-> - `hassio` — addon control, host shutdown/reboot
-> - `rest_command` — HTTP requests from HA server (SSRF vector)
->
-> Attempting to call services in these domains returns an error.
+
+- `shell_command` — arbitrary shell commands
+- `command_line` — sensors/switches that execute commands
+- `python_script` — scripted Python execution
+- `pyscript` — broader scripting integration
+- `hassio` — addon control, host shutdown/reboot
+- `rest_command` — HTTP requests from HA server (SSRF vector)
+
+Attempting to call services in these domains returns an error.
 
 Entity IDs are validated against the pattern `^[a-z_][a-z0-9_]*\.[a-z0-9_]+$` to prevent injection attacks.
 
@@ -295,7 +295,7 @@ Agent automatically:
 ## Troubleshooting
 
 **Platform or tools missing.**
-Check that the plugin is installed and enabled in the active profile with
+Check that the plugin is installed and enabled in the active agent with
 `hermes plugins list`. If it is missing, run `hermes plugins install homeassistant`
 (or `hermes -p <profile> plugins install homeassistant`) and restart the gateway.
 With `security.allow_lazy_installs` turned off, the automatic first-start install
@@ -303,7 +303,7 @@ is skipped and you must install the plugin yourself.
 
 **Environment variables not picked up.**
 The adapter reads credentials from `~/.hermes/.env` (auto-merged at startup) or
-from `config.yaml`. Double-check the file lives under the active Hermes profile
+from `config.yaml`. Double-check the file lives under the active Hermes agent
 home and that there's no stray quoting around the URL/token. Restart the gateway
 after editing — env changes are only applied on process start.
 

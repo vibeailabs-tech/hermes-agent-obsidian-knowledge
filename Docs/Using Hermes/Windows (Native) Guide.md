@@ -1,5 +1,5 @@
 ---
-title: Windows (Native) Guide
+title: "Windows (Native) Guide"
 type: source
 tags:
   - hermes
@@ -7,16 +7,15 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/windows-native"
 aliases:
-  - windows-native
+  - "windows-native"
 description: "Run Hermes Agent natively on Windows 10 / 11 — install, feature matrix, UTF-8 console, Git Bash, gateway as a Scheduled Task, editor handling, PATH, uninstall, and common pitfalls"
 ---
 
 # Windows (Native) Guide
 
-
 Hermes runs natively on Windows 10 and Windows 11 — no WSL, no Cygwin, no Docker. This page is the deep dive: what works natively, what's WSL-only, what the installer actually does, and the Windows-specific knobs you might need to touch.
 
-If you just want to install, the one-liner on the [landing page](https://hermes-agent.nousresearch.com/docs/index) or [Installation page](../getting-started/installation#windows-native) is all you need. Come back here when something surprises you.
+If you just want to install, the one-liner on the [landing page](https://hermes-agent.nousresearch.com/docs/) or [[Installation#Windows (native)|Installation page]] is all you need. Come back here when something surprises you.
 
 > [!tip] Want WSL instead?
 > If you prefer a POSIX environment for `fork` semantics or Linux-style file watchers, see the **[[Windows (WSL2) Guide]]**. Both coexist cleanly: native data lives under `%LOCALAPPDATA%\hermes`, WSL data lives under `~/.hermes`.
@@ -34,7 +33,7 @@ No admin rights required. The installer goes to `%LOCALAPPDATA%\hermes\` and add
 **Installer options** use a scriptblock:
 
 ```powershell
-& ([scriptblock]::Create((irm https://hermes-agent.nousresearch.com/install.ps1))) -NonInteractive -Channel main
+& ([scriptblock]::Create((irm https://hermesagent.com/install.ps1))) -NonInteractive -Channel main
 ```
 
 | Parameter | Purpose |
@@ -78,7 +77,7 @@ Sideload updates use the app's Update control and Windows App Installer.
 Hermes downloads a local descriptor before teardown and registers automatic
 relaunch. It does not require the `ms-appinstaller:` URL protocol. An unknown
 update-check result is not a claim that the package is current. See
-[[Updating & Uninstalling#Bundled desktop updates|Bundled desktop updates]]
+[[Updating & Uninstalling#Bundled desktop updates]]
 for package sizes and update timing.
 
 The Microsoft Store variant uses its Partner Center package identity and Store
@@ -232,7 +231,8 @@ hermes gateway install
 
 What happens under the hood:
 
-1. `schtasks /Create /TN Hermes_Gateway /XML <file>` — registers a logon-triggered task whose XML principal (`InteractiveToken`, `LeastPrivilege`) runs it at your login with standard (non-elevated) permissions. Registering it asks for UAC once; the task itself never runs elevated.
+1. `schtasks /Create /TN Hermes_Gateway /XML <file>` — registers a logon-triggered task whose XML principal (`InteractiveToken`, `LeastPrivilege`) runs it at your login with standard (non-elevated) permissions. Registering it asks for UAC once.
+   On the built-in Administrator account with Admin Approval Mode on, Task Scheduler still hands the task the full administrator token, and a gateway started by an install or `hermes gateway start` you approved through UAC (or ran from an administrator prompt) inherits it too. A gateway that finds itself elevated while your desktop runs with the normal token restarts itself under the desktop's token, so the Desktop app and every normal window can reach it. With Admin Approval Mode off on that account every window is elevated, so they attach as is. `logs/gateway-exit-diag.log` records each elevated start (`gateway.elevated_start`) and what the gateway did.
 2. If schtasks is blocked by group policy, falls back to writing a small `Hermes_Gateway.vbs` launcher (run hidden via `wscript.exe`) into `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup`. Same effect, slightly cruder. A VBScript is used rather than a `cmd.exe` shortcut because a console allocated at logon can receive a close event that kills the gateway before it finishes starting.
    Only one of the two is ever kept: a successful task install removes any Startup-folder entry (including a legacy `Hermes_Gateway.cmd`), the fallback is skipped while a task is still registered, and `hermes update` / `hermes doctor --fix` clean up older installs that have both, since both would launch the gateway at logon.
 3. Spawns the gateway **detached via `pythonw.exe`** — not `python.exe`. `pythonw.exe` has no console attached, which immunizes it against `CTRL_C_EVENT` broadcasts from sibling processes (a real issue that used to kill the gateway when you Ctrl+C'd anything in the same process group).
@@ -265,7 +265,7 @@ Hermes never sets up `hermes dashboard` or `hermes serve` to start by itself, so
 hermes gateway migrate --backends --apply
 ```
 
-Run them one at a time, in the order printed; lines that start with `#` tell you what to do instead of being run. Every `hermes` command names the profile (`hermes -p default ...` for the default one), so a profile chosen with `hermes profile use` does not redirect it. Under a Hermes root other than the standard one, every `hermes` line also sets it (`$env:HERMES_HOME='C:\Teams\hermes'; hermes -p work ...`) and the steps start with `# these lines set HERMES_HOME for this Hermes root: run them in PowerShell, not Command Prompt`: those steps are PowerShell only. For a Task Scheduler task named `Hermes Dashboard` that runs `hermes dashboard --no-open --host 0.0.0.0 --port 9119` in the default profile, they are:
+Run them one at a time, in the order printed; lines that start with `#` tell you what to do instead of being run. Every `hermes` command names the agent (`hermes -p default ...` for the default one), so an agent chosen with `hermes profile use` does not redirect it. Under a Hermes root other than the standard one, every `hermes` line also sets it (`$env:HERMES_HOME='C:\Teams\hermes'; hermes -p work ...`) and the steps start with `# these lines set HERMES_HOME for this Hermes root: run them in PowerShell, not Command Prompt`: those steps are PowerShell only. For a Task Scheduler task named `Hermes Dashboard` that runs `hermes dashboard --no-open --host 0.0.0.0 --port 9119` in the default agent, they are:
 
 ```powershell
 hermes -p default webapp --build-only
@@ -298,7 +298,7 @@ Pick the gateway line by what `hermes gateway status` prints. Whenever it shows 
 - The sign-in stays: a username and password in `config.yaml` (`dashboard.basic_auth`) apply to the Webapp too. When the old backend got sign-in settings from its own environment, the steps name the `HERMES_DASHBOARD_*` variables to copy into the Hermes `.env` file (never their values).
 - A public address stays only if you copy it. The Webapp builds its sign-in callback on `webapp.public_url` and never reads `HERMES_DASHBOARD_PUBLIC_URL` or `dashboard.public_url`. The old backend used the first of these that is an `http://` or `https://` URL (a blank or malformed value is skipped): `HERMES_DASHBOARD_PUBLIC_URL` in the Hermes `.env` file (it overrides the environment), then `HERMES_DASHBOARD_PUBLIC_URL` in the environment the task or shortcut gave it, then `dashboard.public_url` (`hermes -p default config get dashboard.public_url`). When it had one and `webapp.public_url` is unset, the steps add a line that says to copy it: open `config.yaml` with `hermes -p default config edit` and set `webapp.public_url` under `webapp:` to that address, before the gateway line. The steps never put the address on a command line, because PowerShell expands `$` inside double quotes.
 - When a chat turn is running on the old backend, the command says how many: stopping it interrupts them, so let them finish first.
-- Afterwards the task stays disabled (or the shortcut set aside) across restarts. Started by hand later on the same address, the old `hermes dashboard` finds the port taken and its message names the gateway. See [[Hermes Web Dashboard#What clients notice after the move|What clients notice after the move]].
+- Afterwards the task stays disabled (or the shortcut set aside) across restarts. Started by hand later on the same address, the old `hermes dashboard` finds the port taken and its message names the gateway. See [[Hermes Web Dashboard|What clients notice after the move]].
 
 ## Data layout
 
@@ -379,7 +379,7 @@ Apps → Installed apps. The CLI refuses to delete package-owned code.
 > [!warning] User-data deletion
 > Before deleting data, stop every Hermes process that uses the selected `HERMES_HOME` and make a backup.
 > Review `hermes uninstall --dry-run` before choosing a data-removal mode.
-> Do not recursively delete the default data root to repair one application or profile.
+> Do not recursively delete the default data root to repair one application or agent.
 > A custom `HERMES_HOME` can be elsewhere, and package removal does not remove that data.
 
 The `hermes uninstall` CLI subcommand also handles the case where the schtasks entry was registered under a different task name (older installs) — it searches by install path rather than by hardcoded task name.
@@ -406,7 +406,7 @@ You hit a shebang-script invocation that bypassed the `.cmd` shim. Hermes resolv
 Your download of `install.ps1` picked up a UTF-8 BOM. The `irm | iex` form strips BOMs automatically; `[scriptblock]::Create((irm ...))` does not. Re-run with the simple `irm | iex` form, or download the script manually and save it without a BOM via `[IO.File]::WriteAllText($path, $text, (New-Object Text.UTF8Encoding $false))`.
 
 **Gateway won't stay running after restart.**
-Check `hermes gateway status` — it merges the schtasks entry, the Startup-folder shortcut (if used), and the live PID. If schtasks is registered but not running, group policy may be blocking `ONLOGON` triggers. Run `schtasks /Query /TN Hermes_Gateway /V /FO LIST` (`Hermes_Gateway_<profile>` for a named profile) to see the task's failure reason. The Startup-folder fallback engages automatically only when `schtasks` itself fails to register the task; there is no environment variable or flag to force it.
+Check `hermes gateway status` — it merges the schtasks entry, the Startup-folder shortcut (if used), and the live PID. If schtasks is registered but not running, group policy may be blocking `ONLOGON` triggers. Run `schtasks /Query /TN Hermes_Gateway /V /FO LIST` (`Hermes_Gateway_<profile>` for a named agent) to see the task's failure reason. The Startup-folder fallback engages automatically only when `schtasks` itself fails to register the task; there is no environment variable or flag to force it.
 
 **`/edit` still does nothing after setting `$env:EDITOR`.**
 You set it in the current process only; close and reopen the shell, or set it at User scope in System Properties → Environment Variables. Verify with `echo $env:EDITOR` in a new PowerShell window.

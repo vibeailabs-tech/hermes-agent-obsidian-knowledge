@@ -1,5 +1,5 @@
 ---
-title: Photon iMessage
+title: "Photon iMessage"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/photon"
 aliases:
-  - photon
+  - "photon"
 ---
 
 # Photon iMessage
-
 
 Connect Hermes to **iMessage** through [Photon][photon], a managed
 service that handles the Apple line allocation and abuse-prevention

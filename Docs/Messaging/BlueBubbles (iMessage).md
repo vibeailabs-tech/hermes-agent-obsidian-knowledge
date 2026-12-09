@@ -1,5 +1,5 @@
 ---
-title: BlueBubbles (iMessage)
+title: "BlueBubbles (iMessage)"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/bluebubbles"
 aliases:
-  - bluebubbles
+  - "bluebubbles"
 ---
 
 # BlueBubbles (iMessage)
-
 
 Connect Hermes to Apple iMessage via [BlueBubbles](https://bluebubbles.app/) — a free, open-source macOS server that bridges iMessage to any device.
 
@@ -241,7 +240,7 @@ One caveat: "basic messaging works without Private API" assumes BlueBubbles can 
 ### "♻️ Recovered reply" repeats, or sends hang for minutes
 - If a `BLUEBUBBLES_HOME_CHANNEL` (or `platforms.bluebubbles.home_channel`) is configured, gateway restarts and platform reconnects notify the home channel and may re-deliver pending replies as "♻️ Recovered reply"
 - If sends on the BlueBubbles side silently fail — typically AppleScript errors like `Not authorized to send Apple events to Messages. (-1743)` with long timeouts on a background macOS user — the retries pile up and can crowd out webhook delivery
-- Leave the home channel empty until sending is proven reliable, and enable the Private API helper for background-user setups (see [[BlueBubbles (iMessage)#Private API|Private API]])
+- Leave the home channel empty until sending is proven reliable, and enable the Private API helper for background-user setups (see [[Messaging Gateway|Private API]])
 
 ### "Private API helper not connected"
 - Install the Private API helper: [docs.bluebubbles.app](https://docs.bluebubbles.app/helper-bundle/installation)

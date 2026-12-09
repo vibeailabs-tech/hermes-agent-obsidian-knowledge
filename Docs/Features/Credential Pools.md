@@ -1,5 +1,5 @@
 ---
-title: Credential Pools
+title: "Credential Pools"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/credential-pools"
 aliases:
-  - credential-pools
-description: Pool multiple API keys or OAuth tokens per provider for automatic rotation and rate limit recovery.
+  - "credential-pools"
+description: "Pool multiple API keys or OAuth tokens per provider for automatic rotation and rate limit recovery."
 ---
 
 # Credential Pools
-
 
 Credential pools let you register multiple API keys or OAuth tokens for the same provider. When one key hits a rate limit or billing quota, Hermes automatically rotates to the next healthy key — keeping your session alive without switching providers.
 
@@ -256,7 +255,7 @@ benches that model only.
 
 **A dead OAuth login is reported, not benched.** When a refresh token is rejected for good
 (`invalid_grant`, `invalid_token`, `refresh_token_reused` — the token was revoked, or another program
-holding the same login rotated it first — or, for Nous, the profile holds no Portal login or token
+holding the same login rotated it first — or, for Nous, the agent holds no Portal login or token
 pair to refresh with), the pool logs one WARNING naming the entry and the repair
 command (`hermes auth add <provider>`), and the credential leaves rotation — marked `dead`, or dropped
 when it only mirrored a token file the pool has just cleared — until you sign in again. This applies to Anthropic, Codex, xAI
@@ -266,20 +265,20 @@ shows up once in the log instead of failing quietly every hour.
 **Every Codex login in an always-on home is dead: sign in again, do not wait for adoption.** Hermes
 imports the Codex CLI's `~/.codex/auth.json` automatically only to *repair a login it already has*
 — when its own refresh of the `openai-codex` entry fails and `auth.adopt_external_logins` is on
-(see [[Security#Borrowed CLI logins (Codex CLI, Claude Code)|Borrowed CLI logins]]). A pool whose Codex entries are
-all `dead` (or removed) has nothing left to repair, so a headless gateway or cron profile stays
+(see [[Security|Borrowed CLI logins]]). A pool whose Codex entries are
+all `dead` (or removed) has nothing left to repair, so a headless gateway or cron agent stays
 without a Codex credential until you run `hermes auth add openai-codex` in *that* home
-(`hermes -p <profile> auth add openai-codex` for a named profile), which offers the Codex CLI import
-interactively. Profiles that should share one login can point at the same `HERMES_HOME` instead of
+(`hermes -p <profile> auth add openai-codex` for a named agent), which offers the Codex CLI import
+interactively. Agents that should share one login can point at the same `HERMES_HOME` instead of
 each holding a copy of a single-use refresh token.
 
-**A cooling-down or dead credential is not a blank install.** When a configured profile starts the
+**A cooling-down or dead credential is not a blank install.** When a configured agent starts the
 CLI while its only credential is benched or quarantined, startup prints the failure and, for a bench,
 the remaining cooldown (or the `hermes auth add <provider>` re-login for a dead one) — the first-run
 "No inference provider is configured yet" wizard is offered only when the resolver finds nothing
 configured at all.
 
-## Agent-CLI providers (several logins in one profile)
+## Agent-CLI providers (several logins in one agent)
 
 A provider plugin that runs an agent CLI (for example the Claude Subscription DirectSDK plugin, which runs Claude Code) can pool that CLI's logins the same way: `hermes auth add <provider>` stores one row per login (the plugin decides what a row is: a CLI config directory, or a long-lived token), and every request, auxiliary call and rotation hands the selected row to the CLI. A usage-limit error benches that login until its reset time and the next request uses the next login; a signed-out login shows as `signed out (left rotation; sign in again)` in `hermes auth list` and is skipped. `credential_pool_strategies` applies to them like any pool: the pick moves on each runtime resolution, not each turn (a chat keeps the login it started on until that login is benched; a one-shot run can resolve more than once), and every resolution is saved, so `least_used` and `round_robin` balance across sessions, one-shot runs and processes. Keep the default `fill_first` for these: every switch to another account starts with a cold prompt cache there. When every login is cooling down or signed out, the turn is refused with the soonest reset instead of running the CLI on its default login; an auxiliary task (titles, compression) with a `fallback_chain` uses that backup instead. A signed-out login stays in the pool (it is not pruned after a day like a dead API key), so the profile keeps refusing until you sign it in again or `hermes auth remove` it. These logins belong to the profile that added them: unlike API keys, a named profile never falls back to the root profile's rows, so its own login (and the plugin's profile-isolation setting) still applies.
 
@@ -406,7 +405,7 @@ Pool state is stored in `~/.hermes/auth.json` under the `credential_pool` key:
 
 The OpenRouter entry above was borrowed from an external source, so the raw key is not stored in `auth.json`. The manual Anthropic entry was intentionally added to Hermes' credential store, so its token remains persistable.
 
-An `env:` row is re-hydrated from the environment on every load, and the variable name does not have to be one Hermes declares for the provider: numbered siblings (`OPENROUTER_API_KEY_2`, see [[Credential Pools#Auto-Discovery|Auto-Discovery]]) appear here automatically, and a hand-written row pointing at any other variable is filled the same way, without the secret ever being written to `auth.json`.
+An `env:` row is re-hydrated from the environment on every load, and the variable name does not have to be one Hermes declares for the provider: numbered siblings (`OPENROUTER_API_KEY_2`, see [[Credential Pools#Auto-Discovery]]) appear here automatically, and a hand-written row pointing at any other variable is filled the same way, without the secret ever being written to `auth.json`.
 
 Strategies are stored in `config.yaml` (not `auth.json`):
 

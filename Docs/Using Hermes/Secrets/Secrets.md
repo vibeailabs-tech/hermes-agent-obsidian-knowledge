@@ -1,5 +1,5 @@
 ---
-title: Secrets
+title: "Secrets"
 type: source
 tags:
   - hermes
@@ -10,14 +10,13 @@ source: "https://hermes-agent.nousresearch.com/docs/user-guide/secrets"
 
 # Secrets
 
-
 Hermes can pull API keys from external secret managers at process startup instead of storing them in `~/.hermes/.env`. The bootstrap token for the secret manager lives in `.env`; every other provider key (OpenAI, Anthropic, OpenRouter, etc.) can stay in the manager and rotate centrally.
 
 Supported:
 
-- [Bitwarden Secrets Manager](./bitwarden) — `bws` CLI, lazy-installed, free tier works.
-- [1Password](./onepassword) — `op://` references via the official `op` CLI; service-account or desktop session auth.
-- [Command helper](./command) — any CLI vault (`keepassxc-cli`, `secret-tool`, `pass`, custom scripts) via a user-configured helper that prints `KEY=VALUE` lines.
+- [[Bitwarden Secrets Manager]] — `bws` CLI, lazy-installed, free tier works.
+- [[1Password]] — `op://` references via the official `op` CLI; service-account or desktop session auth.
+- [[Command Helper Secret Source|Command helper]] — any CLI vault (`keepassxc-cli`, `secret-tool`, `pass`, custom scripts) via a user-configured helper that prints `KEY=VALUE` lines.
 
 ## Multiple sources at once
 
@@ -39,26 +38,26 @@ secrets:
 
 Every credential injected by a source is labelled with its origin — setup flows and `hermes model` show `(from Bitwarden)` next to detected keys so you always know where a value came from.
 
-## Profiles and shared vaults
+## Agents and shared vaults
 
-Two orchestrator-level knobs make one shared vault safe across [profiles](../profiles):
+Two orchestrator-level knobs make one shared vault safe across [[Agents - Running Multiple Agents|agents]]:
 
-- **`secrets.preserve_existing`** — a list of env var names whose existing `.env` / shell value always wins, even against a source with `override_existing: true`. Use it for per-profile platform secrets (e.g. `FEISHU_APP_SECRET`) that intentionally differ across profiles while everything else rotates centrally:
+- **`secrets.preserve_existing`** — a list of env var names whose existing `.env` / shell value always wins, even against a source with `override_existing: true`. Use it for per-agent platform secrets (e.g. `FEISHU_APP_SECRET`) that intentionally differ across agents while everything else rotates centrally:
 
   ```yaml
   secrets:
     preserve_existing: [FEISHU_APP_SECRET, TELEGRAM_BOT_TOKEN]
   ```
 
-- **Profile aliasing** (on by default, `secrets.profile_alias: false` to disable) — when Hermes runs under a named profile, a vault secret named `FOO_<PROFILE>` (credential-shaped suffixes only: `*_API_KEY`, `*_TOKEN`, `*_SECRET`, `*_KEY`, `*_PASSWORD`) also hydrates the canonical `FOO`. Store `TELEGRAM_BOT_TOKEN_MILLA` in the shared project and the `milla` profile's adapters — which read the fixed name `TELEGRAM_BOT_TOKEN` — get the right value automatically. A var the vault supplies directly under its canonical name always beats an alias.
+- **Agent aliasing** (on by default, `secrets.profile_alias: false` to disable) — when Hermes runs under a named agent, a vault secret named `FOO_<PROFILE>` (credential-shaped suffixes only: `*_API_KEY`, `*_TOKEN`, `*_SECRET`, `*_KEY`, `*_PASSWORD`) also hydrates the canonical `FOO`. Store `TELEGRAM_BOT_TOKEN_MILLA` in the shared project and the `milla` agent's adapters — which read the fixed name `TELEGRAM_BOT_TOKEN` — get the right value automatically. A var the vault supplies directly under its canonical name always beats an alias.
 
 Both apply to every source — bundled and plugin — because they live in the orchestrator, not the backends.
 
-One more shared-vault caveat: when several profiles share a single Bitwarden **machine account**, their gateways can start together and Bitwarden rate-limits the burst with `429 Too Many Requests`. Hermes treats that as transient: it retries after the delay the server suggests (up to two retries) and, if they are exhausted, falls back to the last successful fetch when one is cached — the plaintext disk cache by default (when `cache_ttl_seconds` is above 0), or, with `encrypted_cache.enabled: true`, the encrypted cache when it is younger than a positive `encrypted_cache.max_stale_seconds` (see the [[Bitwarden Secrets Manager|Bitwarden page]]). With no usable cached copy the fetch still fails and the profile starts without those secrets. If bursts are frequent, stagger the gateway restarts (`hermes -p <profile> gateway restart`) or give each profile its own machine account.
+One more shared-vault caveat: when several agents share a single Bitwarden **machine account**, their gateways can start together and Bitwarden rate-limits the burst with `429 Too Many Requests`. Hermes treats that as transient: it retries after the delay the server suggests (up to two retries) and, if they are exhausted, falls back to the last successful fetch when one is cached — the plaintext disk cache by default (when `cache_ttl_seconds` is above 0), or, with `encrypted_cache.enabled: true`, the encrypted cache when it is younger than a positive `encrypted_cache.max_stale_seconds` (see the [[Bitwarden Secrets Manager|Bitwarden page]]). With no usable cached copy the fetch still fails and the agent starts without those secrets. If bursts are frequent, stagger the gateway restarts (`hermes -p <profile> gateway restart`) or give each agent its own machine account.
 
 ## Secrets in child processes
 
-Terminal commands, `execute_code` sandboxes and [[Scheduled Tasks (Cron)#Giving a script a credential|`no_agent` cron scripts]] run with a sanitized environment: Hermes-managed credentials are stripped, and only variables you declare in `terminal.env_passthrough` (or a loaded skill's `required_environment_variables`) are forwarded. A declared variable is forwarded with the **owning profile's** value — from that profile's `.env` or its secret sources — even when the profile is served by a multi-profile gateway or the Desktop/dashboard backend and its secrets never entered the process environment. A profile's declared value never reaches another profile's children, and the launch profile's `.env` credentials are dropped from children that run for a served profile. Provider credentials cannot be declared; see [[Security|Security → Credential scoping]].
+Terminal commands, `execute_code` sandboxes and [[Scheduled Tasks (Cron)#Giving a script a credential|`no_agent` cron scripts]] run with a sanitized environment: Hermes-managed credentials are stripped, and only variables you declare in `terminal.env_passthrough` (or a loaded skill's `required_environment_variables`) are forwarded. A declared variable is forwarded with the **owning agent's** value — from that agent's `.env` or its secret sources — even when the agent is served by a multi-agent gateway or the Desktop/dashboard backend and its secrets never entered the process environment. An agent's declared value never reaches another agent's children, and the launch agent's `.env` credentials are dropped from children that run for a served agent. Provider credentials cannot be declared; see [[Security|Security → Credential scoping]].
 
 ## Adding your own backend
 

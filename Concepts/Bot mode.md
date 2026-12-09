@@ -11,8 +11,8 @@ aliases:
 
 # Bot mode
 
-Bot là profile có tên, vai, model, memory, skill, và avatar. Chúng vào group chat và gọi nhau bằng mention.
+Giao diện Agents biến mỗi Hermes home thành một đồng đội có tên, vai, model, memory, skill, và avatar. Chúng chạy routine, vào group chat, và nhắn cho nhau.
 
-Trang chính: [[Bot Mode]]. Màn hình bot: [[Bot Screen]].
+Trang chính: [[Agents]]. Màn hình máy headless: [[Agent Screen]].
 
-Bot vẫn là profile ở dưới. Tách dữ liệu và tool thì xem [[Profiles]]. Phối hợp việc bền thì xem [[Kanban]].
+Dữ liệu vẫn là một Hermes home ở `~/.hermes/profiles/<tên>/`. Tách home, tool, và secret thì xem [[Profiles]]. Phối hợp việc bền thì xem [[Kanban]].

@@ -1,5 +1,5 @@
 ---
-title: Configuring Models
+title: "Configuring Models"
 type: source
 tags:
   - hermes
@@ -7,26 +7,25 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/configuring-models"
 aliases:
-  - configuring-models
+  - "configuring-models"
 ---
 
 # Configuring Models
 
-
 Hermes uses two kinds of model slots:
 
 - **Main model** — what the agent thinks with. Every user message, every tool-call loop, every streamed response goes through this model.
-- **Auxiliary models** — side-jobs the agent offloads, such as context compression, vision (image analysis), approval scoring, session-title generation, `/review` reviews and voice-chat replies. Each has its own slot and can be overridden independently; the slots the dashboard exposes are listed under [[Configuring Models#Setting auxiliary models|Setting auxiliary models]].
+- **Auxiliary models** — side-jobs the agent offloads, such as context compression, vision (image analysis), approval scoring, session-title generation, `/review` reviews and voice-chat replies. Each has its own slot and can be overridden independently; the slots the dashboard exposes are listed under [[Configuring Models#Setting auxiliary models]].
 
-This page covers configuring both from the dashboard. If you prefer config files or the CLI, jump to [[Configuring Models#Alternative methods|Alternative methods]] at the bottom. To run models on your own machine instead of a cloud provider, see [[Local Models]].
+This page covers configuring both from the dashboard. If you prefer config files or the CLI, jump to [[Configuring Models#Alternative methods]] at the bottom. To run models on your own machine instead of a cloud provider, see [[Local Models]].
 
 > [!tip] Fastest path: Nous Portal
 > [[Nous Tool Gateway|Nous Portal]] provides 300+ models under one subscription. On a fresh install, run `hermes setup --portal` to log in and set Nous as your provider in one command. Inspect what's wired up with `hermes portal info`.
->
-> - Portal subscribers also get **10% off token-billed providers**.
+
+- Portal subscribers also get **10% off token-billed providers**.
 
 > [!note] `model:` schema — empty string vs. mapping
-> On a brand-new install the bundled default config has `model: ""` (an empty string sentinel meaning "not configured yet"). The first time you run `hermes setup` or `hermes model`, that key is upgraded in-place to a mapping with `provider`, `default`, `base_url`, and `api_mode` sub-keys — the shape shown throughout this page and in [[Profiles - Running Multiple Agents|`profiles.md`]] / [[Hermes Agent Configuration|`configuration.md`]]. If you ever see an empty string in `config.yaml`, run `hermes model` (or click **Change** in the dashboard) and Hermes will write the dict form for you.
+> On a brand-new install the bundled default config has `model: ""` (an empty string sentinel meaning "not configured yet"). The first time you run `hermes setup` or `hermes model`, that key is upgraded in-place to a mapping with `provider`, `default`, `base_url`, and `api_mode` sub-keys — the shape shown throughout this page and in [[Agents - Running Multiple Agents|`profiles.md`]] / [[Hermes Agent Configuration|`configuration.md`]]. If you ever see an empty string in `config.yaml`, run `hermes model` (or click **Change** in the dashboard) and Hermes will write the dict form for you.
 
 ## The Models page
 
@@ -35,7 +34,7 @@ Open the dashboard and click **Models** in the sidebar. You get two sections:
 1. **Model Settings** — the top panel, where you assign models to slots.
 2. **Usage analytics** — ranked cards showing every model that ran a session in the selected period, with token counts, cost, and capability badges.
 
-![Models page overview](https://hermes-agent.nousresearch.com/img/docs/dashboard-models/overview.png)
+![Models page overview](/img/docs/dashboard-models/overview.png)
 
 The top card is the **Model Settings** panel. The main row always shows what the agent will spin up for new sessions. Click **Change** to open the picker.
 
@@ -43,7 +42,7 @@ The top card is the **Model Settings** panel. The main row always shows what the
 
 Click **Change** on the Main model row:
 
-![Model picker dialog](https://hermes-agent.nousresearch.com/img/docs/dashboard-models/picker-dialog.png)
+![Model picker dialog](/img/docs/dashboard-models/picker-dialog.png)
 
 The picker has two columns:
 
@@ -56,18 +55,18 @@ Pick a model, hit **Switch**, and Hermes writes it to `~/.hermes/config.yaml` un
 
 ### Subscription speed and extended context
 
-Speed is separate from reasoning effort. On supported subscription models, **Fast** requests Priority; **Ultrafast** requests the Ultrafast tier. Selecting one clears the other. The chosen tier is remembered per model and carried into a new chat. The profile default lives under **Settings → Model → Main model → Speed** (`agent.service_tier`: `normal`, `fast` or `ultrafast`); Ultrafast is listed only for models that offer it, and on a subscription only when your account's Codex catalog lists it for that model. A legacy setting can be cleared with **Use standard speed**. An accepted request does not guarantee that OpenAI served the requested tier.
+Speed is separate from reasoning effort. On supported subscription models, **Fast** requests Priority; **Ultrafast** requests the Ultrafast tier. Selecting one clears the other. The chosen tier is remembered per model and carried into a new chat. The agent default lives under **Settings → Model → Main model → Speed** (`agent.service_tier`: `normal`, `fast` or `ultrafast`); Ultrafast is listed only for models that offer it, and on a subscription only when your account's Codex catalog lists it for that model. A legacy setting can be cleared with **Use standard speed**. An accepted request does not guarantee that OpenAI served the requested tier.
 
 Hermes creates a `-900k` choice (for example **GPT-6.2 Sol-900k**) for every model your account's Codex catalog publishes a larger maximum window for (`max_context_window` above `context_window`), so new models get one with no Hermes update; without a readable catalog it falls back to the known list (GPT-6.2 Sol and Astra, GPT-6.1 Sol and Terra, and the GPT-6 and GPT-5.6 tiers). The CLI, TUI and messaging `/model` pickers list it as its own row; the desktop app shows the model once with a **900K context** switch (labelled with your account's real budget, such as 872K) in its **Options**, next to Thinking, Fast and Daybreak, and the subagent route editor offers it as **Context: Standard / Extended**. The `-900k` suffix is a local context choice, removed from the model ID sent to OpenAI. Hermes limits its budget to the account catalog's maximum, and Codex may report a smaller usable context after its own reserve. Use **Refresh models** if a new model is absent. A failed discovery uses short-lived compatibility hints instead of caching them as a successful account catalog.
 
 ### Mid-session switches and context warnings
 
-When you switch models **inside an active session** (Herm TUI model picker, `hermes` CLI, or `/model` on Telegram/Discord), Hermes estimates whether your **next message** will run **preflight context compression** against the new model's window. If the session is already near or above that model's compression threshold (see [[Hermes Agent Configuration#Context Compression|Context Compression]]), the switch reply includes a warning — the same `warning_message` path used for expensive-model notices. The switch still applies immediately; compression runs on the **first user message after the switch**, before the model answers.
+When you switch models **inside an active session** (Herm TUI model picker, `hermes` CLI, or `/model` on Telegram/Discord), Hermes estimates whether your **next message** will run **preflight context compression** against the new model's window. If the session is already near or above that model's compression threshold (see [[Hermes Agent Configuration#Context Compression]]), the switch reply includes a warning — the same `warning_message` path used for expensive-model notices. The switch still applies immediately; compression runs on the **first user message after the switch**, before the model answers.
 
 > [!warning] Mid-session switches reset the prompt cache
 > Prompt caches are keyed to the model serving the request, so any mid-conversation model change — an explicit `/model` switch, an [[Fallback Providers|automatic fallback]], or a [[Credential Pools|credential-pool]] rotation onto a different account — means the next message re-reads the entire conversation at full input-token price instead of the cached (~75–90% discounted) rate. On a long session this one-time re-read can dwarf the per-token difference between the two models. Switch when you need to, but prefer doing it early in a conversation or right after starting a fresh session.
->
-> An explicit `/model` switch also rewrites the `Model:` (and `Provider:`) line inside the system prompt so the agent knows what it is running on. That is a deliberate, one-time change: the first request after the switch misses the cached prefix once, and everything after the system prompt stays byte-identical. Automatic fallbacks rewrite the same line only in memory — the stored session keeps the primary's labels, so a restored primary replays a byte-identical prompt.
+
+An explicit `/model` switch also rewrites the `Model:` (and `Provider:`) line inside the system prompt so the agent knows what it is running on. That is a deliberate, one-time change: the first request after the switch misses the cached prefix once, and everything after the system prompt stays byte-identical. Automatic fallbacks rewrite the same line only in memory — the stored session keeps the primary's labels, so a restored primary replays a byte-identical prompt.
 
 Because of that one-time re-read cost, Hermes asks for **explicit confirmation** before applying a mid-session switch when the live session already holds a large context (default: **100,000 tokens**, measured from the latest provider-billed prompt size). The confirmation renders through the same selection-guard prompt as the expensive-model and data-training warnings wherever a live session is switching: the CLI and TUI `/model` command and picker, and a typed gateway `/model` in a chat with an active agent. Tune or disable it in `config.yaml`:
 
@@ -96,7 +95,7 @@ Hermes still prints the full data-policy warning and the acknowledgement key on 
 
 Click **Show auxiliary** to reveal one row per auxiliary task (plugins can register more):
 
-![Auxiliary panel expanded](https://hermes-agent.nousresearch.com/img/docs/dashboard-models/auxiliary-expanded.png)
+![Auxiliary panel expanded](/img/docs/dashboard-models/auxiliary-expanded.png)
 
 Every auxiliary task defaults to `auto` — meaning Hermes tries your main model for that job too. If that route is unavailable or hits a capacity-style failure, `auto` follows any task-specific `auxiliary.<task>.fallback_chain`, then the main `fallback_providers` / `fallback_model` chain. It never guesses a provider you did not configure: with a main provider selected and no fallback declared, the side task is skipped with a warning rather than billed to another account you happen to be logged into. (Hermes' built-in discovery chain only runs when no main provider is selected at all.) Override a specific task when you want a cheaper or faster model for a side-job.
 
@@ -105,18 +104,18 @@ Every auxiliary task defaults to `auto` — meaning Hermes tries your main model
 | Task | When to override |
 |---|---|
 | **Title Gen** | When title latency or cost matters more than matching the main model. Pin a known-good flash model, or set `auxiliary.title_generation.prefer_fast_model: true` to let Hermes choose the provider's fast tier. |
-| **Vision** | When your main model lacks vision support. Point it at `google/gemini-2.5-flash` or `gpt-4o-mini`. |
+| **Vision** | When your main model lacks vision support. Point it at `google/gemini-3.5-flash-lite` or `gpt-4o-mini`. |
 | **Compression** | When you're burning reasoning tokens on Opus/M2.7 just to summarize context. A fast chat model does the job at 1/50th the cost. |
 | **Approval** | For `approval_mode: smart` — a fast/cheap model (haiku, flash, gpt-5-mini) decides whether to auto-approve low-risk commands. Expensive models here are waste. |
-| **Review** | The `/review` reviewer subagent. `auto` uses the main model; pin a different (often stronger) model for reviews. See [[Subagent Delegation#Review model|Review model]]. |
+| **Review** | The `/review` reviewer subagent. `auto` uses the main model; pin a different (often stronger) model for reviews. See [[Subagent Delegation#Review model]]. |
 | **MCP** | MCP tool routing. Usually fine at `auto`. |
-| **Voice Chat** | Spoken voice-chat replies. Point it at a faster model than your main one; reasoning is off on voice turns by default, and GPT-Live voice chat ignores this slot. See [[Voice Mode#Voice chat model|Voice chat model]]. |
+| **Voice Chat** | Spoken voice-chat replies. Point it at a faster model than your main one; reasoning is off on voice turns by default, and GPT-Live voice chat ignores this slot. See [[Voice Mode#Voice chat model]]. |
 | **Triage Specifier** | Routes the Kanban triage specifier (`hermes kanban specify`) that expands a rough one-liner into a concrete spec. A cheap, capable model works well. |
-| **Kanban Decomposer** | Routes Kanban task decomposition — splits a triage task into a graph of child tasks for specialist profiles. |
-| **Profile Describer** | Routes profile-description generation (`hermes profile describe --auto` / the dashboard auto-generate button). Short, cheap call. |
+| **Kanban Decomposer** | Routes Kanban task decomposition — splits a triage task into a graph of child tasks for specialist agents. |
+| **Profile Describer** | Routes agent-description generation (`hermes profile describe --auto` / the dashboard auto-generate button). Short, cheap call. |
 | **Curator** | Routes the curator skill-usage review pass. Can run for minutes on reasoning models, so a cheaper aux model is often worthwhile. |
 
-For more auxiliary-model options in `config.yaml`, including tasks the dashboard doesn't list, see [[Hermes Agent Configuration#Auxiliary Models|Auxiliary Models]].
+For more auxiliary-model options in `config.yaml`, including tasks the dashboard doesn't list, see [[Hermes Agent Configuration#Auxiliary Models]].
 
 ### Per-task override
 
@@ -130,7 +129,7 @@ If you've over-tuned and want to start over, click **Reset all to auto** at the 
 
 Every model card on the page has a **Use as** dropdown. This is the fast path — pick a model you see in your analytics, click **Use as**, and assign it to the main slot or any specific auxiliary task in one click:
 
-![Use as dropdown](https://hermes-agent.nousresearch.com/img/docs/dashboard-models/use-as-dropdown.png)
+![Use as dropdown](/img/docs/dashboard-models/use-as-dropdown.png)
 
 The dropdown has:
 
@@ -158,7 +157,7 @@ model:
 auxiliary:
   vision:
     provider: openrouter
-    model: google/gemini-2.5-flash
+    model: google/gemini-3.5-flash-lite
     base_url: ''
     api_key: ''
     timeout: 120
@@ -407,7 +406,7 @@ hermes config set model.aliases.grok x-ai/grok-4
 
 Both paths feed the same loader (`hermes_cli/model_switch.py`). Entries declared in `model_aliases:` take precedence over `model.aliases:` entries with the same name.
 
-Then `/model fav` or `/model grok` in chat. User aliases shadow built-in short names (`sonnet`, `kimi`, `opus`, etc.). See [[Slash Commands Reference#Custom model aliases|Custom model aliases]] for the full reference.
+Then `/model fav` or `/model grok` in chat. User aliases shadow built-in short names (`sonnet`, `kimi`, `opus`, etc.). See [[Slash Commands Reference#Custom model aliases]] for the full reference.
 
 ### `hermes model` subcommand
 
@@ -443,12 +442,12 @@ curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TO
 
 # Override a single auxiliary task
 curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TOKEN" \
-  -d '{"scope":"auxiliary","task":"vision","provider":"openrouter","model":"google/gemini-2.5-flash"}' \
+  -d '{"scope":"auxiliary","task":"vision","provider":"openrouter","model":"google/gemini-3.5-flash-lite"}' \
   http://localhost:PORT/api/model/set
 
 # Assign one model to every auxiliary task
 curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TOKEN" \
-  -d '{"scope":"auxiliary","task":"","provider":"openrouter","model":"google/gemini-2.5-flash"}' \
+  -d '{"scope":"auxiliary","task":"","provider":"openrouter","model":"google/gemini-3.5-flash-lite"}' \
   http://localhost:PORT/api/model/set
 
 # Reset all auxiliary tasks to auto

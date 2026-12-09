@@ -1,5 +1,5 @@
 ---
-title: Code Execution
+title: "Code Execution"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/code-execution"
 aliases:
-  - code-execution
-description: Programmatic Python execution with RPC tool access — collapse multi-step workflows into a single turn
+  - "code-execution"
+description: "Programmatic Python execution with RPC tool access — collapse multi-step workflows into a single turn"
 ---
 
 # Code Execution
@@ -248,7 +248,7 @@ The response always includes `status` (success/error/timeout/interrupted), `outp
 
 Environment variables containing `KEY`, `TOKEN`, `SECRET`, `PASSWORD`, `CREDENTIAL`, `PASSWD`, or `AUTH` in their names are excluded. Only safe system variables (`PATH`, `HOME`, `LANG`, `SHELL`, `PYTHONPATH`, `VIRTUAL_ENV`, etc.) are passed through.
 
-Approvals: gateway sessions approve a script as a whole before it runs. In a local CLI, TUI, Desktop or ACP session, a turn you typed gets no whole-script prompt: Python-level file and process operations in the script run unprompted and only its `terminal()` calls ask. Injected and automation turns keep the whole-script prompt. See [[Security#execute_code Scripts|`execute_code` scripts]].
+Approvals: gateway sessions approve a script as a whole before it runs. In a local CLI, TUI, Desktop or ACP session, a turn you typed gets no whole-script prompt: Python-level file and process operations in the script run unprompted and only its `terminal()` calls ask. Injected and automation turns keep the whole-script prompt. See [[Security|`execute_code` scripts]].
 
 ### Skill Environment Variable Passthrough
 
@@ -284,11 +284,11 @@ injects explicitly so the RPC channel works).
 > could leak `HERMES_*`-named configuration that doesn't match a secret substring
 > (for example `HERMES_BASE_URL`, `HERMES_KANBAN_DB`, or a `HERMES_*_WEBHOOK`
 > endpoint) into arbitrary sandboxed code.
->
-> If an `execute_code` script — or a repo/plugin module it imports at import time
-> — relied on a `HERMES_*` variable outside the four operational names above, it
-> will now find that variable **unset** in the child. The drop is intentional,
-> not a bug.
+
+If an `execute_code` script — or a repo/plugin module it imports at import time
+— relied on a `HERMES_*` variable outside the four operational names above, it
+will now find that variable **unset** in the child. The drop is intentional,
+not a bug.
 
 **Workaround — opt the variable back in explicitly.** Both routes pass the
 variable through `execute_code` *and* `terminal` children, and neither weakens

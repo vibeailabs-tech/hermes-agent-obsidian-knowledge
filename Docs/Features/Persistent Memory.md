@@ -1,5 +1,5 @@
 ---
-title: Persistent Memory
+title: "Persistent Memory"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory"
 aliases:
-  - memory
+  - "memory"
 description: "How Hermes Agent remembers across sessions — MEMORY.md, USER.md, and session search"
 ---
 
 # Persistent Memory
-
 
 Hermes Agent has bounded, curated memory that persists across sessions. This lets it remember your preferences, your projects, your environment, and things it has learned.
 
@@ -28,7 +27,7 @@ Two files make up the agent's memory:
 Both are stored in `~/.hermes/memories/` and are injected into the system prompt as a frozen snapshot at session start. The agent manages its own memory via the `memory` tool — it can add, patch, or remove entries.
 
 > [!warning] One agent per Hermes home
-> Don't point two agent processes at the same Hermes home directory. Memory writes are automatic and load back into the system prompt at session start, so two writers sharing one home will compound each other's entries into state neither of them (nor you) authored. Memory is scoped per [[Profiles - Running Multiple Agents|profile]] by design — give a second agent its own profile, and if they need shared memory, use an [[Memory Providers|external memory provider]] instead.
+> Don't point two agent processes at the same Hermes home directory. Memory writes are automatic and load back into the system prompt at session start, so two writers sharing one home will compound each other's entries into state neither of them (nor you) authored. Memory is scoped per [[Agents - Running Multiple Agents|agent]] by design — give the second process its own agent, and if they need shared memory, use an [[Memory Providers|external memory provider]] instead.
 
 > [!info]
 > Character limits keep memory focused. Memory does **not** auto-compact: when a
@@ -83,11 +82,11 @@ The most common report looks like this: you tell the agent where something lives
 
    If the fact is not there, the model claimed a save it never made. Small local models (roughly under 30B parameters) and models with weak tool-calling do this often — they produce the confirmation without the tool call. Ask explicitly ("use the `memory` tool to save the vault path `/srv/vault`") and confirm the entry landed in the file. If it keeps happening, the fix is a stronger model for setup, not more instructions; once the entries exist, a smaller model reads them fine because they arrive in the system prompt.
 
-2. **Check the write wasn't staged.** With `write_approval: true`, writes outside the interactive CLI are held for review and never reach the file until approved — run `/memory pending` and `/memory approve all`. See [[Persistent Memory#Controlling memory writes (write_approval)|Controlling memory writes]].
+2. **Check the write wasn't staged.** With `write_approval: true`, writes outside the interactive CLI are held for review and never reach the file until approved — run `/memory pending` and `/memory approve all`. See [[Persistent Memory|Controlling memory writes]].
 
-3. **Check you are reading the same memory you wrote.** Memory is per [[Profiles - Running Multiple Agents|profile]]: `hermes -p work` (or `work chat` / `work gateway start`) reads `~/.hermes/profiles/work/memories/`, not `~/.hermes/memories/`. A CLI session in the default profile and a Telegram bot on another profile do not share notes. `hermes profile list` shows what exists.
+3. **Check you are reading the same memory you wrote.** Memory is per [[Agents - Running Multiple Agents|agent]]: `hermes -p work` (or `work chat` / `work gateway start`) reads `~/.hermes/profiles/work/memories/`, not `~/.hermes/memories/`. A CLI session in the default agent and a Telegram bot on another agent do not share notes. `hermes profile list` shows what exists.
 
-4. **Check memory is enabled.** `memory.memory_enabled: false` (or `memory` under `agent.disabled_toolsets`) removes the tool entirely — the model cannot save anything, whatever it says. See [[Persistent Memory#Configuration|Configuration]].
+4. **Check memory is enabled.** `memory.memory_enabled: false` (or `memory` under `agent.disabled_toolsets`) removes the tool entirely — the model cannot save anything, whatever it says. See [[Persistent Memory#Configuration]].
 
 5. **Remember the snapshot is frozen at session start.** A fact saved in the current session is visible to the *next* session, not to another session that was already running. Start a new session (`/new`, or a fresh CLI invocation) after the write.
 
@@ -251,7 +250,7 @@ Beyond MEMORY.md and USER.md, the agent can search its past conversations using 
 hermes sessions list    # Browse past sessions
 ```
 
-See [[Sessions#Session Search Tool|Session Search Tool]] for the three calling shapes (discovery / scroll / browse) and the response format.
+See [[Sessions#Session Search Tool]] for the three calling shapes (discovery / scroll / browse) and the response format.
 
 ### session_search vs memory
 
@@ -274,7 +273,7 @@ The learning journey is a timeline view of everything Hermes has learned — sav
 - **TUI** — `/journey` (aliases: `/learning`, `/memory-graph`) opens the timeline as an overlay.
 - **Desktop app** — `/journey` opens the Star Map / memory-graph panel, an interactive visual of the same nodes.
 
-A skill appears on the timeline as soon as it has a learning signal: it was created in this profile (a `/learn` result or a foreground `skill_manage` create), created by the background review, or used at least once. Bundled skills and hand-written skills that have never been used stay out of the timeline.
+A skill appears on the timeline as soon as it has a learning signal: it was created in this agent (a `/learn` result or a foreground `skill_manage` create), created by the background review, or used at least once. Bundled skills and hand-written skills that have never been used stay out of the timeline.
 
 Beyond viewing, the journey is also where you **prune and correct** what Hermes has learned:
 
@@ -320,7 +319,7 @@ External memory providers return their full prefetched context by default,
 up to a safety ceiling of 10× `hooks.output_spill.max_chars` (at least 100,000
 characters); recall above that still spills so a runaway provider can't overflow
 the context window.
-`memory.prefetch_spill_enabled: true` opts the active profile into replacing
+`memory.prefetch_spill_enabled: true` opts the active agent into replacing
 oversized recall with a head/tail preview and a file path. This can reduce
 replayed context, but the relevance-ranked middle is no longer immediately
 visible to the model. Prefer your provider's own recall budget when available.
@@ -364,7 +363,7 @@ lock: in a foreground turn the generic file tools (`write_file`, `patch`) and th
 terminal can still edit `MEMORY.md` / `USER.md` directly. The background review
 cannot by default: its tool whitelist denies those write tools, so its saves
 reach the gate unless you name one in `auxiliary.background_review.extra_tools`
-(see [[Persistent Memory#Allowing a narrowly scoped extra review tool (extra_tools)|below]]).
+(see [[Persistent Memory|below]]).
 
 A staged `patch` or `remove` (the background review stages these even with the
 gate off) records the full entry it targets, and `/memory pending` shows it.
@@ -478,7 +477,7 @@ and a completion line is written to `agent.log`
 ### Allowing a narrowly scoped extra review tool (`extra_tools`)
 
 Background review can use memory, skill-management, and read-only file tools
-by default. If a profile provides another tool that is safe for unattended
+by default. If an agent provides another tool that is safe for unattended
 review, opt it in by name:
 
 ```yaml
@@ -553,7 +552,7 @@ the full diff stays out-of-band:
 On a messaging platform, approve a skill from its gist + metadata, or open
 `/skills diff` on the CLI / dashboard / the staged file under
 `~/.hermes/pending/skills/<id>.json` when you want to read the whole change.
-Full details in [[Skills System#Gating agent skill writes (skills.write_approval)|Gating agent skill writes]].
+Full details in [[Skills System|Gating agent skill writes]].
 
 
 ## External Memory Providers

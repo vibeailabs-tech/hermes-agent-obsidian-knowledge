@@ -1,5 +1,5 @@
 ---
-title: Integrations
+title: "Integrations"
 type: source
 tags:
   - hermes
@@ -9,7 +9,6 @@ source: "https://hermes-agent.nousresearch.com/docs/integrations"
 ---
 
 # Integrations
-
 
 Hermes Agent connects to external systems for AI inference, tool servers, IDE workflows, programmatic access, and more. These integrations extend what Hermes can do and where it can run.
 

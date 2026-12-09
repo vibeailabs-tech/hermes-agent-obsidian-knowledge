@@ -1,5 +1,5 @@
 ---
-title: Video Generation Provider Plugins
+title: "Video Generation Provider Plugins"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/video-gen-provider-plugin"
 aliases:
-  - video-gen-provider-plugin
-description: How to build a video-generation backend plugin for Hermes Agent
+  - "video-gen-provider-plugin"
+description: "How to build a video-generation backend plugin for Hermes Agent"
 ---
 
 # Video Generation Provider Plugins

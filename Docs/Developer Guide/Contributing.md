@@ -1,5 +1,5 @@
 ---
-title: Contributing
+title: "Contributing"
 type: source
 tags:
   - hermes
@@ -10,7 +10,6 @@ description: "How to contribute to Hermes Agent — dev setup, code style, PR pr
 ---
 
 # Contributing
-
 
 Thank you for contributing to Hermes Agent! This guide covers setting up your dev environment, understanding the codebase, and getting your PR merged.
 
@@ -56,7 +55,7 @@ edges, conservative at the waist.
 - **E2E validation, not just green unit mocks.** Anything touching resolution chains, config
   propagation, security boundaries, remote backends, or file/network I/O must exercise the
   real path with real imports against a temp `HERMES_HOME` — two of them (A→B→A) when the
-  change touches profile scope. Mocks hide integration bugs.
+  change touches agent scope. Mocks hide integration bugs.
 - **Cache-, alternation-, and invariant-safe.** Preserve prompt caching, strict role
   alternation (never two same-role messages in a row; never a synthetic user message injected
   mid-loop), and a system prompt byte-stable for the life of a conversation.
@@ -98,9 +97,9 @@ The most common reason a well-written PR is closed is a **wrong premise** or tre
 **intentional design as a gap**. These patterns tell a reviewer what to scrutinize and tell
 the sweeper when a PR is NOT safe to close (when in doubt, leave it open for a human):
 
-- **"Intentional design, not a gap."** Ask whether the isolation IS the design. Profiles are
+- **"Intentional design, not a gap."** Ask whether the isolation IS the design. Agents are
   independent islands on purpose: a PR adding live config inheritance from the default
-  profile was closed because coupling profiles is exactly what the design prevents (`--clone`
+  agent was closed because coupling agents is exactly what the design prevents (`--clone`
   already covers "start from my default"). Read `git log -p -S "<symbol>"` before assuming
   something is unfinished.
 - **"The premise doesn't hold against how X actually works."** Trace the real runtime before
@@ -352,7 +351,7 @@ See [[Package Management|Package management]] for PM commands and runtime owners
 - **Comments**: Only when explaining non-obvious intent, trade-offs, or API quirks
 - **Error handling**: Catch specific exceptions. Use `logger.warning()`/`logger.error()` with `exc_info=True` for unexpected errors
 - **Cross-platform**: Never assume Unix (see below)
-- **Profile-safe paths**: Never hardcode `~/.hermes` — use `get_hermes_home()` from `hermes_constants` for code paths and `display_hermes_home()` for user-facing messages. See [AGENTS.md](https://github.com/NousResearch/hermes-agent/blob/main/AGENTS.md#profiles-multi-instance-support) for full rules.
+- **Agent-safe paths**: Never hardcode `~/.hermes` — use `get_hermes_home()` from `hermes_constants` for code paths and `display_hermes_home()` for user-facing messages. See [AGENTS.md](https://github.com/NousResearch/hermes-agent/blob/main/AGENTS.md#profiles-multi-instance-support) for full rules.
 
 ## Cross-Platform Compatibility
 
@@ -435,8 +434,8 @@ refactor/description   # Code restructuring
 2. **Test manually**: Run `hermes` and exercise the code path you changed
 3. **Check cross-platform impact**: Consider macOS, Linux, WSL2, and native Windows. If you touch file I/O, process management, terminal handling, subprocesses, or signals, run `scripts/check-windows-footguns.py`.
 4. **Keep PRs focused**: One logical change per PR
-5. **Prompt or tool-schema changes**: if `tests/ci/test_prompt_surface.py` fails, your change alters the system prompt or a tool schema that every session sends. Regenerate with `scripts/run-in-hermes-env python scripts/ci/prompt_surface.py render` and commit the snapshot. Changes there need a maintainer approval (see [[Prompt Assembly#Reviewing changes to the prompt surface]]).
-6. **New config keys or slash commands**: if `tests/ci/test_docs_drift.py` fails, a `DEFAULT_CONFIG` key or slash command you added has no docs. Mention the dotted key (`agent.max_turns`) or show it in a YAML example under `website/docs/` (usually `user-guide/configuration.md`), and add slash commands to `reference/slash-commands.md`. If a key really should stay undocumented, `python scripts/ci/check_docs_drift.py --update` adds it to `scripts/ci/docs_drift_baseline.json` where reviewers see it. Keys that were undocumented when the check landed are already baselined; documenting one never fails.
+5. **Prompt or tool-schema changes**: if `tests/ci/test_prompt_surface.py` fails, your change alters the system prompt or a tool schema that every session sends. Regenerate with `scripts/run-in-hermes-env python scripts/ci/prompt_surface.py render` and commit the snapshot. Changes there need a maintainer approval (see [[Prompt Assembly#Reviewing changes to the prompt surface|Prompt Assembly]]).
+6. **New config keys or slash commands**: if `tests/ci/test_docs_drift.py` fails, a `DEFAULT_CONFIG` key or slash command you added has no docs. Mention the dotted key (`agent.max_turns`) or show it in a YAML example under `apps/docs/content/en/` (usually `user-guide/configuration.mdx`), and add slash commands to `reference/slash-commands.md`. If a key really should stay undocumented, `python scripts/ci/check_docs_drift.py --update` adds it to `scripts/ci/docs_drift_baseline.json` where reviewers see it. Keys that were undocumented when the check landed are already baselined; documenting one never fails.
 
 ### PR Description
 

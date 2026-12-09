@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/web-search"
 aliases:
-  - web-search
-description: Search the web and extract page content with multiple backend providers — including free self-hosted SearXNG.
+  - "web-search"
+description: "Search the web and extract page content with multiple backend providers — including free self-hosted SearXNG."
 ---
 
 # Web Search & Extract
-
 
 Python dependency commands on this page use a
 [[Package Management#Developer workflow|PM-prepared source checkout]].
@@ -41,9 +40,9 @@ Both are configured through a single backend selection. Providers are chosen via
 | **xAI (Grok)** | `XAI_API_KEY` or `hermes auth add xai-oauth` | ✔ | — | Paid (SuperGrok or per-token) |
 | **OpenAI Native (Codex)** | `hermes auth add openai-codex` | ✔ | — | Requires a ChatGPT/Codex subscription |
 
-Brave Search, DDGS, xAI, and OpenAI Native are **search-only** — pair any of them with Firecrawl/Tavily/Perplexity/Keenable/Exa/Parallel when you also need `web_extract`. DDGS uses the [`ddgs` Python package](https://pypi.org/project/ddgs/) under the hood; if it isn't already installed, run `python -c "import pm; pm.sync_venv(['ddgs'], explicit=True)"` (or let Hermes lazy-install it on first use). xAI runs Grok's server-side `web_search` tool on the Responses API — results are LLM-generated rather than index-backed, so titles, descriptions, and URL choice are all model output (see the [[Web Search & Extract#xAI (Grok)|trust-model caveat]] below). OpenAI Native declares the same kind of provider-executed tool on the Codex Responses endpoint (see [[Web Search & Extract#OpenAI Native (Codex Responses)|below]]).
+Brave Search, DDGS, xAI, and OpenAI Native are **search-only** — pair any of them with Firecrawl/Tavily/Perplexity/Keenable/Exa/Parallel when you also need `web_extract`. DDGS uses the [`ddgs` Python package](https://pypi.org/project/ddgs/) under the hood; if it isn't already installed, run `python -c "import pm; pm.sync_venv(['ddgs'], explicit=True)"` (or let Hermes lazy-install it on first use). xAI runs Grok's server-side `web_search` tool on the Responses API — results are LLM-generated rather than index-backed, so titles, descriptions, and URL choice are all model output (see the [[Web Search & Extract#xAI (Grok)|trust-model caveat]] below). OpenAI Native declares the same kind of provider-executed tool on the Codex Responses endpoint (see [[Web Search & Extract|below]]).
 
-**Per-capability split:** you can use different providers for search and extract independently — for example SearXNG (free) for search and Firecrawl for extract. See [[Web Search & Extract#Per-capability configuration|Per-capability configuration]] below.
+**Per-capability split:** you can use different providers for search and extract independently — for example SearXNG (free) for search and Firecrawl for extract. See [[Web Search & Extract#Per-capability configuration]] below.
 
 > [!info] Works out of the box — keyless free-tier rotation
 > A fresh install with **no web credentials at all** gets working `web_search` and `web_extract` out of the box: requests rotate round-robin across the ring vendors' public free tiers — **Exa, Parallel, Firecrawl, and Keenable** — spreading load evenly, and a rate-limited request automatically retries on the next vendor in the ring (multi-hop, until one serves or all fail). A search that a vendor refuses (a 401/402/403 access gate or a 5xx) retries the same way. No signup, no key. This tier is strictly last-resort — any configured backend or present API key always wins — and requests carry no user identifiers (only a random per-process session id, rotated on restart). For guaranteed, unthrottled service, set up a keyed provider. Disable the keyless tier entirely with `web.keyless_fallback: false`.
@@ -513,7 +512,7 @@ Some public instances disable certain search engines or categories. Try:
 
 ### Rate limited on a public instance
 
-Switch to a self-hosted instance (see [[Web Search & Extract#Option A — Self-host with Docker (recommended)|Option A]] above). With Docker, your own instance has no rate limits.
+Switch to a self-hosted instance (see [[Web Search & Extract|Option A]] above). With Docker, your own instance has no rate limits.
 
 ### `web_extract` returns truncated content with a `[TRUNCATED]` footer
 

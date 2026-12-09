@@ -1,12 +1,12 @@
 ---
-title: Mattermost
+title: "Mattermost"
 type: source
 tags:
   - hermes
   - source
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/mattermost"
-description: Set up Hermes Agent as a Mattermost bot
+description: "Set up Hermes Agent as a Mattermost bot"
 ---
 
 # Mattermost

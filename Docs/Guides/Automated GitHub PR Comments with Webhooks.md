@@ -1,5 +1,5 @@
 ---
-title: Automated GitHub PR Comments with Webhooks
+title: "Automated GitHub PR Comments with Webhooks"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/webhook-github-pr-review"
 aliases:
-  - webhook-github-pr-review
+  - "webhook-github-pr-review"
 description: "Connect Hermes to GitHub so it automatically fetches PR diffs, reviews code changes, and posts comments — triggered by webhooks with no manual prompting"
 ---
 
 # Automated GitHub PR Comments with Webhooks
-
 
 This guide walks you through connecting Hermes Agent to GitHub so it automatically fetches a pull request's diff, analyzes the code changes, and posts a comment — triggered by a webhook event with no manual prompting.
 
@@ -33,7 +32,7 @@ When a PR is opened or updated, GitHub sends a webhook POST to your Hermes insta
 
 - Hermes Agent installed and running (`hermes gateway`)
 - [`gh` CLI](https://cli.github.com/) installed and authenticated on the gateway host (`gh auth login`)
-- A publicly reachable URL for your Hermes instance (see [[Automated GitHub PR Comments with Webhooks#Local testing with ngrok|Local testing with ngrok]] if running locally)
+- A publicly reachable URL for your Hermes instance (see [[Automated GitHub PR Comments with Webhooks#Local testing with ngrok]] if running locally)
 - Admin access to the GitHub repository (required to manage webhooks)
 
 ---
@@ -93,7 +92,7 @@ platforms:
 | `deliver_extra.pr_number` | Resolves to the PR number from the payload. |
 
 > [!note] The payload does not contain code
-> The GitHub webhook payload includes PR metadata (title, description, branch names, URLs) but **not the diff**. The prompt above instructs the agent to run `gh pr diff` to fetch the actual changes. The default `hermes-webhook` toolset is deliberately constrained (web search/extract, vision, clarify — **no terminal**) because webhook payloads can carry untrusted content. To let this route run `gh`, add a per-route toolset grant: `toolsets: ["terminal", "web"]` on the route config — see [[Webhooks#Per-route toolsets|Per-route toolsets]].
+> The GitHub webhook payload includes PR metadata (title, description, branch names, URLs) but **not the diff**. The prompt above instructs the agent to run `gh pr diff` to fetch the actual changes. The default `hermes-webhook` toolset is deliberately constrained (web search/extract, vision, clarify — **no terminal**) because webhook payloads can carry untrusted content. To let this route run `gh`, add a per-route toolset grant: `toolsets: ["terminal", "web"]` on the route config — see [[Webhooks#Per-route toolsets]].
 
 ---
 
@@ -190,14 +189,14 @@ The prompt in Step 1 already handles this by instructing the agent to stop early
 
 > [!warning] The agent still runs and consumes tokens
 > The "stop here" instruction prevents a meaningful review, but the agent still runs to completion for every `pull_request` event regardless of action. Prefer filtering before the agent wakes:
->
-> ```yaml
-> filters:
->   - field: "action"
->     in: ["opened", "synchronize", "reopened"]
-> ```
->
-> For high-volume repositories, you can still filter upstream with a GitHub Actions workflow that calls your webhook URL conditionally.
+
+```yaml
+filters:
+  - field: "action"
+    in: ["opened", "synchronize", "reopened"]
+```
+
+For high-volume repositories, you can still filter upstream with a GitHub Actions workflow that calls your webhook URL conditionally.
 
 > There is no Jinja2 or conditional template syntax. `{field}` and `{nested.field}` are the only substitutions supported. Anything else is passed verbatim to the agent.
 
@@ -335,4 +334,4 @@ platforms:
 - **[[Tutorial - GitHub PR Review Agent|Cron-Based PR Reviews]]** — poll for PRs on a schedule, no public endpoint needed
 - **[[Webhooks|Webhook Reference]]** — full config reference for the webhook platform
 - **[[Build a Hermes Plugin|Build a Plugin]]** — package review logic into a shareable plugin
-- **[[Profiles - Running Multiple Agents|Profiles]]** — run a dedicated reviewer profile with its own memory and config
+- **[[Agents - Running Multiple Agents|Agents]]** — run a dedicated reviewer agent with its own memory and config

@@ -1,5 +1,5 @@
 ---
-title: Installation
+title: "Installation"
 type: source
 tags:
   - hermes
@@ -11,7 +11,6 @@ description: "Install Hermes Agent with desktop bundles, source installers, Dock
 
 # Installation
 
-
 Get Hermes Agent up and running in under two minutes!
 
 > [!tip] Platform Support
@@ -22,7 +21,7 @@ Get Hermes Agent up and running in under two minutes!
 ### Desktop packages on macOS, Windows, and Linux
 
 Download the macOS or Windows package from the
-[Hermes website](https://hermes-agent.nousresearch.com/). Linux AppImages are
+[Hermes website](https://hermesagent.com/). Linux AppImages are
 built on canary and opt-in `--with linux` stable releases, but no download page
 lists them yet. Until one does, install Hermes on Linux with
 [[Installation#Linux / macOS / WSL2|`install.sh`]], or build an AppImage yourself with
@@ -59,7 +58,7 @@ A local build is a one-off commit build: its CLI command is
 Bundled packages contain the agent, Python, supported dependencies, and prebuilt
 interfaces. First launch does not build that base runtime. Provider access and
 optional integrations can still require network access. See
-[[Updating & Uninstalling#Bundled desktop updates|Bundled desktop updates]] for package
+[[Updating & Uninstalling#Bundled desktop updates]] for package
 sizes and expected download versus local install/swap times.
 
 A `Hermes-Setup` bootstrap installer is different: it downloads a source
@@ -67,8 +66,8 @@ installation and builds the desktop app. See [[Hermes Desktop]].
 
 There is no separate remote-only Desktop download. To use Desktop with a Hermes
 backend on another machine, install one of the packages above and connect it
-from **Settings → Gateways**; see
-[[Hermes Desktop#Connecting to a remote backend|Connecting to a remote backend]].
+from **Settings → Machines**; see
+[[Hermes Desktop#Connecting to a remote backend]].
 
 > [!note] Desktop bundle OS requirements and fallbacks
 > - **macOS Desktop Bundle:** requires **macOS 13 Ventura or later on Apple Silicon (`arm64`)**. Intel (x86_64) Macs and macOS 12 Monterey or earlier are not supported by the desktop bundle — use the [[Installation#Linux / macOS / WSL2|CLI / source installer (`install.sh`)]] below.
@@ -80,14 +79,14 @@ For a command-line only install without Hermes Desktop, run:
 
 #### Linux / macOS / WSL2
 ```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
 #### Windows (native)
 
 Run in powershell:
 ```powershell
-iex (irm https://hermes-agent.nousresearch.com/install.ps1) 
+iex (irm https://hermesagent.com/install.ps1) 
 ```
 
 If you want to install & run Hermes Desktop after a command-line only install, simply run
@@ -180,15 +179,15 @@ hermes setup          # Or run the full setup wizard to configure everything at 
 
 > [!tip] Fastest path: Nous Portal
 > One subscription covers 300+ models plus the [[Nous Tool Gateway|Tool Gateway]] (web search, image generation, TTS, cloud browser). Skip the per-tool key juggling:
->
-> ```bash
-> hermes setup --portal
-> ```
->
-> That logs you in, sets Nous as your provider, and turns on the Tool Gateway in one command.
+
+```bash
+hermes setup --portal
+```
+
+That logs you in, sets Nous as your provider, and turns on the Tool Gateway in one command.
 
 > [!tip] Already running Hermes on another machine?
-> You don't need to rebuild your setup from scratch. Restore a full backup with `hermes import` (see [[FAQ & Troubleshooting#Exporting Hermes to another machine|Exporting Hermes to another machine]]), or bring over a single agent with `hermes profile import` (see [[FAQ & Troubleshooting#Moving a single profile to another machine|Moving a single profile to another machine]]). Note that a profile export excludes credentials by design, so an export alone is not a full backup — [[FAQ & Troubleshooting#hermes backup vs hermes profile export|`hermes backup` vs `hermes profile export`]] explains which to use.
+> You don't need to rebuild your setup from scratch. Restore a full backup with `hermes import` (see [[FAQ & Troubleshooting#Exporting Hermes to another machine]]), or bring over a single agent with `hermes profile import` (see [[FAQ & Troubleshooting|Moving a single agent to another machine]]). Note that an agent export excludes credentials by design, so an export alone is not a full backup — [[FAQ & Troubleshooting#`hermes backup` vs `hermes profile export`]] explains which to use.
 
 ---
 
@@ -230,7 +229,7 @@ manager it found.
 For a source checkout, start with the
 [[Package Management#Developer workflow|PM developer workflow]].
 It covers activation, daily commands, dependency refresh, and current bootstrap limits.
-[[Contributing#Development Setup|Development Setup]] covers the separate test environment and checks.
+[[Contributing#Development Setup]] covers the separate test environment and checks.
 
 ---
 
@@ -244,7 +243,7 @@ configuration, and launcher must belong to that user.
 2. As the service user, run the regular installer:
 
    ```bash
-   curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+   curl -fsSL https://hermesagent.com/install.sh | bash
    ```
 
 3. Add the actual launcher directory to the service user's shell environment:

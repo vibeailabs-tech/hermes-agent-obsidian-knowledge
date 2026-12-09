@@ -1,5 +1,5 @@
 ---
-title: Gateway Session Lifecycle
+title: "Gateway Session Lifecycle"
 type: source
 tags:
   - hermes
@@ -7,7 +7,7 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-session-lifecycle"
 aliases:
-  - gateway-session-lifecycle
+  - "gateway-session-lifecycle"
 description: "SessionSource, SessionEntry, SessionStore, session-key rules and multi-user isolation in the gateway"
 ---
 

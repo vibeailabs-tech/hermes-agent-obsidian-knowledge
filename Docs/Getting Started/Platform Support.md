@@ -1,5 +1,5 @@
 ---
-title: Platform Support
+title: "Platform Support"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - getting-started
 source: "https://hermes-agent.nousresearch.com/docs/getting-started/platform-support"
 aliases:
-  - platform-support
+  - "platform-support"
 description: "Which operating systems, distribution methods, and features Hermes Agent supports."
 ---
 
 # Platform Support
-
 
 Hermes Agent maintains support for many platforms and distribution methods, but we can't support every possible install method.
 
@@ -24,7 +23,7 @@ We strive to never break installations and updates for these. Issues & regressio
 
 | OS / Architecture                                                             | Installation methods                                                                                                           | Notes                                                                                                                                                     |
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **macOS** (Apple Silicon)                                                     | [Hermes Desktop](https://hermes-agent.nousresearch.com/), [[Installation|`install.sh`]] | The macOS desktop bundle (`Hermes Agent.app`) requires **macOS 13 Ventura or later** on Apple Silicon (`arm64`). Intel Macs and macOS 12 or earlier use [[Installation#Linux / macOS / WSL2|`install.sh`]]. |
+| **macOS** (Apple Silicon)                                                     | [Hermes Desktop](https://hermesagent.com/), [[Installation|`install.sh`]] | The macOS desktop bundle (`Hermes Agent.app`) requires **macOS 13 Ventura or later** on Apple Silicon (`arm64`). Intel Macs and macOS 12 or earlier use [[Installation#Linux / macOS / WSL2|`install.sh`]]. |
 | [[Windows (Native) Guide|**Windows 10 / 11**]] (x86_64, aarch64) | [[Windows (Native) Guide|Microsoft Store / MSIX desktop]], [[Installation|`install.ps1`]] | Desktop bundles (Microsoft Store and `.appinstaller` MSIX, x64 or ARM64) require **Windows 11 22H2 or later (`10.0.22621.0`)**. Windows 10 and Windows 11 earlier than 22H2 use [[Installation#Windows (native)|`install.ps1`]] or [[Windows (WSL2) Guide|WSL2]]. Optional dependencies have [[Windows (Native) Guide|architecture limits]]. |
 | **Linux / [[Windows (WSL2) Guide|WSL2]]** (x86_64, aarch64) | [[Installation|`install.sh`]] | We test on the latest Ubuntu and WSL2. If your distro has glibc, systemd, and follows the Filesystem Hierarchy Standard, `install.sh` works broadly. Desktop AppImages require **Ubuntu 22.04 / Debian 12 (`glibc 2.35`)** on `x86_64` (CUDA/ROCm local engines require `glibc 2.38`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39`)** on `arm64`; no download page lists them yet ([[Installation#Desktop packages on macOS, Windows, and Linux|details]]). |
 | [[Hermes Docker Setup|**Docker Container**]] (x86_64, aarch64) | [[Hermes Docker Setup|`docker pull`]]                                                                           | Docker installs do not support `hermes update`. Updating is done by running a new image.                                                                  |

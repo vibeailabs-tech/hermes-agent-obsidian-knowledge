@@ -1,5 +1,5 @@
 ---
-title: Trajectory Format
+title: "Trajectory Format"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/trajectory-format"
 aliases:
-  - trajectory-format
+  - "trajectory-format"
 ---
 
 # Trajectory Format
-
 
 Hermes Agent saves conversation trajectories in ShareGPT-compatible JSONL format
 for use as training data, debugging artifacts, and reinforcement learning datasets.

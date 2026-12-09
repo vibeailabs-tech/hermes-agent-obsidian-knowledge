@@ -1,5 +1,5 @@
 ---
-title: Use SOUL.md with Hermes
+title: "Use SOUL.md with Hermes"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/use-soul-with-hermes"
 aliases:
-  - use-soul-with-hermes
+  - "use-soul-with-hermes"
 description: "How to use SOUL.md to shape Hermes Agent's default voice, what belongs there, and how it differs from AGENTS.md and /personality"
 ---
 
 # Use SOUL.md with Hermes
-
 
 `SOUL.md` is the **primary identity** for your Hermes instance. It's the first thing in the system prompt — it defines who the agent is, how it speaks, and what it avoids.
 

@@ -1,5 +1,5 @@
 ---
-title: Manage Hermes Cloud with MCP
+title: "Manage Hermes Cloud with MCP"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/manage-hermes-cloud-with-mcp"
 aliases:
-  - manage-hermes-cloud-with-mcp
+  - "manage-hermes-cloud-with-mcp"
 description: "Connect Hermes Agent to the Nous Portal MCP server so your local agent can list, start, stop, and manage your Hermes Cloud instances conversationally"
 ---
 
 # Manage Hermes Cloud with MCP
-
 
 Python dependency commands on this page use a
 [[Package Management#Developer workflow|PM-prepared source checkout]].

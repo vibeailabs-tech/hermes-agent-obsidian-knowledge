@@ -7,8 +7,8 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/github-pr-review-agent"
 aliases:
+  - "github-pr-review-agent"
   - "Tutorial: GitHub PR Review Agent"
-  - github-pr-review-agent
 description: "Build an automated AI code reviewer that monitors your repos, reviews pull requests, and delivers feedback — hands-free"
 ---
 
@@ -306,5 +306,5 @@ GitHub allows 5,000 API requests/hour for authenticated users. Each PR review us
 - **[[Automated GitHub PR Comments with Webhooks|Webhook-Based PR Reviews]]** — get instant reviews when PRs are opened (requires a public endpoint)
 - **[[Tutorial - Daily Briefing Bot|Daily Briefing Bot]]** — combine PR reviews with your morning news digest
 - **[[Build a Hermes Plugin|Build a Plugin]]** — wrap the review logic into a shareable plugin
-- **[[Profiles - Running Multiple Agents|Profiles]]** — run a dedicated reviewer profile with its own memory and config
+- **[[Agents - Running Multiple Agents|Agents]]** — run a dedicated reviewer agent with its own memory and config
 - **[[Fallback Providers]]** — ensure reviews run even when one provider is down

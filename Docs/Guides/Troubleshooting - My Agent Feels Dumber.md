@@ -1,5 +1,5 @@
 ---
-title: "Troubleshooting: \\\"My Agent Feels Dumber\\\""
+title: "Troubleshooting: \"My Agent Feels Dumber\""
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/troubleshooting-agent-quality"
 aliases:
-  - "Troubleshooting: \\\"My Agent Feels Dumber\\\""
-  - troubleshooting-agent-quality
+  - "troubleshooting-agent-quality"
+  - "Troubleshooting: \"My Agent Feels Dumber\""
+  - "Troubleshooting - \\My Agent Feels Dumber\\"
 description: "A diagnostic checklist for when Hermes seems less capable than before or forgets things mid-session — model switches, context pressure, wrong context detection, and the frozen memory snapshot"
 ---
-
-# Troubleshooting: \"My Agent Feels Dumber\"
 
 # Troubleshooting: "My Agent Feels Dumber"
 
@@ -22,13 +21,13 @@ Sometimes Hermes seems less sharp than it was yesterday, or forgets something yo
 
 **Symptom:** Answers are shallower, code quality dropped, reasoning feels off — across the board.
 
-**Check:** Run `/model` with no arguments to show the current model, or `/status` to see the session's model, provider, and profile in one view.
+**Check:** Run `/model` with no arguments to show the current model, or `/status` to see the session's model, provider, and agent in one view.
 
 **What it means:** A model switch is a capability change, and it's easy to end up on a different model than you think:
 
 - A plain `/model <name>` switch is **session-only** by default (unless `model.persist_switch_by_default: true` is set), so the model you're on may not match what's in `config.yaml`.
 - Changing the main model from the dashboard's Models page applies to **new sessions only** — an already-open chat keeps running whatever model it started with.
-- If you switched to a faster model for a simple task (a pattern [[Tips & Best Practices#Choose the Right Model]] recommends), remember to switch back for complex reasoning work.
+- If you switched to a faster model for a simple task (a pattern [[Tips & Best Practices#Choose the Right Model|Tips & Best Practices]] recommends), remember to switch back for complex reasoning work.
 
 If the model is wrong, `/model <name>` fixes it for this session; add `--global` to persist the change to `config.yaml`. Note that a mid-session switch resets the prompt cache, so the next turn re-reads the conversation at full input price — on a long session it can be cheaper to start fresh on the right model.
 
@@ -81,7 +80,7 @@ providers:
 
 Ollama users: if you set a custom `num_ctx`, set the matching context length in Hermes — Ollama's `/api/show` reports the model's *maximum* context, not the effective `num_ctx` you configured. On a running gateway, edits to `model.context_length` or any `compression.*` key take effect on the next message — no restart needed.
 
-See [[LLM and Model Providers#Context Length Detection|Context Length Detection]] for how auto-detection works and all override options.
+See [[LLM and Model Providers#Context Length Detection]] for how auto-detection works and all override options.
 
 ## 4. "I told it something and it forgot" — the frozen memory snapshot
 
@@ -94,7 +93,7 @@ See [[LLM and Model Providers#Context Length Detection|Context Length Detection]
 > [!info]
 > Frozen snapshot in practice: "remember X" during a session means X is guaranteed available **next** session. Within the current session, the fact still exists in the conversation history itself — the agent forgets it only if that part of the conversation has since been compressed away (see step 7).
 
-See [[Persistent Memory#How Memory Appears in the System Prompt]] for the full mechanics.
+See [[Persistent Memory#How Memory Appears in the System Prompt|Persistent Memory]] for the full mechanics.
 
 ## 5. Memory is bounded and curated — not a transcript
 
@@ -106,7 +105,7 @@ See [[Persistent Memory#How Memory Appears in the System Prompt]] for the full m
 
 For "did we discuss X last week?" recall, the agent has a separate mechanism: `session_search` queries all past sessions (stored in SQLite with full-text search) and can find things discussed weeks ago even when they're not in active memory. Just ask — "search our past sessions for the deploy discussion."
 
-You can also help directly: say "remember this for next time" after a productive session, or "clean up your memory" when it's near capacity so the agent consolidates entries. See [[Tips & Best Practices#Memory & Skills|Memory & Skills tips]] and [[Persistent Memory#Capacity Management|Capacity Management]].
+You can also help directly: say "remember this for next time" after a productive session, or "clean up your memory" when it's near capacity so the agent consolidates entries. See [[Tips & Best Practices#Memory & Skills|Memory & Skills tips]] and [[Persistent Memory#Capacity Management]].
 
 ## 6. Check that skills and tools are loaded
 
@@ -136,7 +135,7 @@ You can also help directly: say "remember this for next time" after a productive
 
 If a compressed-away detail matters, ask the agent to search for it (`session_search` reaches the archived turns), or re-paste the key facts into the conversation.
 
-See [[Hermes Agent Configuration#Context Compression|Context Compression]] for the full settings reference and [[Sessions#Auto-Lineage on Compression|Auto-Lineage on Compression]] for how titled sessions chain.
+See [[Hermes Agent Configuration#Context Compression]] for the full settings reference and [[Sessions#Auto-Lineage on Compression]] for how titled sessions chain.
 
 ---
 

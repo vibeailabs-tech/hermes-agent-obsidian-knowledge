@@ -14,7 +14,7 @@ Mục trong docs gốc: Reference.
 
 - [[CLI Commands Reference|CLI Commands]] — Authoritative reference for Hermes terminal commands and command families
 - [[Slash Commands Reference|Slash Commands]] — Complete reference for interactive CLI and messaging slash commands
-- [[Profile Commands Reference|Profile Commands]]
+- [[Agent Commands Reference|Profile Commands]]
 - [[Environment Variables]] — Complete reference of all environment variables used by Hermes Agent
 - [[Built-in Tools Reference|Tools Reference]] — Authoritative reference for Hermes built-in tools, grouped by toolset
 - [[Toolsets Reference]] — Reference for Hermes core, composite, platform, and dynamic toolsets

@@ -1,5 +1,5 @@
 ---
-title: WhatsApp Business (Cloud API)
+title: "WhatsApp Business (Cloud API)"
 type: source
 tags:
   - hermes
@@ -7,7 +7,7 @@ tags:
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp-cloud"
 aliases:
-  - whatsapp-cloud
+  - "whatsapp-cloud"
 description: "Set up Hermes Agent as a WhatsApp bot via Meta's official Business Cloud API"
 ---
 

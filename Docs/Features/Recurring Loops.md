@@ -1,5 +1,5 @@
 ---
-title: Recurring Loops
+title: "Recurring Loops"
 type: source
 tags:
   - hermes
@@ -7,7 +7,7 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/loops"
 aliases:
-  - loops
+  - "loops"
 description: "Re-run a prompt on a recurring interval inside your session — Hermes' take on Claude Code's /loop."
 ---
 

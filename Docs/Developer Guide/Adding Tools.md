@@ -1,5 +1,5 @@
 ---
-title: Adding Tools
+title: "Adding Tools"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/adding-tools"
 aliases:
-  - adding-tools
+  - "adding-tools"
 description: "How to add a new tool to Hermes Agent — schemas, handlers, registration, and toolsets"
 ---
 
 # Adding Tools
-
 
 Before writing a tool, ask yourself: **should this be a [[Creating Skills|skill]] instead?**
 
@@ -20,12 +19,12 @@ Before writing a tool, ask yourself: **should this be a [[Creating Skills|skill]
 > This page is for adding a **built-in Hermes tool** to the repository itself.
 > If you want a personal, project-local, or otherwise custom tool without
 > modifying Hermes core, use the plugin route instead:
->
-> - [[Plugins]]
-> - [[Build a Hermes Plugin]]
->
-> Default to plugins for most custom tool creation. Only follow this page when
-> you explicitly want to ship a new built-in tool in `tools/` and `tools/toolsets.py`.
+
+- [[Plugins]]
+- [[Build a Hermes Plugin]]
+
+Default to plugins for most custom tool creation. Only follow this page when
+you explicitly want to ship a new built-in tool in `tools/` and `tools/toolsets.py`.
 
 Make it a **Skill** when the capability can be expressed as instructions + shell commands + existing tools (arXiv search, git workflows, Docker management, PDF processing).
 

@@ -1,5 +1,5 @@
 ---
-title: Web Search Provider Plugins
+title: "Web Search Provider Plugins"
 type: source
 tags:
   - hermes
@@ -7,8 +7,8 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/web-search-provider-plugin"
 aliases:
-  - web-search-provider-plugin
-description: How to build a web-search/extract/crawl backend plugin for Hermes Agent
+  - "web-search-provider-plugin"
+description: "How to build a web-search/extract/crawl backend plugin for Hermes Agent"
 ---
 
 # Web Search Provider Plugins
@@ -149,7 +149,7 @@ requires_env:
 |---|---|
 | `kind: backend` | Routes the plugin through the backend-loading path |
 | `provides_web_providers` | List of provider `name`s this plugin registers — used by the loader to advertise the plugin in `hermes tools` even before `register()` runs |
-| `requires_env` | Interactive credential prompt during `hermes plugins install` (see [[Build a Hermes Plugin#Gate on environment variables]] for the rich format) |
+| `requires_env` | Interactive credential prompt during `hermes plugins install` (see [[Build a Hermes Plugin#Gate on environment variables|Build a Hermes Plugin]] for the rich format) |
 
 ## ABC reference
 
@@ -266,7 +266,7 @@ Declare a third-party plugin's own dependencies in its manifest or
 my-backend-web = "my_backend_web_package"
 ```
 
-`my_backend_web_package` must expose a top-level `register` function. See [[Build a Hermes Plugin#Distribute via pip|Distribute via pip]] in the general plugin guide for the full setup.
+`my_backend_web_package` must expose a top-level `register` function. See [[Build a Hermes Plugin#Distribute via pip]] in the general plugin guide for the full setup.
 
 ## Related pages
 

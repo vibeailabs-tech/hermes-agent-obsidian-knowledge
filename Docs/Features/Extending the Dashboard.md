@@ -1,5 +1,5 @@
 ---
-title: Extending the Dashboard
+title: "Extending the Dashboard"
 type: source
 tags:
   - hermes
@@ -7,12 +7,17 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/extending-the-dashboard"
 aliases:
-  - extending-the-dashboard
-description: "Build themes and plugins for the Hermes web dashboard — palettes, typography, layouts, custom tabs, shell slots, page-scoped slots, and backend API routes"
+  - "extending-the-dashboard"
+description: "Deprecated — build themes and plugins for the legacy Hermes web dashboard; new extensions should target the Desktop Plugin SDK"
 ---
 
 # Extending the Dashboard
 
+> [!warning] Deprecated — slated for removal
+> The standalone web dashboard (`hermes dashboard`) and its UI/theme extension surface (`window.__HERMES_PLUGIN_SDK__`)
+> are **deprecated and being removed**. For new UI extensions — which work in both Hermes Desktop and the gateway
+> [[Hermes Desktop#Use the Desktop workspace from a browser|Webapp]] — build against the
+> [[Desktop Plugin SDK (@hermes - plugin-sdk)|Desktop Plugin SDK]] instead.
 
 The Hermes web dashboard (`hermes dashboard`) is built to be reskinned and extended without forking the codebase. Three layers are exposed:
 
@@ -22,43 +27,43 @@ The Hermes web dashboard (`hermes dashboard`) is built to be reskinned and exten
 
 All three are **drop-in at runtime**: no repo clone, no `pnpm run build`, no patching the dashboard source. This page is the canonical reference for all three.
 
-If you just want to use the dashboard, see [Web Dashboard](./web-dashboard). If you want to reskin the terminal CLI (not the web dashboard), see [Skins & Themes](./skins) — the CLI skin system is unrelated to dashboard themes.
+If you just want to use the dashboard, see [[Hermes Web Dashboard|Web Dashboard]]. If you want to reskin the terminal CLI (not the web dashboard), see [[Skins & Themes]] — the CLI skin system is unrelated to dashboard themes.
 
 > [!note] Not the desktop app
 > This page covers the **web dashboard** (`hermes dashboard`) plugin system — `window.__HERMES_PLUGIN_SDK__`, a `manifest.json`, and a pre-built JS bundle. The **native desktop app** (`hermes desktop`) has its own, unrelated SDK — `@hermes/plugin-sdk`, a single ESM file, no build step — documented at [[Desktop Plugin SDK (@hermes - plugin-sdk)|Desktop Plugin SDK]]. Only the backend `plugin_api.py` namespace (`/api/plugins/<name>`) is shared between them.
 
 > [!note] How the pieces compose
-> Themes and plugins are independent but synergistic. A theme can stand alone (just a YAML file). A plugin can stand alone (just a tab). Together they let you build a complete visual reskin with custom HUDs — the example `strike-freedom-cockpit` demo (lives in the `hermes-example-plugins` companion repo — see [[Extending the Dashboard#Combined theme + plugin demo|Combined theme + plugin demo]] for install steps) does exactly that.
+> Themes and plugins are independent but synergistic. A theme can stand alone (just a YAML file). A plugin can stand alone (just a tab). Together they let you build a complete visual reskin with custom HUDs — the example `strike-freedom-cockpit` demo (lives in the `hermes-example-plugins` companion repo — see [[Extending the Dashboard#Combined theme + plugin demo]] for install steps) does exactly that.
 
 ---
 
 ## Table of contents
 
-- [[Extending the Dashboard#Themes|Themes]]
-  - [[Extending the Dashboard#Quick start — your first theme|Quick start — your first theme]]
-  - [[Extending the Dashboard#Palette, typography, layout|Palette, typography, layout]]
-  - [[Extending the Dashboard#Layout variants|Layout variants]]
-  - [[Extending the Dashboard#Theme assets (images as CSS vars)|Theme assets (images as CSS vars)]]
-  - [[Extending the Dashboard#Component chrome overrides|Component chrome overrides]]
-  - [[Extending the Dashboard#Color overrides|Color overrides]]
-  - [[Extending the Dashboard#Raw customCSS|Raw `customCSS`]]
-  - [[Extending the Dashboard#Built-in themes|Built-in themes]]
-  - [[Extending the Dashboard#Full theme YAML reference|Full theme YAML reference]]
-- [[Extending the Dashboard#Plugins|Plugins]]
-  - [[Extending the Dashboard#Quick start — your first plugin|Quick start — your first plugin]]
-  - [[Extending the Dashboard#Directory layout|Directory layout]]
-  - [[Extending the Dashboard#Manifest reference|Manifest reference]]
-  - [[Extending the Dashboard#The Plugin SDK|The Plugin SDK]]
-  - [[Extending the Dashboard#Shell slots|Shell slots]]
-  - [[Extending the Dashboard#Replacing built-in pages (tab.override)|Replacing built-in pages (`tab.override`)]]
-  - [[Extending the Dashboard#Augmenting built-in pages (page-scoped slots)|Augmenting built-in pages (page-scoped slots)]]
-  - [[Extending the Dashboard#Slot-only plugins (tab.hidden)|Slot-only plugins (`tab.hidden`)]]
-  - [[Extending the Dashboard#Backend API routes|Backend API routes]]
-  - [[Extending the Dashboard#Custom CSS per plugin|Custom CSS per plugin]]
-  - [[Extending the Dashboard#Plugin discovery & reload|Plugin discovery & reload]]
-- [[Extending the Dashboard#Combined theme + plugin demo|Combined theme + plugin demo]]
-- [[Extending the Dashboard#API reference|API reference]]
-- [[Extending the Dashboard#Troubleshooting|Troubleshooting]]
+- [[Extending the Dashboard#Themes]]
+  - [[Extending the Dashboard|Quick start — your first theme]]
+  - [[Extending the Dashboard#Palette, typography, layout]]
+  - [[Extending the Dashboard#Layout variants]]
+  - [[Extending the Dashboard#Theme assets (images as CSS vars)]]
+  - [[Extending the Dashboard#Component chrome overrides]]
+  - [[Extending the Dashboard#Color overrides]]
+  - [[Extending the Dashboard#Raw `customCSS`]]
+  - [[Extending the Dashboard#Built-in themes]]
+  - [[Extending the Dashboard#Full theme YAML reference]]
+- [[Extending the Dashboard#Plugins]]
+  - [[Extending the Dashboard|Quick start — your first plugin]]
+  - [[Extending the Dashboard#Directory layout]]
+  - [[Extending the Dashboard#Manifest reference]]
+  - [[Extending the Dashboard#The Plugin SDK]]
+  - [[Extending the Dashboard#Shell slots]]
+  - [[Extending the Dashboard#Replacing built-in pages (`tab.override`)]]
+  - [[Extending the Dashboard#Augmenting built-in pages (page-scoped slots)]]
+  - [[Extending the Dashboard#Slot-only plugins (`tab.hidden`)]]
+  - [[Extending the Dashboard#Backend API routes]]
+  - [[Extending the Dashboard#Custom CSS per plugin]]
+  - [[Extending the Dashboard#Plugin discovery & reload]]
+- [[Extending the Dashboard#Combined theme + plugin demo]]
+- [[Extending the Dashboard#API reference]]
+- [[Extending the Dashboard#Troubleshooting]]
 
 ---
 
@@ -177,7 +182,7 @@ layout:
 | Variant | Behaviour |
 |---------|-----------|
 | `standard` | Single column, 1600px max-width (default). |
-| `cockpit` | Left sidebar rail (260px) + main content. Populated by plugins via the `sidebar` slot — see [[Extending the Dashboard#Shell slots|Shell slots]]. Without a plugin the rail shows a placeholder. |
+| `cockpit` | Left sidebar rail (260px) + main content. Populated by plugins via the `sidebar` slot — see [[Extending the Dashboard#Shell slots]]. Without a plugin the rail shows a placeholder. |
 | `tiled` | Drops the max-width clamp so pages can use the full viewport width. |
 
 ```yaml
@@ -445,7 +450,7 @@ Refresh the dashboard — your tab appears in the nav bar, after **Skills**.
 
 A single plugin directory can carry three orthogonal extensions:
 
-- `plugin.yaml` + `__init__.py` — CLI/gateway plugin ([see plugins page](./plugins)).
+- `plugin.yaml` + `__init__.py` — CLI/gateway plugin ([[Plugins|see plugins page]]).
 - `dashboard/manifest.json` + `dashboard/dist/index.js` — dashboard UI plugin.
 - `dashboard/plugin_api.py` — dashboard backend routes.
 
@@ -482,8 +487,8 @@ None of them are required; include only the layers you need.
 | `version` | No | Semver string. Defaults to `0.0.0`. |
 | `tab.path` | Yes | URL path for the tab (e.g. `/my-plugin`). |
 | `tab.position` | No | Where to insert the tab. `"end"` (default), `"after:<path>"`, or `"before:<path>"` — value after the colon is the **path segment** of the target tab (no leading slash). Examples: `"after:skills"`, `"before:config"`. |
-| `tab.override` | No | Set to a built-in route path (`"/"`, `"/sessions"`, `"/config"`, ...) to **replace** that page instead of adding a new tab. See [[Extending the Dashboard#Replacing built-in pages (tab.override)|Replacing built-in pages]]. |
-| `tab.hidden` | No | When true, register the component and any slots without adding a tab to the nav. Used by slot-only plugins. See [[Extending the Dashboard#Slot-only plugins (tab.hidden)|Slot-only plugins]]. |
+| `tab.override` | No | Set to a built-in route path (`"/"`, `"/sessions"`, `"/config"`, ...) to **replace** that page instead of adding a new tab. See [[Extending the Dashboard#Replacing built-in pages (`tab.override`)|Replacing built-in pages]]. |
+| `tab.hidden` | No | When true, register the component and any slots without adding a tab to the nav. Used by slot-only plugins. See [[Extending the Dashboard#Slot-only plugins (`tab.hidden`)|Slot-only plugins]]. |
 | `slots` | No | Named shell slots this plugin populates. **Documentation aid only** — actual registration happens from the JS bundle via `registerSlot()`. Listing slots here makes discovery surfaces more informative. |
 | `entry` | Yes | Path to the JS bundle relative to `dashboard/`. Defaults to `dist/index.js`. |
 | `css` | No | Path to a CSS file to inject as a `<link>` tag. |
@@ -564,7 +569,7 @@ SDK.api.getStatus().then((s) => console.log("Version:", s.version));
 SDK.api.getSessions(10).then((resp) => console.log(resp.sessions.length));
 ```
 
-See [Web Dashboard → REST API](./web-dashboard#rest-api) for the full list.
+See [[Hermes Web Dashboard#REST API|Web Dashboard → REST API]] for the full list.
 
 ### Shell slots
 
@@ -762,12 +767,12 @@ synchronous HTTP client, a long file scan) holds all of them until it returns: a
 delays an unrelated `/api/status` by seconds and can time out Desktop's connection. Use `async def` with
 async I/O, or move blocking work off the loop with `await asyncio.to_thread(...)` (a plain `def` handler
 also runs in a worker thread). `plugins.isolation: host` runs the handlers in a separate process
-([[Plugins#Running plugins out of process (plugins.isolation)|plugin host]]): a slow handler there
-delays only that profile's hosted plugin requests, and one with no answer after 60 s gets HTTP 504.
+([[Plugins#Running plugins out of process (`plugins.isolation`)|plugin host]]): a slow handler there
+delays only that agent's hosted plugin requests, and one with no answer after 60 s gets HTTP 504.
 
 #### Accessing Hermes internals
 
-Backend routes run inside the dashboard process, so they can import from the hermes-agent codebase directly. Session history is read through the storage interface (`persistence_assembly`, see [[Session Storage#Common Operations]]); a reader handle never creates or migrates the store, and a plain `def` route keeps the read off the event loop:
+Backend routes run inside the dashboard process, so they can import from the hermes-agent codebase directly. Session history is read through the storage interface (`persistence_assembly`, see [[Session Storage#Common Operations|Session Storage]]); a reader handle never creates or migrates the store, and a plain `def` route keeps the read off the event loop:
 
 ```python
 from fastapi import APIRouter
@@ -830,11 +835,11 @@ A user plugin's tab, files and backend are served only while it is turned on wit
 > [!note] Upgrading
 > A dashboard `name` must be the plugin's own name. The names of plugins that ship with Hermes (including its platform, provider and backend plugins, such as `telegram`, `openai` or `kanban`) and of other installed plugins are not registered as another plugin's dashboard name, and the log says which plugin has the name. If a plugin's tab disappeared after an update, change `name` in its `dashboard/manifest.json` and turn it on by its directory name: `hermes plugins enable <directory name>`.
 
-On a gateway serving several profiles, a request for a profile other than the one the gateway started
-with sees that profile's own `plugins/<name>/dashboard/`, then the root `~/.hermes/plugins/<name>/dashboard/`
-(as a standalone `hermes --profile <name> dashboard` did; the profile's own copy wins a same-name
-conflict), then the bundled ones, gated by that profile's `plugins.enabled` / `plugins.disabled`. Its
-plugin API, a root plugin's included, runs in that profile's [[Plugins#Running plugins out of process (plugins.isolation)|plugin host]],
+On a gateway serving several agents, a request for an agent other than the one the gateway started
+with sees that agent's own `plugins/<name>/dashboard/`, then the root `~/.hermes/plugins/<name>/dashboard/`
+(as a standalone `hermes --profile <name> dashboard` did; the agent's own copy wins a same-name
+conflict), then the bundled ones, gated by that agent's `plugins.enabled` / `plugins.disabled`. Its
+plugin API, a root plugin's included, runs in that agent's [[Plugins#Running plugins out of process (`plugins.isolation`)|plugin host]],
 never inside the gateway.
 
 Discovery results are cached per dashboard process. After adding a new plugin, either:

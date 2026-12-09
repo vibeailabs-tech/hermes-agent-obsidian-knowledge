@@ -1,5 +1,5 @@
 ---
-title: Windows (WSL2) Guide
+title: "Windows (WSL2) Guide"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/windows-wsl-quickstart"
 aliases:
-  - windows-wsl-quickstart
+  - "windows-wsl-quickstart"
 description: "Run Hermes Agent on Windows via WSL2 — setup, filesystem access between Windows and Linux, networking, and common pitfalls"
 ---
 
 # Windows (WSL2) Guide
-
 
 Hermes Agent now supports **both** native Windows and WSL2.  This page covers the WSL2 path; for the native PowerShell install see the dedicated **[[Windows (Native) Guide]]**.
 
@@ -107,7 +106,7 @@ The `metadata` mount option above is important — without it, files on `/mnt/c/
 Once you have a WSL2 shell open:
 
 ```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 source ~/.bashrc
 hermes
 ```

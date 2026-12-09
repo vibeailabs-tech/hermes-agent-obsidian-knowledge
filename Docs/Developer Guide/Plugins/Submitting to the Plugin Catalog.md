@@ -1,5 +1,5 @@
 ---
-title: Submitting to the Plugin Catalog
+title: "Submitting to the Plugin Catalog"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/catalog-submission"
 aliases:
-  - catalog-submission
+  - "catalog-submission"
 description: "The full admission guidelines for the Hermes plugin catalog: what to check before you submit, the rules every entry follows, and what reviewers look at"
 ---
 
 # Submitting to the Plugin Catalog
-
 
 The [[Plugin Catalog|plugin catalog]] is a human-reviewed
 directory of Hermes plugins. Being listed is the trust signal: users install a
@@ -21,7 +20,7 @@ the complete guidelines for getting a plugin in and keeping it there.
 
 The canonical copy of the admission rules is
 [`plugin-catalog/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md)
-in the repository. The [[Submitting to the Plugin Catalog#Admission rules|rules section]] below mirrors it word
+in the repository. The [[Build a Hermes Plugin|rules section]] below mirrors it word
 for word, and a test fails the build if the two drift apart.
 
 ## Before you submit
@@ -38,7 +37,7 @@ for word, and a test fails the build if the two drift apart.
   `ctx.register_*` APIs, provider plugins and the
   [[Desktop Plugin SDK (@hermes - plugin-sdk)|Desktop plugin SDK]]. Never patch Hermes
   code or Desktop markup at runtime. If the hook you need is missing, see
-  [[Submitting to the Plugin Catalog#Asking for a hook|Asking for a hook]].
+  [[Build a Hermes Plugin|Asking for a hook]].
 - **Validation passes locally.** Run the same check catalog CI runs, against a
   checkout at the commit you are about to pin:
 
@@ -59,7 +58,7 @@ for word, and a test fails the build if the two drift apart.
    [`NousResearch/hermes-agent`](https://github.com/NousResearch/hermes-agent).
    The fields are documented in the README's
    [entry schema](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md#entry-schema)
-   and in [[Plugin Catalog#What's in an entry|What's in an entry]].
+   and in [[Plugin Catalog#What's in an entry]].
    Pin `sha` to a full 40-character commit, and quote `version`.
 2. In the PR description, say what the plugin does, which Hermes surfaces it
    uses, and everything rule 13 asks you to disclose. Add screenshots for
@@ -70,13 +69,13 @@ for word, and a test fails the build if the two drift apart.
    declines. Rule 3 and rule 9 problems are declines rather than bug-fix
    requests: the plugin has to change its design before it can be listed.
 
-Your plugin's [Marketplace](https://hermes-agent.nousresearch.com/marketplace) page at `/marketplace/<name>` is built from
+Your plugin's [Marketplace](https://hermesagent.com/marketplace) page at `/marketplace/<name>` is built from
 the same file. The README at the pinned commit renders there by default, and
 `screenshots:` fills the gallery. There is no separate listing to maintain.
 
 ## Admission rules
 
-<!-- admission-rules:start (mirrored in website/docs/developer-guide/plugins/catalog-submission.md; tests/website/test_catalog_rules_mirror.py keeps them identical) -->
+<!-- admission-rules:start (mirrored in apps/docs/content/en/developer-guide/plugins/catalog-submission.md; tests/docs_site/test_catalog_rules_mirror.py keeps them identical) -->
 1. **Human-merged gate.** Entries are added *only* via a PR to the
    `hermes-agent` repository, reviewed and merged by a maintainer. There is
    no self-serve registry, no automated ingestion.
@@ -179,8 +178,8 @@ the same file. The README at the pinned commit renders there by default, and
 11. **Credentials come through Hermes, never from files.** A plugin gets
    secrets only through Hermes's routes. Its declared `requires_env` and
    `config_schema` secrets are read with `agent.secret_scope.get_secret(NAME)`,
-   which honours the active profile (a bare `os.environ` read can pick up another
-   profile's key under multiplexing). A subscription sign-in (Codex / ChatGPT
+   which honours the active agent (a bare `os.environ` read can pick up another
+   agent's key under multiplexing). A subscription sign-in (Codex / ChatGPT
    today) is used only through `credentialed_provider_request` with
    `requires_auth`, so Hermes attaches the token and the plugin never holds it. An
    OAuth client for a third-party API (the user's own Google Cloud client, for

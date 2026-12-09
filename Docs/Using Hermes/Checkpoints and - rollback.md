@@ -1,5 +1,5 @@
 ---
-title: Checkpoints and /rollback
+title: "Checkpoints and /rollback"
 type: source
 tags:
   - hermes
@@ -7,14 +7,12 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/checkpoints-and-rollback"
 aliases:
-  - Checkpoints and /rollback
-  - checkpoints-and-rollback
-description: Filesystem safety nets for destructive operations using shadow git repos and automatic snapshots
+  - "checkpoints-and-rollback"
+  - "Checkpoints and /rollback"
+description: "Filesystem safety nets for destructive operations using shadow git repos and automatic snapshots"
 ---
 
 # Checkpoints and /rollback
-
-# Checkpoints and `/rollback`
 
 Hermes Agent can automatically snapshot your project before **destructive operations** and restore it with a single command. Checkpoints are **opt-in** as of v2 — most users never use `/rollback`, and the shadow-store storage is non-trivial over time, so the default is off.
 
@@ -332,7 +330,7 @@ to reclaim the space. Legacy archives are also swept by `auto_prune` after `rete
 
 ## Best Practices
 
-- **Enable checkpoints only when you need them** — `hermes chat --checkpoints` or per-profile `enabled: true`.
+- **Enable checkpoints only when you need them** — `hermes chat --checkpoints` or per-agent `enabled: true`.
 - **Use `/rollback diff` before restoring** — preview what will change to pick the right checkpoint.
 - **Use `/rollback` instead of `git reset`** when you want to undo agent-driven changes only.
 - **Check `hermes checkpoints status` occasionally** if you use checkpoints regularly — shows which projects are active and what the store costs you.

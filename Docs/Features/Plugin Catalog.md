@@ -1,5 +1,5 @@
 ---
-title: Plugin Catalog
+title: "Plugin Catalog"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/plugin-catalog"
 aliases:
-  - plugin-catalog
-description: Give Hermes new powers with reviewed plugins you can install in one click
+  - "plugin-catalog"
+description: "Give Hermes new powers with reviewed plugins you can install in one click"
 ---
 
 # Plugin Catalog
-
 
 The plugin catalog is a curated, human-reviewed directory of Hermes plugins you
 can install by name with a single command:
@@ -21,7 +20,7 @@ can install by name with a single command:
 hermes plugins install <name>
 ```
 
-Browse it on the **[Hermes Marketplace](https://hermes-agent.nousresearch.com/marketplace)**, with search, categories,
+Browse it on the **[Hermes Marketplace](https://hermesagent.com/marketplace)**, with search, categories,
 tier labels (Official / Verified / Community) and an install button or CLI command
 for every entry. Each entry has its own page at `/marketplace/<name>` with the
 description, the pinned commit, optional screenshots, the README from the
@@ -34,7 +33,7 @@ normal plugin under the hood; the catalog just adds discovery and a review
 layer on top.
 
 During desktop onboarding, the setup guide can also offer catalog plugins and skills through an
-approval card. Each row installs into your `default` profile only when you click Install, at the
+approval card. Each row installs into your `default` agent only when you click Install, at the
 same reviewed commit this page describes.
 
 ## What's in an entry
@@ -58,13 +57,13 @@ directory of the hermes-agent repository, declaring:
 | `platforms` | OS restrictions, empty = all (optional) |
 | `title` | Human name shown on cards, e.g. `NVIDIA App` (optional; defaults to `name`) |
 | `onboarding` | `true` offers the plugin on the desktop onboarding card, beside the hosted connectors, on the platforms it lists. Curated: official or verified entries only (optional, default `false`) |
-| `default` | `true` installs and enables the plugin in every Hermes home, once: at the end of an install (or on first start for Desktop, Docker, Nix and Termux), on `hermes update` when it became a default since, and when a profile is created. Removing or disabling it sticks. Official or verified entries only; nothing is fetched where `security.allow_lazy_installs` is off (optional, default `false`) |
+| `default` | `true` installs and enables the plugin in every Hermes home, once: at the end of an install (or on first start for Desktop, Docker, Nix and Termux), on `hermes update` when it became a default since, and when an agent is created. Removing or disabling it sticks. Official or verified entries only; nothing is fetched where `security.allow_lazy_installs` is off (optional, default `false`) |
 | `docs_url` | External documentation link (optional) |
 | `known_issues` | Short notes shown at the install prompt, e.g. an unsupported install mode. Informational; they never block the install (optional) |
 | `version` | Human-readable label for the pinned sha, e.g. `"1.4.0"`; shown as `1.4.0 @ abcd1234` in the CLI, on the catalog card and on the Desktop **Update to** button (optional, cosmetic) |
 | `image` | Banner image for the catalog card and the plugin page hero, shown at 2:1 (1200×600 works; other shapes are centre-cropped); an `https` URL on `raw.githubusercontent.com`, `github.com` or `*.githubusercontent.com` (optional). Pin it to the entry's commit (`raw.githubusercontent.com/owner/repo/<sha>/...`) so it never changes under the review |
 | `screenshots` | Up to 6 images shown as a gallery on the plugin page, same host rule as `image` (optional). Pin them to the entry's commit too |
-| `readme` | The plugin page renders the repository README (the entry's `subdir` first, else the repo root) by default. It is fetched **from the pinned commit** at docs build time — never from a branch — so the page shows the README the reviewer read and changes only when the pin does. Set `false` to hide it. GitHub and GitLab repos (optional, default `true`) |
+| `readme` | The plugin page renders the repository README (the entry's `subdir` first, else the repo root) by default. It is fetched **from the pinned commit** — never from a branch — so the page shows the README the reviewer read and changes only when the pin does. Set `false` to hide it. GitHub and GitLab repos (optional, default `true`) |
 
 ## Trust model
 
@@ -163,7 +162,7 @@ In the Desktop app a package with both an agent half and a Desktop half
 package on (installing it from the install dialog, which turns it on, or
 the row's **Agent** switch) turns its Desktop half on as well, unless you
 switched that half off yourself. Turning it off stays per half, because the
-Desktop half is shared by every profile.
+Desktop half is shared by every agent.
 
 Portable packages can also carry a stdio MCP server. The `snyk` entry pins the
 Snyk CLI (`npx -y snyk@<version> mcp`) and bundles the `snyk-security-scan`
@@ -177,11 +176,11 @@ hermes plugins enable snyk
 
 ### Platform plugins whose credentials are already set
 
-When the gateway starts (or rescans a served profile after its `.env` changes), it looks for
-`category: platform` entries whose `capabilities.requires_env` variables are all set for that profile
+When the gateway starts (or rescans a served agent after its `.env` changes), it looks for
+`category: platform` entries whose `capabilities.requires_env` variables are all set for that agent
 while the plugin is not installed. A `default: true` entry (official or verified) is installed then, so
 its adapter starts in the same gateway start. Any other entry is never installed unattended: the gateway
-logs, and the profile's next chat shows, one line naming `hermes plugins install <name>`. A plugin that
+logs, and the agent's next chat shows, one line naming `hermes plugins install <name>`. A plugin that
 was installed automatically once and then removed, or that `plugins.disabled` names, is left alone, and
 nothing is fetched where `security.allow_lazy_installs` is off.
 
@@ -280,5 +279,5 @@ code or Desktop UI at runtime.
   configuration
 - [[Built-in Plugins]] — plugins that ship with Hermes
 - [[Build a Hermes Plugin]] — write your own
-- [Hermes Marketplace](https://hermes-agent.nousresearch.com/marketplace) — browse the catalog
+- [Hermes Marketplace](https://hermesagent.com/marketplace) — browse the catalog
 - [[Submitting to the Plugin Catalog|Submitting to the plugin catalog]] — admission rules and the submission guide

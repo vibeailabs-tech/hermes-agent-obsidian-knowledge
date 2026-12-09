@@ -1,5 +1,5 @@
 ---
-title: Run Hermes Locally with Ollama — Zero API Cost
+title: "Run Hermes Locally with Ollama — Zero API Cost"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/local-ollama-setup"
 aliases:
-  - local-ollama-setup
+  - "local-ollama-setup"
 description: "Step-by-step guide to running Hermes Agent entirely on your own machine with Ollama and open-weight models like Gemma 4, no cloud API keys or paid subscriptions needed"
 ---
 
 # Run Hermes Locally with Ollama — Zero API Cost
-
 
 > [!tip] Desktop users: there's a one-click path
 > On the Hermes desktop app, **Settings → Providers → Local Models** installs
@@ -47,11 +46,11 @@ By the end, you'll have:
 
 > [!tip] CPU-only works, but expect slower responses
 > Ollama runs on CPU-only servers. A 9B model on a modern 8-core CPU gives ~10 tokens/sec. A 31B model on CPU is slower (~2–5 tokens/sec) — each response takes 30–120 seconds, but it works. A GPU dramatically improves this. For CPU-only setups, widen the API timeout via the env var (it's not a `config.yaml` key):
->
-> ```bash
-> # ~/.hermes/.env
-> HERMES_API_TIMEOUT=1800   # 30 minutes — generous for slow local models
-> ```
+
+```bash
+# ~/.hermes/.env
+HERMES_API_TIMEOUT=1800   # 30 minutes — generous for slow local models
+```
 
 ## Step 1: Install Ollama
 
@@ -304,7 +303,7 @@ Hermes sends a fixed payload on every API call — the system prompt plus the to
 What helps:
 
 - **Keep the model loaded** — Ollama unloads idle models after 5 minutes, adding a full reload before the next prefill. Set `OLLAMA_KEEP_ALIVE=24h` (see [[Run Hermes Locally with Ollama — Zero API Cost#Keep the Model Loaded|Step 6]]).
-- **Widen the API timeout** — set `HERMES_API_TIMEOUT=1800` in `~/.hermes/.env` (see [[Run Hermes Locally with Ollama — Zero API Cost#What You Need|What You Need]]).
+- **Widen the API timeout** — set `HERMES_API_TIMEOUT=1800` in `~/.hermes/.env` (see [[Run Hermes Locally with Ollama — Zero API Cost#What You Need]]).
 - **Measure and trim the fixed prompt** — run `hermes prompt-size` for a byte breakdown of the system prompt and tool schemas, then disable unused toolsets with `hermes tools` and uninstall skills you don't need with `hermes skills`.
 - **Use GPU offloading** — even a partial offload gives a significant speedup (see [[Run Hermes Locally with Ollama — Zero API Cost#Use GPU Offloading (If Available)|Step 6]]).
 
@@ -316,7 +315,7 @@ Models without tool-call support produce plain text instead of structured functi
 - **Hermes has auto-repair** — it detects malformed tool calls and attempts to fix them automatically.
 - **Set up a fallback** — if the local model fails 3 times, Hermes falls back to a cloud provider.
 
-If the model prints raw JSON like `{"name": "web_search", ...}` in its reply instead of actually running the tool, that's usually the *server*, not the model — tool calling isn't enabled or the tool-call format isn't parsed. See the per-server fix table in [[LLM and Model Providers#Tool calls appear as text instead of executing|Tool calls appear as text instead of executing]] (llama.cpp needs `--jinja`, vLLM needs `--enable-auto-tool-choice --tool-call-parser hermes`, and so on).
+If the model prints raw JSON like `{"name": "web_search", ...}` in its reply instead of actually running the tool, that's usually the *server*, not the model — tool calling isn't enabled or the tool-call format isn't parsed. See the per-server fix table in [[LLM and Model Providers#Tool calls appear as text instead of executing]] (llama.cpp needs `--jinja`, vLLM needs `--enable-auto-tool-choice --tool-call-parser hermes`, and so on).
 
 ### Context window errors
 

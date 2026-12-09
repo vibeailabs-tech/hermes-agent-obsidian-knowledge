@@ -1,5 +1,5 @@
 ---
-title: Batch Processing
+title: "Batch Processing"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/batch-processing"
 aliases:
-  - batch-processing
+  - "batch-processing"
 description: "Generate agent trajectories at scale — parallel processing, checkpointing, and toolset distributions"
 ---
 
 # Batch Processing
-
 
 Batch processing lets you run the Hermes agent across hundreds or thousands of prompts in parallel, generating structured trajectory data. This is primarily used for **training data generation** — producing ShareGPT-format trajectories with tool usage statistics that can be used for fine-tuning or evaluation.
 

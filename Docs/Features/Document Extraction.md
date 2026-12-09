@@ -1,5 +1,5 @@
 ---
-title: Document Extraction
+title: "Document Extraction"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/document-extraction"
 aliases:
-  - document-extraction
+  - "document-extraction"
 description: "How read_file converts PDFs, Office documents, and notebooks to text — and what to do when a PDF is scanned images"
 ---
 
 # Document Extraction
-
 
 The `read_file` tool automatically converts common document formats to readable text, so the agent can inspect a PDF or spreadsheet the same way it reads source code.
 

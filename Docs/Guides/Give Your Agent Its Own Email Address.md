@@ -1,5 +1,5 @@
 ---
-title: Give Your Agent Its Own Email Address
+title: "Give Your Agent Its Own Email Address"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/agent-email-address"
 aliases:
-  - agent-email-address
+  - "agent-email-address"
 description: "Set up a dedicated mailbox your agent can read and send from using the bundled Himalaya skill, with a cron polling pattern and safety notes"
 ---
 
 # Give Your Agent Its Own Email Address
-
 
 A dedicated email address turns your agent into something you (and services) can email: newsletters it summarises, receipts it files, booking confirmations it tracks, and outbound mail it sends on your behalf. This guide sets that up with the bundled [Himalaya email skill](https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/email/email-himalaya), which drives the `himalaya` CLI over IMAP/SMTP from the agent's terminal tools.
 

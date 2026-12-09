@@ -8,14 +8,14 @@ Phiên bản ở đây là bản docs đã kéo về, không phải bản `herme
 
 | | |
 |---|---|
-| Kéo ngày | 2026-12-07 |
+| Kéo ngày | 2026-12-09 |
 | File đầy đủ | https://hermesagent.com/docs/llms-full.txt |
 | Mục lục | https://hermesagent.com/docs/llms.txt |
-| Site gốc | https://hermes-agent.nousresearch.com/docs |
-| Số trang trong `Docs/` | 252 |
-| Số byte `llms-full.txt` | 6761460 |
-| SHA256 `llms-full.txt` | `e2dc25899d7e7908ae6b6ad994de1d5e115324a1ad80f00a7e835fb715d31d54` |
-| SHA256 `llms.txt` | `c25f1f59fffe9074e2031088db2a4b10c42e8ce8e00b0ad4d2cae6e4d989082d` |
+| Site gốc | https://hermesagent.com/docs |
+| Số trang trong `Docs/` | 254 |
+| Số byte `llms-full.txt` | 6864278 |
+| SHA256 `llms-full.txt` | `7644158a92e40b70a9bbfaae715165834188249ad7e58c8359f150aae5586c90` |
+| SHA256 `llms.txt` | `15d2e6a5df2d9f0397657221e8d1d3e3aeccbee8866ba517de6f9593218582b3` |
 
 Hash khớp nghĩa là trang gốc chưa đổi so với vault. Hash lệch nghĩa là phải cập nhật.
 
@@ -52,7 +52,7 @@ Xem trang nào thêm hoặc mất: so các URL trong `llms.txt` mới với các
 
 ## Cập nhật vault
 
-1. Tải hai file ở bước trên. Đếm trang trong file đầy đủ: mỗi trang bắt đầu bằng dòng `<!-- source: website/docs/... -->`.
+1. Tải hai file ở bước trên. Đếm trang trong file đầy đủ: mỗi trang bắt đầu bằng dòng `<!-- source: apps/docs/content/en/... -->`.
 2. Với từng trang đổi hoặc thêm: lấy phần sau comment nguồn, bỏ khối `<head>`, bỏ dòng `# ` lặp ngay đầu trang, bỏ `---` cuối trang.
 3. Link tương đối tới file `.md` / `.mdx` khác trong docs đổi thành `[[Tên note]]`. Tên note là tiêu đề `#` đầu trang. Ký tự `:` và `/` trong tên file đổi thành ` - `. Trang không có trong file đầy đủ thì để URL tuyệt đối `https://hermes-agent.nousresearch.com/docs/...`.
 4. `:::tip Tiêu đề` đổi thành callout Obsidian:
@@ -78,4 +78,5 @@ Xem trang nào thêm hoặc mất: so các URL trong `llms.txt` mới với các
 
 ## Nhật ký kéo docs
 
-- 2026-12-07 — bản đầu. 252 trang. Hash nằm ở bảng trên.
+- 2026-12-09 — 254 trang. Thêm Execution on This Computer và Webapp Authentication. Một số tiêu đề Bot/Profile đổi thành Agent. Hash nằm ở bảng trên.
+- 2026-12-07 — bản đầu. 252 trang. Hash của bản đó: full `e2dc25899d7e7908ae6b6ad994de1d5e115324a1ad80f00a7e835fb715d31d54`, mục lục `c25f1f59fffe9074e2031088db2a4b10c42e8ce8e00b0ad4d2cae6e4d989082d`.

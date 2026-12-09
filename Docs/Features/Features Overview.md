@@ -1,5 +1,5 @@
 ---
-title: Features Overview
+title: "Features Overview"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/overview"
 aliases:
-  - overview
+  - "overview"
 ---
 
 # Features Overview
-
 
 Hermes Agent includes a rich set of capabilities that extend far beyond basic chat. From persistent memory and file-aware context to browser automation and voice conversations, these features work together to make Hermes a powerful autonomous assistant.
 
@@ -50,7 +49,7 @@ Hermes Agent includes a rich set of capabilities that extend far beyond basic ch
 - **[[Provider Routing]]** — Fine-grained control over which AI providers handle your requests. Optimize for cost, speed, or quality with sorting, whitelists, blacklists, and priority ordering.
 - **[[Fallback Providers]]** — Automatic failover to backup LLM providers when your primary model encounters errors, including independent fallback for auxiliary tasks like vision and compression.
 - **[[Credential Pools]]** — Distribute API calls across multiple keys for the same provider. Automatic rotation on rate limits or failures.
-- **[Prompt caching](../configuration#prompt-caching)** — Built-in cross-session 1-hour prefix cache for Claude on native Anthropic, OpenRouter, and Nous Portal. Always-on; no configuration required.
+- **[[Hermes Agent Configuration#Prompt caching]]** — Built-in cross-session 1-hour prefix cache for Claude on native Anthropic, OpenRouter, and Nous Portal. Always-on; no configuration required.
 - **[[Memory Providers]]** — Plug in external memory backends (Honcho, Hindsight, Supermemory, Mem0, OpenViking, Holographic and the Hermes Labs ByteRover and RetainDB plugins from the plugin catalog) for cross-session user modeling and personalization beyond the built-in memory system.
 - **[[API Server]]** — Expose Hermes as an OpenAI-compatible HTTP endpoint. Connect any frontend that speaks the OpenAI format — Open WebUI, LobeChat, LibreChat, and more.
 - **[[ACP Host Integration|IDE Integration (ACP)]]** — Use Hermes inside ACP-compatible editors such as VS Code, Zed, and JetBrains. Chat, tool activity, file diffs, and terminal commands render inside your editor.

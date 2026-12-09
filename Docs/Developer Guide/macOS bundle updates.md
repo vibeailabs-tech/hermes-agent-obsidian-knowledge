@@ -1,5 +1,5 @@
 ---
-title: macOS bundle updates
+title: "macOS bundle updates"
 type: source
 tags:
   - hermes
@@ -7,11 +7,10 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/macos-bundle-updates"
 aliases:
-  - macos-bundle-updates
+  - "macos-bundle-updates"
 ---
 
 # macOS bundle updates
-
 
 Tagged macOS bundles use `electron-updater`. The bundled and Light stamps
 name that owner. Stable and canary are separate application identities; each

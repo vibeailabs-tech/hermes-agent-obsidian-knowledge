@@ -1,5 +1,5 @@
 ---
-title: Nous Portal
+title: "Nous Portal"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - integrations
 source: "https://hermes-agent.nousresearch.com/docs/integrations/nous-portal"
 aliases:
-  - nous-portal
+  - "nous-portal"
 description: "One subscription, 300+ frontier models, and the Tool Gateway — the recommended way to run Hermes Agent"
 ---
 
 # Nous Portal
-
 
 [Nous Portal](https://portal.nousresearch.com) is Nous Research's unified subscription gateway and **the recommended way to run Hermes Agent**. One OAuth login replaces the juggling act of separate accounts, API keys, and billing relationships across every model lab, search API, image generator, and browser provider you'd otherwise need to wire up by hand. Comparing it with OpenRouter? [Nous Portal vs OpenRouter](https://portal.nousresearch.com/compare/openrouter) covers pricing, free models and plans with sources.
 
@@ -47,7 +46,7 @@ The Portal proxies a curated catalog of agentic models from across the ecosystem
 | **Tencent** | Hunyuan 3 Preview |
 | **Xiaomi** | MiMo V2.5 Pro |
 | **StepFun** | Step 3.5 Flash |
-| **Hermes** | Hermes-4-70B, Hermes-4-405B (chat, see [[Nous Portal#A note on Hermes 4|note below]]) |
+| **Hermes** | Hermes-4-70B, Hermes-4-405B (chat, see [[Integrations|note below]]) |
 | **+ everything else** | 280+ additional models — the full agentic frontier |
 
 Under the hood, the Portal routes each model to the backend best suited for it — some models go through OpenRouter, others through proprietary or secondary providers, and the routing for a given model can change over time. Everything is billed against your Nous subscription either way. Switch between Claude Sonnet 4.6 for code and Gemini 3 Pro for long context with `/model` mid-session — no new credentials, no top-ups, no surprise zero-balance errors.
@@ -69,11 +68,11 @@ The same subscription unlocks the [[Nous Tool Gateway|Tool Gateway]], which rout
 
 Without the gateway, hooking each of those up means a web search account, a FAL account, a Browser Use account, an OpenAI key, and a Modal account — five separate signups, five separate dashboards, five separate top-up flows. With the gateway, all of it routes through one subscription.
 
-You can also enable just specific gateway tools (e.g. web search but not image generation) — see [[Nous Portal#Mixing the gateway with your own backends|Mixing the gateway with your own backends]] below.
+You can also enable just specific gateway tools (e.g. web search but not image generation) — see [[Integrations|Mixing the gateway with your own backends]] below.
 
 ### No credentials in your dotfiles
 
-Because everything routes through one OAuth-authenticated Portal session, you don't accumulate a `.env` file with a dozen long-lived API keys. The refresh token at `~/.hermes/auth.json` is the only credential on disk, and Hermes mints short-lived JWTs from it per request — see [[Nous Portal#Token handling|Token handling]] below.
+Because everything routes through one OAuth-authenticated Portal session, you don't accumulate a `.env` file with a dozen long-lived API keys. The refresh token at `~/.hermes/auth.json` is the only credential on disk, and Hermes mints short-lived JWTs from it per request — see [[Integrations|Token handling]] below.
 
 ### Cross-platform parity
 
@@ -129,9 +128,9 @@ Your existing providers stay configured. You can switch between them with `/mode
 
 OAuth needs a browser, but the loopback callback runs on the machine where Hermes is running. For remote hosts, see [[OAuth over SSH - Remote Hosts|OAuth over SSH / Remote Hosts]] — the same patterns work for the Portal as for any other OAuth-based provider (`ssh -L` port forwarding).
 
-### Profile setup
+### Agent setup
 
-If you use [[Profiles - Running Multiple Agents|Hermes profiles]], the Portal refresh token is automatically shared across all profiles via a shared token store. Sign in once on any profile, and the rest pick it up automatically — no need to repeat the OAuth flow per profile.
+If you use [[Agents - Running Multiple Agents|Hermes agents]], the Portal refresh token is automatically shared across all agents via a shared token store. Sign in once on any agent, and the rest pick it up automatically — no need to repeat the OAuth flow per agent.
 
 ## Using the Portal day-to-day
 
@@ -253,7 +252,7 @@ nous:
 
 If the Portal invalidates the refresh token (password change, manual revoke, session expiry), the invalid refresh token is **quarantined locally** so Hermes stops replaying it and you don't see a stream of identical 401s. The next call surfaces a clear "re-authentication required" message. Run `hermes auth add nous` to log in again; the quarantine clears on the next successful login.
 
-A device-code sign-in (`hermes auth add nous --type oauth`, `/login` from chat, the Desktop sign-in) expires after 30 days without a token refresh. When the Portal reports that deadline with each token (`refresh_token_expires_in`), every refresh moves it forward, so a gateway that keeps running stays signed in. Against a Portal that does not report it, Hermes assumes the older rule: 30 days from the moment you approved the sign-in, however often the token refreshes. Either way, during the last three days `hermes auth status nous` prints the deadline, and a running gateway posts a warning once a day to each home channel of the profile that is about to lose its sign-in. Send `/login` to the bot in a direct message, or run `hermes auth add nous --type oauth` on the host, to start a new 30 days. A sign-in that has neither a reported deadline nor a recorded approval time shows no deadline until its next refresh or sign-in.
+A device-code sign-in (`hermes auth add nous --type oauth`, `/login` from chat, the Desktop sign-in) expires after 30 days without a token refresh. When the Portal reports that deadline with each token (`refresh_token_expires_in`), every refresh moves it forward, so a gateway that keeps running stays signed in. Against a Portal that does not report it, Hermes assumes the older rule: 30 days from the moment you approved the sign-in, however often the token refreshes. Either way, during the last three days `hermes auth status nous` prints the deadline, and a running gateway posts a warning once a day to each home channel of the agent that is about to lose its sign-in. Send `/login` to the bot in a direct message, or run `hermes auth add nous --type oauth` on the host, to start a new 30 days. A sign-in that has neither a reported deadline nor a recorded approval time shows no deadline until its next refresh or sign-in.
 
 ## Troubleshooting
 
@@ -292,4 +291,4 @@ Check `hermes portal info` first — if it shows you're using a different provid
 - **[[Voice Mode|Voice mode]]** — Voice conversations using the Portal's OpenAI TTS
 - **[[LLM and Model Providers|AI Providers]]** — Full provider catalog if you want to compare alternatives
 - **[[OAuth over SSH - Remote Hosts|OAuth over SSH]]** — Login from remote hosts or browser-only environments
-- **[[Profiles - Running Multiple Agents|Profiles]]** — Multiple Hermes configurations sharing one Portal login
+- **[[Agents - Running Multiple Agents|Agents]]** — Multiple Hermes agents sharing one Portal login

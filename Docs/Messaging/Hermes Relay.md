@@ -1,5 +1,5 @@
 ---
-title: Hermes Relay
+title: "Hermes Relay"
 type: source
 tags:
   - hermes
@@ -7,7 +7,7 @@ tags:
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/relay"
 aliases:
-  - relay
+  - "relay"
 description: "Connect Hermes to messaging platforms through a relay connector that owns the platform credentials — enrollment, capabilities, config, and troubleshooting"
 ---
 
@@ -103,7 +103,7 @@ Flags:
 
 ## Configuration
 
-Relay activates when a connector relay URL is configured. To keep a profile off
+Relay activates when a connector relay URL is configured. To keep an agent off
 the relay even when the deployment injects a URL, disable the platform in
 `config.yaml`:
 

@@ -1,5 +1,5 @@
 ---
-title: Session Storage Recovery
+title: "Session Storage Recovery"
 type: source
 tags:
   - hermes
@@ -7,7 +7,7 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/session-storage-recovery"
 aliases:
-  - session-storage-recovery
+  - "session-storage-recovery"
 description: "What to do when Hermes says another process holds an old copy of the session database's write-ahead log, and what the files beside state.db are"
 ---
 
@@ -15,7 +15,7 @@ description: "What to do when Hermes says another process holds an old copy of t
 
 # Session storage recovery
 
-Hermes keeps every conversation in one SQLite file per profile, `state.db`, with two
+Hermes keeps every conversation in one SQLite file per agent, `state.db`, with two
 sidecar files SQLite manages itself: `state.db-wal` (the write-ahead log) and `state.db-shm`.
 Several Hermes processes can share that file safely — the gateway, the Desktop app, the
 dashboard, cron, and CLI commands all write through SQLite's own locking.
@@ -32,7 +32,7 @@ refusal exists precisely so nothing gets lost.
 
 ## The fix in three steps
 
-1. **Quit every Hermes process on that profile.** Desktop app, gateway, dashboard, cron:
+1. **Quit every Hermes process on that agent.** Desktop app, gateway, dashboard, cron:
 
    ```bash
    hermes gateway stop          # add -p <profile> for a named profile
@@ -105,7 +105,7 @@ no gateway is running and some other process holds the database.
 | `state.db.retired-wal-<timestamp>-<pid>/` | A capture Hermes made of the log copy a process was still holding when it refused to write, plus a `manifest.json` describing it. Forensic evidence, not a backup you restore blindly. | Keep it. If conversations from just before the incident are missing after recovery, attach the directory to a bug report; a maintainer can tell from `manifest.json` whether those frames belong on top of the current file. |
 | `state.db.pre-update-emergency-<timestamp>.bak` | A snapshot the Desktop updater takes before it touches the store. | Keep it until you have used the updated app for a while. Restore only with every Hermes process stopped: `hermes sessions recover --source <file> --inspect-only` first. |
 | `state.db.corrupt.<timestamp>.bak`, `*.malformed-backup` | Copies of a file Hermes found damaged before it repaired or quarantined it. | Do not restore them over `state.db` — they are the same damage. Keep for a report; safe to delete once you are back to normal. |
-| `state-snapshots/` | Quick snapshots `hermes update` and `hermes backup` take. | Restore with every Hermes process stopped; see [[CLI Commands Reference#hermes backup|`hermes backup`]]. |
+| `state-snapshots/` | Quick snapshots `hermes update` and `hermes backup` take. | Restore with every Hermes process stopped; see [[CLI Commands Reference#`hermes backup`]]. |
 
 ## When the three steps do not work
 

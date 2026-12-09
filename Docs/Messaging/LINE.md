@@ -1,12 +1,12 @@
 ---
-title: LINE
+title: "LINE"
 type: source
 tags:
   - hermes
   - source
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/line"
-description: Set up Hermes Agent as a LINE Messaging API bot
+description: "Set up Hermes Agent as a LINE Messaging API bot"
 ---
 
 # LINE
@@ -196,7 +196,7 @@ Cron jobs with `deliver: line` route to `LINE_HOME_CHANNEL`. The adapter ships a
 
 **Postback button never appears.** Either the LLM responded faster than `LINE_SLOW_RESPONSE_THRESHOLD`, or another bubble (tool-progress, streaming) consumed the reply token first. See the suppression block under "Slow LLM responses".
 
-**"already in use by another profile".** The same channel access token is bound to another running Hermes profile. Stop the other gateway or use a separate channel.
+**"already in use by another profile".** The same channel access token is bound to another running Hermes agent. Stop the other gateway or use a separate channel.
 
 ---
 

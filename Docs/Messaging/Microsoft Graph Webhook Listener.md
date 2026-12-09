@@ -1,5 +1,5 @@
 ---
-title: Microsoft Graph Webhook Listener
+title: "Microsoft Graph Webhook Listener"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/msgraph-webhook"
 aliases:
-  - msgraph-webhook
+  - "msgraph-webhook"
 description: "Receive Microsoft Graph change notifications (meetings, calendar, chat, etc.) in Hermes"
 ---
 
 # Microsoft Graph Webhook Listener
-
 
 The `msgraph_webhook` gateway platform is an inbound event listener. It's how Hermes receives **change notifications** from Microsoft Graph — "a Teams meeting ended," "a new message landed in this chat," "this calendar event was updated." Different from the `teams` platform (which is a chat bot users type to) — this one is M365 telling Hermes something happened, not a person.
 

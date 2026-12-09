@@ -1,5 +1,5 @@
 ---
-title: Browser CDP Supervisor
+title: "Browser CDP Supervisor"
 type: source
 tags:
   - hermes
@@ -7,12 +7,11 @@ tags:
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/browser-supervisor"
 aliases:
-  - browser-supervisor
-description: How Hermes detects and responds to native JS dialogs and interacts with cross-origin iframes via a persistent CDP connection.
+  - "browser-supervisor"
+description: "How Hermes detects and responds to native JS dialogs and interacts with cross-origin iframes via a persistent CDP connection."
 ---
 
 # Browser CDP Supervisor
-
 
 The CDP supervisor closes two long-standing gaps in Hermes' browser tooling:
 

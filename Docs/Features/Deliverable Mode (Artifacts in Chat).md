@@ -1,5 +1,5 @@
 ---
-title: Deliverable Mode (Artifacts in Chat)
+title: "Deliverable Mode (Artifacts in Chat)"
 type: source
 tags:
   - hermes
@@ -7,7 +7,7 @@ tags:
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/deliverable-mode"
 aliases:
-  - deliverable-mode
+  - "deliverable-mode"
 description: "How the agent ships generated charts, PDFs, spreadsheets, and other files as native attachments in messaging platforms."
 ---
 

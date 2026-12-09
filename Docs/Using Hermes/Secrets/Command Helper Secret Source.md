@@ -1,5 +1,5 @@
 ---
-title: Command Helper Secret Source
+title: "Command Helper Secret Source"
 type: source
 tags:
   - hermes
@@ -7,13 +7,12 @@ tags:
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/secrets/command"
 aliases:
-  - command
+  - "command"
 ---
 
 # Command Helper Secret Source
 
-
-Resolve credentials by running your own helper command at startup — any secret store with a CLI works: `keepassxc-cli`, `secret-tool` (GNOME Keyring), `pass`, `gpg`, Vaultwarden's CLI, or a script that cats a tmpfs env file. The helper prints `KEY=VALUE` lines on stdout; Hermes applies them through the same orchestrator as [Bitwarden](./bitwarden) and [1Password](./onepassword), so you can enable any combination of sources simultaneously.
+Resolve credentials by running your own helper command at startup — any secret store with a CLI works: `keepassxc-cli`, `secret-tool` (GNOME Keyring), `pass`, `gpg`, Vaultwarden's CLI, or a script that cats a tmpfs env file. The helper prints `KEY=VALUE` lines on stdout; Hermes applies them through the same orchestrator as [[Bitwarden Secrets Manager|Bitwarden]] and [[1Password]], so you can enable any combination of sources simultaneously.
 
 ## How it works
 

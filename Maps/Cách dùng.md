@@ -17,14 +17,14 @@ Mục trong docs gốc: Using Hermes.
 - [[Hermes Agent Configuration|Configuration]] — Configure Hermes Agent — config.yaml, providers, models, API keys, and more
 - [[Configuring Models]]
 - [[Sessions]] — Session persistence, resume, search, management, and per-platform session tracking
-- [[Profiles - Running Multiple Agents|Profiles]]
+- [[Agents - Running Multiple Agents|Profiles]]
 - [[Git Worktrees]] — Run multiple Hermes agents safely on the same repository using git worktrees and isolated checkouts
 - [[Hermes Docker Setup|Docker Backend]] — Running Hermes Agent in Docker and using Docker as a terminal backend
 - [[Security]] — Security model, dangerous command approval, user authorization, container isolation, and production deployment best practices
 - [[Checkpoints and - rollback|Checkpoints & Rollback]] — Filesystem safety nets for destructive operations using shadow git repos and automatic snapshots
 - [[Backup & Transfer]] — Back up your whole agent, or replace a Hermes Cloud agent with it, from Settings
-- [[Bot Mode]] — Turn your Hermes profiles into a roster of named Bots — each with its own chat, role, model, memory, skills, and avatar. Bots run routines, share group chats, and message each other.
-- [[Hermes Desktop]] — The native Hermes desktop app — a polished experience for chatting with Hermes, with streaming tool output, side-by-side previews, a file browser, voice, cron, profiles, skills, and settings. macOS, Windows, and Linux.
+- [[Agents]] — Turn your Hermes agents into a roster of named teammates — each with its own chat, role, model, memory, skills, and avatar. Agents run routines, share group chats, and message each other.
+- [[Hermes Desktop]] — The native Hermes desktop app and browser Webapp — chat with streaming tool output, side-by-side previews, a file browser, voice, cron, agents, skills, and settings on macOS, Windows, and Linux.
 - [[Egress proxy]]
 - [[Egress credential-injection proxy (iron-proxy)]]
 - [[Network Egress Isolation (Docker)]] — Segment Docker networks so the agent sandbox can only reach allowlisted hosts
@@ -33,8 +33,8 @@ Mục trong docs gốc: Using Hermes.
 - [[Managed Scope]] — Administrator-pinned, user-immutable config and secrets via a system-level managed directory
 - [[Connecting Desktop to Many Hermes Instances]]
 - [[Running Many Gateways at Once]]
-- [[Profile Distributions - Share a Whole Agent|Profile Distributions: Share a Whole Agent]]
-- [[Remote Config]] — Serve each profile's config from the config plane instead of config.yaml
+- [[Agent Distributions - Share a Whole Agent|Agent Distributions: Share a Whole Agent]]
+- [[Remote Config]] — Serve each agent's config from the config plane instead of config.yaml
 - [[Secrets]]
 - [[Bitwarden Secrets Manager]]
 - [[Command Helper Secret Source]]
