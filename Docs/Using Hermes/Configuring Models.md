@@ -9,7 +9,6 @@ source: "https://hermes-agent.nousresearch.com/docs/user-guide/configuring-model
 aliases:
   - "configuring-models"
 ---
-
 # Configuring Models
 
 Hermes uses two kinds of model slots:
@@ -34,7 +33,7 @@ Open the dashboard and click **Models** in the sidebar. You get two sections:
 1. **Model Settings** — the top panel, where you assign models to slots.
 2. **Usage analytics** — ranked cards showing every model that ran a session in the selected period, with token counts, cost, and capability badges.
 
-![Models page overview](/img/docs/dashboard-models/overview.png)
+![Models page overview](https://hermesagent.com/docs/img/docs/dashboard-models/overview.png)
 
 The top card is the **Model Settings** panel. The main row always shows what the agent will spin up for new sessions. Click **Change** to open the picker.
 
@@ -42,7 +41,7 @@ The top card is the **Model Settings** panel. The main row always shows what the
 
 Click **Change** on the Main model row:
 
-![Model picker dialog](/img/docs/dashboard-models/picker-dialog.png)
+![Model picker dialog](https://hermesagent.com/docs/img/docs/dashboard-models/picker-dialog.png)
 
 The picker has two columns:
 
@@ -95,7 +94,7 @@ Hermes still prints the full data-policy warning and the acknowledgement key on 
 
 Click **Show auxiliary** to reveal one row per auxiliary task (plugins can register more):
 
-![Auxiliary panel expanded](/img/docs/dashboard-models/auxiliary-expanded.png)
+![Auxiliary panel expanded](https://hermesagent.com/docs/img/docs/dashboard-models/auxiliary-expanded.png)
 
 Every auxiliary task defaults to `auto` — meaning Hermes tries your main model for that job too. If that route is unavailable or hits a capacity-style failure, `auto` follows any task-specific `auxiliary.<task>.fallback_chain`, then the main `fallback_providers` / `fallback_model` chain. It never guesses a provider you did not configure: with a main provider selected and no fallback declared, the side task is skipped with a warning rather than billed to another account you happen to be logged into. (Hermes' built-in discovery chain only runs when no main provider is selected at all.) Override a specific task when you want a cheaper or faster model for a side-job.
 
@@ -109,7 +108,7 @@ Every auxiliary task defaults to `auto` — meaning Hermes tries your main model
 | **Approval** | For `approval_mode: smart` — a fast/cheap model (haiku, flash, gpt-5-mini) decides whether to auto-approve low-risk commands. Expensive models here are waste. |
 | **Review** | The `/review` reviewer subagent. `auto` uses the main model; pin a different (often stronger) model for reviews. See [[Subagent Delegation#Review model]]. |
 | **MCP** | MCP tool routing. Usually fine at `auto`. |
-| **Voice Chat** | Spoken voice-chat replies. Point it at a faster model than your main one; reasoning is off on voice turns by default, and GPT-Live voice chat ignores this slot. See [[Voice Mode#Voice chat model]]. |
+| **Voice Chat** | Spoken voice-chat replies. Point it at a faster model than your main one; reasoning is off on voice turns by default (`""` inherits the session's thinking, which keeps Anthropic's cache shared with typed turns). GPT-Live, Grok and Gemini live voice never use this model, but their task delegations take its reasoning effort. See [[Voice Mode#Voice chat model]]. |
 | **Triage Specifier** | Routes the Kanban triage specifier (`hermes kanban specify`) that expands a rough one-liner into a concrete spec. A cheap, capable model works well. |
 | **Kanban Decomposer** | Routes Kanban task decomposition — splits a triage task into a graph of child tasks for specialist agents. |
 | **Profile Describer** | Routes agent-description generation (`hermes profile describe --auto` / the dashboard auto-generate button). Short, cheap call. |
@@ -129,7 +128,7 @@ If you've over-tuned and want to start over, click **Reset all to auto** at the 
 
 Every model card on the page has a **Use as** dropdown. This is the fast path — pick a model you see in your analytics, click **Use as**, and assign it to the main slot or any specific auxiliary task in one click:
 
-![Use as dropdown](/img/docs/dashboard-models/use-as-dropdown.png)
+![Use as dropdown](https://hermesagent.com/docs/img/docs/dashboard-models/use-as-dropdown.png)
 
 The dropdown has:
 
@@ -456,4 +455,4 @@ curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TO
   http://localhost:PORT/api/model/set
 ```
 
-The session token is injected into the dashboard HTML at startup and rotates on every server restart. Grab it from the browser devtools (`window.__HERMES_SESSION_TOKEN__`) if you're scripting against a running dashboard.
+The session token rotates on every server restart unless you provision it: start the dashboard with `HERMES_DASHBOARD_SESSION_TOKEN=<token>` (or `file:<path>`) to script against it with a known token. No dashboard page carries it.

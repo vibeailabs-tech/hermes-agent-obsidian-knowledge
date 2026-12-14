@@ -8,7 +8,6 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/contributing"
 description: "How to contribute to Hermes Agent — dev setup, code style, PR process"
 ---
-
 # Contributing
 
 Thank you for contributing to Hermes Agent! This guide covers setting up your dev environment, understanding the codebase, and getting your PR merged.
@@ -159,7 +158,7 @@ Choose the highest (least-footprint) rung that correctly solves the problem:
 
 ### PM developer environment
 
-Use the [[Package Management#Developer workflow|PM developer workflow]] for preparation, activation, everyday commands,
+Use the [[Package management#Developer workflow|PM developer workflow]] for preparation, activation, everyday commands,
 dependency changes, and test environments. Select your development
 home before setup so experimental code does not migrate production data.
 
@@ -225,7 +224,7 @@ and when `VITEST_MAX_WORKERS` or `--maxWorkers` chooses the size.
 
 ### Manual development and test environment
 
-Use the [[Package Management#Developer workflow|PM developer workflow]] to prepare Python 3.14 first.
+Use the [[Package management#Developer workflow|PM developer workflow]] to prepare Python 3.14 first.
 Run these commands from that checkout with its prepared Python. Keep the same
 development `HERMES_HOME`. PM must be able to start before it can build another
 environment. On Windows, initialize the native C++ build environment for your
@@ -341,9 +340,14 @@ gh run view <run-id> --job <job-id> --log > run<run-id>-<job-id>.log   # each sl
 python scripts/run_tests_parallel.py --write-slice-weights run*.log
 ```
 
+Or let `scripts/ci/refresh_slice_weights.py <run-id> ...` download every green test job
+of those runs and do both; it also prints the measured wall of each Windows install +
+update journey job. Windows logs never become weights: the slices are Linux lanes, and a
+Windows journey that takes 15 min on its runner is skipped in seconds on Linux.
+
 Run the relevant JS workspace checks for JS changes. Native install/update
 E2E runs on disposable CI hosts, never against the developer's live app.
-See [[Package Management|Package management]] for PM commands and runtime ownership.
+See [[Package management]] for PM commands and runtime ownership.
 
 ## Code Style
 

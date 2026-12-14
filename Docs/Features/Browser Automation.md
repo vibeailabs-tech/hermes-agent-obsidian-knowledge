@@ -10,7 +10,6 @@ aliases:
   - "browser"
 description: "Drive a real browser with browser_exec — Hermes-launched Chromium, cloud browsers, Lightpanda, or your own Chrome via CDP — for web interaction, form filling, scraping, and more."
 ---
-
 # Browser Automation
 
 The `browser` toolset gives the agent a real web browser. One tool does the
@@ -124,11 +123,12 @@ and it works on headless servers with no desktop browser at all.
 
 1. `browser.executable_path`, when set.
 2. The Chromium (Chrome for Testing) installed by Hermes's package manager — the
-   source installers and `hermes update` install it by default. The desktop app
-   bundles (macOS, Windows, and Linux) do not ship it: the first browser use
-   downloads it (about 200 MB, gated by `security.allow_lazy_installs`) into
-   Hermes's writable tools store (`~/.hermes/tools` on macOS/Linux,
-   `%LOCALAPPDATA%\hermes\tools` on Windows).
+   source installers and `hermes update` install it by default. The Windows
+   desktop app ships it in its payload, signed with the app's certificate so
+   Smart App Control allows it. The macOS and Linux desktop app bundles do not
+   ship it: the first browser use downloads it (about 200 MB, gated by
+   `security.allow_lazy_installs`) into Hermes's writable tools store
+   (`~/.hermes/tools`).
 3. `/etc/hermes/chromium-executable-path` in the official Docker image.
 4. A system `chromium` / `chromium-browser` on `PATH` (Android/Termux, and
    platforms the package manager has no Chromium build for).
@@ -292,7 +292,7 @@ which hands them to the cloud provider — usually useless, since Browserbase et
 can't reach your LAN. Cloud-metadata URLs (`169.254.169.254`,
 `metadata.google.internal`) written in `browser_exec` code or in a URL a raw CDP call fetches are refused on
 every route, sidecar included; a page that redirects there on its own is not (see
-[[Security]]).
+[[Security#What `allow_private_urls` covers, and what it doesn't|Security]]).
 
 The sidecar is the same local Chromium described [[Browser Automation#Local Chromium (default)|above]],
 so it needs that Chromium installed. Routing is decided from the URLs written in

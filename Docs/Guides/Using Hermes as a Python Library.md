@@ -29,7 +29,7 @@ source ./activate
 
 Run your application with `python your_app.py` from that activated checkout.
 For PowerShell preparation or an independent interpreter, see the
-[[Package Management#Developer workflow|PM developer workflow]].
+[[Package management#Developer workflow|PM developer workflow]].
 Hermes does not publish a supported wheel or source distribution for `requirements.txt` installs.
 
 > [!tip]

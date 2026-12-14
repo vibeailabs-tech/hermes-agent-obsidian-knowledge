@@ -11,7 +11,6 @@ aliases:
   - "Which File Does What?"
 description: "SOUL.md vs USER.md vs MEMORY.md vs AGENTS.md — a one-page map of the agent's files, who writes each one, and when the agent actually sees them"
 ---
-
 # Which File Does What?
 
 "I told my agent something and it forgot." "Which file is my agent's brain?" "I edited SOUL.md — why doesn't it know my name?" These questions all come down to the same thing: Hermes Agent is shaped by several markdown files, and each one has a different job. This page maps them all in one place. For depth on any of them, follow the links to [[Persistent Memory]], [[Personality & SOUL.md]], and [[Context Files]].
@@ -48,7 +47,7 @@ Memory (MEMORY.md and USER.md) is injected into the system prompt as a **frozen 
 
 ### "I told it my name mid-session and it acted like it never heard it"
 
-If the agent saved your name to memory, the save worked — check with the `memory` tool's responses or `hermes journey list`. What you're seeing is the frozen-snapshot rule above: the system prompt doesn't refresh mid-session, so the *injected* memory block still shows the session-start state. The agent can still use what you told it within the current conversation (it's in the context), and the saved entry will be in the system prompt from the next session onward. The same applies to edits you make to `SOUL.md` or `AGENTS.md` while a session is running: context is assembled at session start, so restart the session to pick up changes. For long-running gateway conversations you do not want to reset, `hermes sessions refresh-prompts` makes them adopt the updated files on their next turn while keeping the history (see [[Sessions#Refresh Prompts After an Agent Update]]).
+If the agent saved your name to memory, the save worked — check with the `memory` tool's responses or `hermes journey list`. What you're seeing is the frozen-snapshot rule above: the system prompt doesn't refresh mid-session, so the *injected* memory block still shows the session-start state. The agent can still use what you told it within the current conversation (it's in the context), and the saved entry will be in the system prompt from the next session onward. The same applies to edits you make to `SOUL.md` or `AGENTS.md` while a session is running: context is assembled at session start, so restart the session to pick up changes. For long-running gateway conversations you do not want to reset, `hermes sessions refresh-prompts` makes them adopt the updated files on their next turn while keeping the history (see [[Sessions|Refresh Prompts After a Profile Update]]).
 
 > [!tip] Quick decision guide
 > - Want to change how the agent **talks**? Edit `~/.hermes/SOUL.md` — [[Personality & SOUL.md]].

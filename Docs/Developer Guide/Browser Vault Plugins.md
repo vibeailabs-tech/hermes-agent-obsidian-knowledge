@@ -18,7 +18,7 @@ source for the `browser_vault` tool, when it comes from a verified source: the m
 through the plugin catalog, or Nous (see [[Browser Vault Plugins#Who can register a backend]]). The agent then lists and fills that manager's logins the same way
 it does for the built-in Hermes vault, 1Password and Bitwarden: it sees handles and metadata, never a password.
 
-Browser login backends are separate from [[Secret Source Plugins|secret sources]]. A `SecretSource`
+Browser login backends are separate from [[Building a Secret Source Plugin|secret sources]]. A `SecretSource`
 registration does not make a password manager available to `browser_vault`.
 
 ## Registering a backend

@@ -8,14 +8,14 @@ Phiên bản ở đây là bản docs đã kéo về, không phải bản `herme
 
 | | |
 |---|---|
-| Kéo ngày | 2026-12-09 |
+| Kéo ngày | 2026-12-14 |
 | File đầy đủ | https://hermesagent.com/docs/llms-full.txt |
 | Mục lục | https://hermesagent.com/docs/llms.txt |
 | Site gốc | https://hermesagent.com/docs |
-| Số trang trong `Docs/` | 254 |
-| Số byte `llms-full.txt` | 6864278 |
-| SHA256 `llms-full.txt` | `7644158a92e40b70a9bbfaae715165834188249ad7e58c8359f150aae5586c90` |
-| SHA256 `llms.txt` | `15d2e6a5df2d9f0397657221e8d1d3e3aeccbee8866ba517de6f9593218582b3` |
+| Số trang trong `Docs/` | 255 |
+| Số byte `llms-full.txt` | 6995652 |
+| SHA256 `llms-full.txt` | `98ae02c9d29092bc2bd06dbf59ecc64f55389abd1b76fac49f11da2f20be0b8c` |
+| SHA256 `llms.txt` | `cd71481f1cd0e7d8a83faec7d74aa9a3890935f257d41fd29cec1938c0e918bc` |
 
 Hash khớp nghĩa là trang gốc chưa đổi so với vault. Hash lệch nghĩa là phải cập nhật.
 
@@ -78,5 +78,6 @@ Xem trang nào thêm hoặc mất: so các URL trong `llms.txt` mới với các
 
 ## Nhật ký kéo docs
 
+- 2026-12-14 — 255 trang. Thêm Desktop Rig. 124 trang đổi nội dung so với bản 09/12; nhiều trang kênh chat đổi tiêu đề thành Setup, Kanban thành Kanban — Multi-Agent Collaboration. Đã đọc lại Tệp nào làm việc gì, Tools và MCP, và Nơi dữ liệu nằm: quy tắc trong ba ý niệm vẫn khớp trang nguồn. Hash nằm ở bảng trên.
 - 2026-12-09 — 254 trang. Thêm Execution on This Computer và Webapp Authentication. Một số tiêu đề Bot/Profile đổi thành Agent. Hash nằm ở bảng trên.
 - 2026-12-07 — bản đầu. 252 trang. Hash của bản đó: full `e2dc25899d7e7908ae6b6ad994de1d5e115324a1ad80f00a7e835fb715d31d54`, mục lục `c25f1f59fffe9074e2031088db2a4b10c42e8ce8e00b0ad4d2cae6e4d989082d`.

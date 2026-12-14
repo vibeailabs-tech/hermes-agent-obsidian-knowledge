@@ -10,7 +10,6 @@ aliases:
   - "google-gemini"
 description: "Run Gemini models from Google in Hermes Agent using your Google AI Ultra plan or a Gemini API key — setup, models, thinking levels, monthly allowance, remote SSH sign-in, and data terms"
 ---
-
 # Hermes Agent with Gemini
 
 Hermes Agent lets you run **Gemini models from Google** in two ways:
@@ -37,10 +36,8 @@ For enterprise Google Cloud billing using service accounts or Application Defaul
 
 Use your personal Google Account to run Gemini models in Hermes Agent against your **Google AI Ultra plan**. All sign-in exchanges and model requests run directly between your machine and Google.
 
-> [!warning] Unpaid Services Terms & Data Governance
-> Requests made using your **Google AI Ultra plan** are governed by the [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services) ([full Gemini API Terms](https://ai.google.dev/gemini-api/terms)). Under Unpaid Services Terms, Google logs prompts, code context, tool calls, and outputs for model improvement and human review.
-
-**Google AI Ultra plan sign-in does not provide Zero Data Retention (ZDR) or Enterprise Private guarantees.** If you work with confidential codebases or require Paid Services data governance, use a [[Hermes Agent with Gemini#Option 2: Gemini API key|**Gemini API key**]] on a billing-enabled Google Cloud project (or [[Google Vertex AI]]) instead.
+> [!info] Data Terms
+> Requests made with your Google AI Ultra plan follow Google's [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services), under which prompts, context, and outputs may be logged for model improvement and human review (no Zero Data Retention). For Paid Services data governance or confidential codebases, use a [[Hermes Agent with Gemini#Option 2: Gemini API key|Gemini API key]] on a billing-enabled Google Cloud project or [[Google Vertex AI]].
 
 ### Prerequisites
 

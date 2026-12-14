@@ -9,7 +9,6 @@ source: "https://hermes-agent.nousresearch.com/docs/user-guide/secrets/command"
 aliases:
   - "command"
 ---
-
 # Command Helper Secret Source
 
 Resolve credentials by running your own helper command at startup — any secret store with a CLI works: `keepassxc-cli`, `secret-tool` (GNOME Keyring), `pass`, `gpg`, Vaultwarden's CLI, or a script that cats a tmpfs env file. The helper prints `KEY=VALUE` lines on stdout; Hermes applies them through the same orchestrator as [[Bitwarden Secrets Manager|Bitwarden]] and [[1Password]], so you can enable any combination of sources simultaneously.
@@ -17,7 +16,7 @@ Resolve credentials by running your own helper command at startup — any secret
 ## How it works
 
 1. You configure a helper command in `config.yaml` (never in `.env` — the command is configuration, `.env` holds values).
-2. At startup, after `.env` loads, Hermes runs the helper ONCE via `/bin/sh -c` and parses its stdout as a dotenv blob.
+2. At startup, after `.env` loads, Hermes runs the helper ONCE via `/bin/sh -c` and reads its stdout with the same tokenizer as `.env`: `export` prefixes, `KEY = value`, quoted and multi-line values, and `#` comments read as they do there. `${VAR}` references are not expanded. An unquoted value is cut at ` #` (an inline comment), so quote a value that contains one. Quoted values decode backslash escapes (`\\`, and in double quotes also `\n`, `\"` and the like).
 3. The parsed keys flow through the standard precedence ladder: `.env`/shell win unless `override_existing: true`; mapped sources beat this bulk source on contested vars; first claim wins.
 
 ```yaml
@@ -59,4 +58,4 @@ Startup is never blocked. Errors print one line plus a `→` remediation hint:
 
 ## When to use this vs a plugin
 
-The command source is the escape hatch for vaults without a bundled integration. If you find yourself wrapping a complex CLI dance in a long script, consider a proper [[Secret Source Plugins|secret-source plugin]] instead — plugins get caching, provenance labels, and typed config.
+The command source is the escape hatch for vaults without a bundled integration. If you find yourself wrapping a complex CLI dance in a long script, consider a proper [[Building a Secret Source Plugin|secret-source plugin]] instead — plugins get caching, provenance labels, and typed config.

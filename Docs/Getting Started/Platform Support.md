@@ -40,7 +40,7 @@ PRs will be accepted to fix issues with them, but they will take precedence belo
 | OS / Architecture              | Installation methods                                                 | Notes                                                                        |
 | ------------------------------ | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | **Nix** (macOS, Linux, NixOS) | [[Nix & NixOS Setup|Nix flake and modules]] | Nix owns runtime installation and updates. |
-| **Android / [[Android - Termux|Termux]]** (aarch64) | [[Android - Termux|Signed APT repository]], then `pkg install hermes-agent` | Prerelease package with Python, Node, and TUI. Not built by default: only releases cut with `--with termux` (and `windows` and `macos-arm64`) update the APT channel. Run the gateway in a Termux session; Android can terminate background processes. |
+| **Android / [[Hermes on Android with Termux|Termux]]** (aarch64) | [[Hermes on Android with Termux|Signed APT repository]], then `pkg install hermes-agent` | Prerelease package with Python, Node, and TUI. Not built by default: only releases cut with `--with termux` (and `windows` and `macos-arm64`) update the APT channel. Run the gateway in a Termux session; Android can terminate background processes. |
 
 ### Build targets and support priority
 
@@ -84,7 +84,7 @@ We suggest that you migrate to a supported distribution method or platform.
 They may be broken right now, they may break more in the future.
 PRs to fix them will _not_ be accepted, and any code that keeps compatibility with them may be removed at any point.
 
-- Android / Termux on non-aarch64 devices (aarch64 is [[Android - Termux|supported]] via our APT package)
+- Android / Termux on non-aarch64 devices (aarch64 is [[Hermes on Android with Termux|supported]] via our APT package)
 - installs via the AUR (we might upstream patches if it helps out &lt;3)
 - 32-bit x86 macOS, Intel x86_64 macOS desktop bundles (none are built), and desktop bundles on macOS 12 Monterey or earlier (use [[Installation#Linux / macOS / WSL2|`install.sh`]] instead)
 - Windows desktop bundles (Microsoft Store or `.appinstaller` MSIX) on Windows 10 or Windows 11 earlier than 22H2 (use [[Installation#Windows (native)|`install.ps1`]] or [[Windows (WSL2) Guide|WSL2]] instead)

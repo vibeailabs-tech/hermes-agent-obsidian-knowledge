@@ -13,7 +13,7 @@ description: "Real-world automation patterns using Hermes cron — monitoring, r
 
 # Automate Anything with Cron
 
-The [[Tutorial - Daily Briefing Bot|daily briefing bot tutorial]] covers the basics. This guide goes further — five real-world automation patterns you can adapt for your own workflows.
+The [[Tutorial - Build a Daily Briefing Bot|daily briefing bot tutorial]] covers the basics. This guide goes further — five real-world automation patterns you can adapt for your own workflows.
 
 For the full feature reference, see [[Scheduled Tasks (Cron)]].
 
@@ -21,7 +21,7 @@ For the full feature reference, see [[Scheduled Tasks (Cron)]].
 > Cron jobs run in fresh agent sessions with no memory of your current chat. Prompts must be **completely self-contained** — include everything the agent needs to know.
 
 > [!tip] Don't need the LLM? You have two zero-token options.
-> - **Recurring watchdog** where the script already produces the exact message (memory alerts, disk alerts, heartbeats): use [[Script-Only Cron Jobs (No LLM)|script-only cron jobs]]. Same scheduler, no LLM. You can ask Hermes to set one up for you in chat — the `cronjob_manage` tool knows when to pick `no_agent=True` and writes the script for you.
+> - **Recurring watchdog** where the script already produces the exact message (memory alerts, disk alerts, heartbeats): use [[Script-Only Cron Jobs|script-only cron jobs]]. Same scheduler, no LLM. You can ask Hermes to set one up for you in chat — the `cronjob_manage` tool knows when to pick `no_agent=True` and writes the script for you.
 > - **One-shot from a script that's already running** (CI step, post-commit hook, deploy script, externally-scheduled monitor): use [[Pipe Script Output to Messaging Platforms|`hermes send`]] to pipe stdout or a file straight to Telegram / Discord / Slack / etc. without setting up a cron entry.
 
 ---

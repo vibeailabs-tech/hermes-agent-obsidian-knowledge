@@ -95,7 +95,7 @@ Speech-to-text supports eight providers: local faster-whisper (free, runs on-dev
 
 Hermes runs as a gateway bot on 27+ messaging platforms, all configured through the same `gateway` subsystem:
 
-- **[[Telegram]]**, **[[Discord]]**, **[[Slack]]**, **[[WhatsApp]]**, **[[Signal]]**, **[[Matrix]]**, **[[Mattermost]]**, **[[Email]]**, **[[SMS (Twilio)|SMS]]**, **[[DingTalk]]**, **[[Feishu - Lark|Feishu/Lark]]**, **[[WeCom (Enterprise WeChat)|WeCom]]**, **[[WeCom Callback (Self-Built App)|WeCom Callback]]**, **[[Weixin (WeChat)|Weixin]]**, **[[BlueBubbles (iMessage)|BlueBubbles]]**, **[[Buzz]]**, **[[QQ Bot]]**, **[[Yuanbao]]**, **[[Home Assistant]]** (plugin), **[[Microsoft Teams]]**, **[[Teams Meetings|Microsoft Teams Meetings]]**, **[[Microsoft Graph Webhook Listener|Microsoft Graph Webhook]]**, **[[Google Chat]]**, **[[LINE]]**, **[[ntfy]]**, **[[SimpleX Chat|SimpleX]]**, **[[Open WebUI]]**, **[[Webhooks]]**
+- **[[Telegram Setup]]**, **[[Discord Setup]]**, **[[Slack Setup]]**, **[[WhatsApp Setup]]**, **[[Signal Setup]]**, **[[Matrix Setup]]**, **[[Mattermost Setup]]**, **[[Email Setup]]**, **[[SMS Setup (Twilio)|SMS]]**, **[[DingTalk]]**, **[[Feishu - Lark|Feishu/Lark]]**, **[[WeCom (Enterprise WeChat)|WeCom]]**, **[[WeCom Callback (Self-Built App)|WeCom Callback]]**, **[[Weixin (WeChat)|Weixin]]**, **[[BlueBubbles (iMessage)|BlueBubbles]]**, **[[Buzz]]**, **[[QQ Bot]]**, **[[Yuanbao]]**, **[[Home Assistant Integration]]** (plugin), **[[Microsoft Teams Setup]]**, **[[Microsoft Teams Meetings|Microsoft Teams Meetings]]**, **[[Microsoft Graph Webhook Listener|Microsoft Graph Webhook]]**, **[[Google Chat Setup]]**, **[[LINE Setup]]**, **[[ntfy]]**, **[[SimpleX Chat|SimpleX]]**, **[[Open WebUI Integration]]**, **[[Webhooks]]**
 
 See the [[Messaging Gateway|Messaging Gateway overview]] for the platform comparison table and setup guide.
 
@@ -119,7 +119,7 @@ Each platform's setup page walks through what to do once you're there.
 
 ## Home Automation
 
-- **[[Home Assistant]]** — Control smart home devices via four dedicated tools (`ha_list_entities`, `ha_get_state`, `ha_list_services`, `ha_call_service`) and react to real-time state changes through the gateway. Ships as the `homeassistant` catalog plugin (`hermes plugins install homeassistant`); its toolset activates automatically when `HASS_TOKEN` is configured.
+- **[[Home Assistant Integration]]** — Control smart home devices via four dedicated tools (`ha_list_entities`, `ha_get_state`, `ha_list_services`, `ha_call_service`) and react to real-time state changes through the gateway. Ships as the `homeassistant` catalog plugin (`hermes plugins install homeassistant`); its toolset activates automatically when `HASS_TOKEN` is configured.
 
 ## Plugins
 

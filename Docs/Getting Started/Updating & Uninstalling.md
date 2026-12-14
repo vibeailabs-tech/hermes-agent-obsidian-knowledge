@@ -625,7 +625,7 @@ This pulls the latest code, updates dependencies, and restarts running gateways.
 
 ### Manual source maintenance and rollback
 
-Use the [[Switching to a Source Install|source-install guide]] for an
+Use the [[Switching to a source install|source-install guide]] for an
 independent development checkout. Commit or otherwise preserve local work
 before changing its Git revision. Stop the services you own before replacing
 the code that those services run.

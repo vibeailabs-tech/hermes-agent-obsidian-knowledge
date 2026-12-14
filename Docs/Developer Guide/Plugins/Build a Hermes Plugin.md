@@ -10,7 +10,6 @@ aliases:
   - "plugins"
 description: "Step-by-step guide to building a complete Hermes plugin with tools, hooks, data files, and skills"
 ---
-
 # Build a Hermes Plugin
 
 This guide walks through building a complete Hermes plugin from scratch. By the end you'll have a working plugin with multiple tools, lifecycle hooks, shipped data files, and a bundled skill — everything the plugin system supports.
@@ -21,19 +20,19 @@ This guide walks through building a complete Hermes plugin from scratch. By the 
 | If you want to add… | Read |
 |---|---|
 | Custom tools, hooks, slash commands, skills, or CLI subcommands | **This guide** (the general plugin surface) |
-| A **native desktop app** extension (panes, pages, status bar, palette, themes) | [[Desktop Plugin SDK (@hermes - plugin-sdk)|Desktop Plugin SDK]] |
+| A **native desktop app** extension (panes, pages, status bar, palette, themes) | [[Desktop Plugin SDK]] |
 | A **web dashboard** extension (tabs, shell slots, themes) | [[Extending the Dashboard]] |
-| An **LLM / inference backend** (new provider) | [[Model Provider Plugins]] |
+| An **LLM / inference backend** (new provider) | [[Building a Model Provider Plugin|Model Provider Plugins]] |
 | A **gateway channel** (Discord/Telegram/IRC/Teams/etc.) | [[Adding a Platform Adapter|Adding Platform Adapters]] |
-| A **memory backend** (Honcho/Mem0/Supermemory/etc.) | [[Memory Provider Plugins]] |
-| A **context-compression engine** | [[Context Engine Plugins]] |
-| An **image-generation backend** | [[Image Generation Provider Plugins]] |
-| A **video-generation backend** | [[Video Generation Provider Plugins]] |
-| A **web-search / extract backend** | [[Web Search Provider Plugins]] |
-| A **cloud browser backend** (Browserbase-style CDP session provider) | [[Browser Provider Plugins]] |
+| A **memory backend** (Honcho/Mem0/Supermemory/etc.) | [[Building a Memory Provider Plugin|Memory Provider Plugins]] |
+| A **context-compression engine** | [[Building a Context Engine Plugin|Context Engine Plugins]] |
+| An **image-generation backend** | [[Building an Image Generation Provider Plugin|Image Generation Provider Plugins]] |
+| A **video-generation backend** | [[Building a Video Generation Provider Plugin|Video Generation Provider Plugins]] |
+| A **web-search / extract backend** | [[Building a Web Search Provider Plugin|Web Search Provider Plugins]] |
+| A **cloud browser backend** (Browserbase-style CDP session provider) | [[Building a Browser Provider Plugin|Browser Provider Plugins]] |
 | A **delegation strategy** (pick an agent or a named model per subagent) | [[Delegation Provider Plugins]] — `ctx.register_delegation_provider()` |
 | A **computer-use driver** (desktop control behind the `computer_use` tool) | [[Build a Hermes Plugin#Computer-use backend plugins]] — `ctx.register_computer_use_provider()` |
-| A **secret-manager backend** (vault / password manager / OS keystore) | [[Secret Source Plugins]] |
+| A **secret-manager backend** (vault / password manager / OS keystore) | [[Building a Secret Source Plugin|Secret Source Plugins]] |
 | A **Webapp / dashboard OIDC/auth provider** | [[Webapp Authentication#Custom providers|Webapp Authentication — custom providers]] — `ctx.register_dashboard_auth_provider()` |
 | A **TTS backend** (any CLI — Piper, VoxCPM, Kokoro, voice cloning, …) | [[Voice & TTS#Custom command providers|TTS custom command providers]] — config-driven, no Python needed |
 | An **STT backend** (custom whisper / ASR CLI) | [[Voice & TTS#Voice Message Transcription (STT)|Voice Message Transcription]] — set `HERMES_LOCAL_STT_COMMAND` to an argv-tokenized template |
@@ -43,7 +42,7 @@ This guide walks through building a complete Hermes plugin from scratch. By the 
 | **Additional skill sources** (custom GitHub repos, private skill indexes) | [[Skills System|Skills]] — `hermes skills tap add <repo>` · [[Skills System#Publishing a custom skill tap|Publishing a tap]] |
 | A first-class **core** inference provider (not a plugin) | [[Adding Providers]] |
 
-See the full [[Plugins|Pluggable interfaces table]] for a consolidated view of every extension surface including config-driven (TTS, STT, MCP, shell hooks) and drop-in directory (gateway hooks) styles.
+See the full [[Plugins#Pluggable interfaces — where to go for each|Pluggable interfaces table]] for a consolidated view of every extension surface including config-driven (TTS, STT, MCP, shell hooks) and drop-in directory (gateway hooks) styles.
 
 > [!warning] Third-party-product plugins ship standalone — not into the core tree
 > Plugins that integrate **someone else's product or project** — observability/metrics backends, vendor SaaS connectors, analytics dashboards, paid-service tie-ins — are built and distributed as **standalone plugin repos**, not merged into `NousResearch/hermes-agent`. Users install them into `~/.hermes/plugins/` or via a pip entry point; everything in this guide works the same way from a standalone repo. This is a coupling-and-maintenance decision (the core moves fast and we don't own your backend), not a quality bar — a plugin can be excellent and still belong in its own repo. Promote it in the Nous Research Discord `#plugins-skills-and-skins` channel. See [CONTRIBUTING.md](https://github.com/NousResearch/hermes-agent/blob/main/CONTRIBUTING.md) for the policy.
@@ -357,7 +356,7 @@ Session storage sits behind a storage interface: typed contracts in `persistence
 | `holder_pid_checkable`, `make_user_dir` | `process_identity.holder_pid_checkable`, `hermes_dir_acl.make_user_dir` |
 | `WriterMutexTimeout`, `maintain_after_commit`, `write_site`, `writer_mutex_until`, `note_read_pool_exhausted` | none: the SQLite backend's own writer and read-pool helpers, carried unchanged for the stand-in's life; a store's verbs do their own writes and reads |
 | `divert_session_transcript_jsonl(session_id, messages)` | `session_rescue.divert_session_transcript_jsonl(session_id, messages, sessions_dir=get_hermes_home() / "sessions")` |
-| `session_db`, the `SessionDB` a context engine's `bind_session_state` and `on_session_start` receive | `persistence`, the agent's store handle, passed beside it to a hook that accepts that keyword ([[Context Engine Plugins#Session storage|Context engine plugins]]) |
+| `session_db`, the `SessionDB` a context engine's `bind_session_state` and `on_session_start` receive | `persistence`, the agent's store handle, passed beside it to a hook that accepts that keyword ([[Building a Context Engine Plugin#Session storage|Context engine plugins]]) |
 
 The old class's `get_compression_lineage(session_id)` is not carried by the stand-in. Read it from the handle instead: `store.lineage.lineage(session_id)` returns the ids of the compression chain the read walks as a tuple, root first, so `[0]` is the first id of the returned chain, not necessarily the original session. It is `(session_id,)` for a session with no compression chain, for a fork child or any `tool`-sourced session (the read treats `tool` sessions as forks, so a `tool` run that continued after compression returns only its own id), or for a session outside the oldest-continuation chain the lookup follows (such as a later sibling continuation). It is `()` for an unknown id, and works on a read-only handle.
 
@@ -510,7 +509,7 @@ registry used by Hermes itself. It reports invalid hook names, callbacks that do
 not accept `**kwargs`, registration failures, and drift between declared and
 registered tools/hooks. For a package with a `desktop/plugin.js`, it also warns
 when the Desktop app is running a stale copy of it (see
-[[Desktop Plugin SDK (@hermes - plugin-sdk)#Developing a unified package]]).
+[[Desktop Plugin SDK#Developing a unified package]]).
 Pass `--ci` to exit non-zero on an error:
 
 ```bash
@@ -521,7 +520,11 @@ Doctor uses a temporary `HERMES_HOME`, restores plugin registration state after
 the check, and blocks direct Python socket connections to catch accidental
 network access while registration runs. This is not a sandbox: plugin code still
 executes in-process with the current user's permissions and can spawn subprocesses,
-so only run Doctor on code you trust enough to import.
+so only run Doctor on code you trust enough to import. Under
+`plugins.isolation: host` Doctor runs no third-party plugin code (bundled plugins
+are still checked) and reports that the check needs `in_process`; run it from a
+separate development profile that uses `in_process` rather than changing the
+current profile's setting.
 
 ## Step 2: Write the manifest
 
@@ -545,7 +548,7 @@ List every tool your `register()` registers in `provides_tools`. The field does 
 - **`hermes plugins validate`**: the "declared tools" check fails when the registered tools don't match the list, which blocks catalog admission. The "built-in tool collisions" check fails a declared or registered name core already ships, with one exception: a `kind: platform` plugin named after a platform core still bundles may declare that platform's own tools (the extras in its `hermes-<platform>` toolset, never the shared core tools) as long as it does not register them on that core. That lets one manifest serve a core that ships the platform (the plugin stands down) and the core that drops it.
 - **Catalog listing**: the "N tools" chips and tool-name search in the catalog and the dashboard/Desktop Plugins page.
 - **Dashboard auth hint**: only declared tools' availability checks are used to show "needs auth" and the `hermes auth <name>` command.
-- **Bundled `kind: platform` plugins only**: the field is the switch that loads `tools.py` in CLI/TUI sessions while the adapter stays deferred. See [[Adding a Platform Adapter|Outbound client tools]].
+- **Bundled `kind: platform` plugins only**: the field is the switch that loads `tools.py` in CLI/TUI sessions while the adapter stays deferred. See [[Adding a Platform Adapter#Outbound client tools: `provides_tools`|Outbound client tools]].
 
 Optional fields you could add:
 ```yaml
@@ -565,8 +568,17 @@ capabilities:          # privileged host surfaces you request (consent flow)
 
 If your plugin needs a privileged host surface — overriding a built-in tool,
 picking the model for `ctx.llm` calls, etc. — declare it in `capabilities:`.
-At install/enable time the user sees the list and consents once; if a later
-version adds a capability, the update flow asks again for just the addition.
+At install/enable time the user sees the list and consents once. Desktop lists the
+known capabilities with their registry risk descriptions in the Install confirmation.
+Install grants every listed capability. Cancel installs nothing. The backend binds that
+review to the exact source commit and declaration hash before publication, and records
+consent through the same writer as the CLI before activation. Unknown capability ids
+are ignored with a warning, just as on the CLI.
+
+The CLI keeps its default-No interactive prompt and grants nothing new in a
+non-interactive session. Catalog verification, enabling and dependency consent do not
+grant capabilities. If a later version adds a capability, the existing update flow asks
+again for just the addition.
 Undeclared or unconsented capabilities are simply off (fail closed), so
 **probe before using them and degrade gracefully**:
 
@@ -581,9 +593,9 @@ def register(ctx):
 Known capability ids: `tools.override`, `llm.provider_override`,
 `llm.model_override`, `llm.agent_id_override`, `llm.profile_override`,
 `llm.task_override`, `llm.side_question` (ask the session's own agent after
-a turn, see [[Plugin LLM Access]]),
+a turn, see [[Plugin LLM Access#Asking the session's own agent (`ctx.side_question`)|Plugin LLM Access]]),
 `llm.session_fork` (run a bounded background copy of the session's agent, see
-[[Plugin LLM Access]]),
+[[Plugin LLM Access#Forking the session's own agent (`ctx.fork_session`)|Plugin LLM Access]]),
 `gateway.platform_actions` (see `hermes_cli/plugin_capabilities.py` for the
 canonical registry). Unknown ids are ignored. The older per-capability
 config keys (`plugins.entries.<id>.allow_tool_override`, …) still work but
@@ -1078,7 +1090,7 @@ def unit_convert(args: dict, **kwargs) -> str:
 4. **Accept `**kwargs`:** Hermes injects context keywords (`task_id`, `session_id`, `conversation_id`,
    `user_task`, `parent_agent`, ...) and only forwards the ones your signature names, so `def handler(args)`
    works; `**kwargs` is how you opt into the full, additively growing context.
-   Inside a plugin's [[Plugin LLM Access|session fork]]
+   Inside a plugin's [[Plugin LLM Access#Forking the session's own agent (`ctx.fork_session`)|session fork]]
    the handler also receives `turn_origin="plugin_fork:<plugin id>"`; live-turn calls carry none.
 5. **Key per-conversation state on `conversation_id`:** `session_id` names the current transcript
    segment, and a rotating compression (`compression.in_place: false`) replaces it mid-conversation.
@@ -1740,8 +1752,8 @@ previous selection. PM does not automatically disable other plugins.
 Dependencies installed manually with pip are not durable PM declarations.
 A later environment replacement need not retain them. Wrapper plugins whose
 Python runtimes remain outside PM can use the
-[[Memory Provider Plugins|memory-provider survival contract]].
-See [[Package Management|Package management]] for the
+[[Building a Memory Provider Plugin#`HERMES_HOME` survival contract (what wrappers can rely on)|memory-provider survival contract]].
+See [[Package management]] for the
 runtime layout and lazy-install policy.
 
 
@@ -1892,24 +1904,24 @@ Each hook is documented in full on the **[[Event Hooks#Plugin Hooks|Event Hooks 
 
 | Hook | Fires when | Callback signature | Returns |
 |------|-----------|-------------------|---------|
-| [[Event Hooks|`pre_tool_call`]] | Before any tool executes | `tool_name: str, args: dict, task_id: str` | optional directive: `{"action": "block", "message": ...}` vetoes the call; `{"action": "approve", "message": ...}` escalates to the human-approval gate |
-| [[Event Hooks|`on_tool_start`]] | After `pre_tool_call`, guardrails, and ACP edit approval approve execution (before the handler runs) | `tool_name: str, args: dict, task_id: str, session_id: str, conversation_id: str, tool_call_id: str, turn_id: str, api_request_id: str, middleware_trace: list` | ignored (bounded fail-open; never blocks execution) |
-| [[Event Hooks|`post_tool_call`]] | After any tool returns | `tool_name: str, args: dict, result: str, task_id: str, duration_ms: int` | ignored |
-| [[Event Hooks|`pre_llm_call`]] | Once per turn, before the tool-calling loop | `session_id: str, user_message: str, conversation_history: list, is_first_turn: bool, model: str, platform: str` | [[Build a Hermes Plugin|context injection]] |
-| [[Event Hooks|`post_llm_call`]] | Once per turn, after the tool-calling loop (successful turns only) | `session_id: str, user_message: str, assistant_response: str, conversation_history: list, model: str, platform: str, side_question_token: str \| None, review_signals: dict` | ignored |
+| [[Event Hooks#`pre_tool_call`]] | Before any tool executes | `tool_name: str, args: dict, task_id: str` | optional directive: `{"action": "block", "message": ...}` vetoes the call; `{"action": "approve", "message": ...}` escalates to the human-approval gate |
+| [[Event Hooks#`on_tool_start`]] | After `pre_tool_call`, guardrails, and ACP edit approval approve execution (before the handler runs) | `tool_name: str, args: dict, task_id: str, session_id: str, conversation_id: str, tool_call_id: str, turn_id: str, api_request_id: str, middleware_trace: list` | ignored (bounded fail-open; never blocks execution) |
+| [[Event Hooks#`post_tool_call`]] | After any tool returns | `tool_name: str, args: dict, result: str, task_id: str, duration_ms: int` | ignored |
+| [[Event Hooks#`pre_llm_call`]] | Once per turn, before the tool-calling loop | `session_id: str, user_message: str, conversation_history: list, is_first_turn: bool, model: str, platform: str` | [[Build a Hermes Plugin#`pre_llm_call` context injection|context injection]] |
+| [[Event Hooks#`post_llm_call`]] | Once per turn, after the tool-calling loop (successful turns only) | `session_id: str, user_message: str, assistant_response: str, conversation_history: list, model: str, platform: str, side_question_token: str \| None, review_signals: dict` | ignored |
 | `pre_api_request` | Before each raw provider API request (several per turn when the model calls tools) | `session_id: str, model: str, provider: str, base_url: str, api_mode: str, api_call_count: int, message_count: int, tool_count: int, approx_input_tokens: int, max_tokens: int, request: dict` | ignored |
 | `post_api_request` | After each raw provider API request returns | `pre_api_request` fields plus `api_duration: float, finish_reason: str, response_model: str \| None, usage: dict, response: dict, assistant_content_chars: int, assistant_tool_call_count: int` | ignored |
 | `api_request_error` | A provider API call raised | correlation fields plus `status_code: int \| None, retry_count: int \| None, max_retries: int \| None, retryable: bool \| None, reason: str \| None, error: dict, request: dict` | ignored |
 | `pre_auxiliary_call` | Before each provider attempt of an auxiliary LLM call (titling, compression, MoA, vision, approval, ...); not a `pre_api_request` | `aux_task: str` plus the `pre_api_request` fields (`session_id`/`task_id`/`turn_id` are the parent turn's or empty, `api_request_id: str`, `retry_count: int`, `streaming: bool`, `request: dict`) | ignored |
 | `post_auxiliary_call` | After that attempt returns or raises | `pre_auxiliary_call` fields plus `api_duration: float, finish_reason, response_model, usage: dict \| None, response: dict \| None, error: str \| None, error_type: str \| None` | ignored |
-| [[Event Hooks|`on_session_start`]] | New session created (first turn only) | `session_id: str, model: str, platform: str` | ignored |
-| [[Event Hooks|`on_session_end`]] | End of every `run_conversation` call + CLI exit | `session_id: str, completed: bool, interrupted: bool, model: str, platform: str` | ignored |
-| [[Event Hooks|`on_session_finalize`]] | CLI/gateway tears down an active session | `session_id: str \| None, platform: str` | ignored |
-| [[Event Hooks|`on_session_reset`]] | Gateway swaps in a new session key (`/new`, `/reset`) | `session_id: str, platform: str` | ignored |
-| [[Event Hooks|`on_session_delete`]] | A session delete or deliberate archive commits (every surface, sweeps, prune) | `session_id: str, reason: str, profile: str \| None`, optional `deleted_ids: list[str]`, `sessions_dir: str` | ignored |
-| [[Event Hooks|`post_compaction`]] | A compaction committed (any path: auto, `/compress`, gateway, Codex, micro, prune) | `session_id: str, old_session_id: str, kind: str, reason: str, before_tokens: int \| None, after_tokens: int \| None, messages_removed: int \| None` | ignored |
-| [[Event Hooks|`post_curator_run`]] | A curator pass wrote its report directory | `run_dir: str, run_json_path: str, report_md_path: str, dry_run: bool` | ignored |
-| [[Event Hooks|`gateway_platform_event`]] | An authorized platform-native event is normalized at the gateway boundary (Telegram reactions and message edits; Discord message edits and deletes, thread create and rename; see the [[Event Hooks|per-event contracts]]) | `platform: str, event_type: str, payload: dict` | ignored |
+| [[Event Hooks#`on_session_start`]] | New session created (first turn only) | `session_id: str, model: str, platform: str` | ignored |
+| [[Event Hooks#`on_session_end`]] | End of every `run_conversation` call + CLI exit | `session_id: str, completed: bool, interrupted: bool, model: str, platform: str` | ignored |
+| [[Event Hooks#`on_session_finalize`]] | CLI/gateway tears down an active session | `session_id: str \| None, platform: str` | ignored |
+| [[Event Hooks#`on_session_reset`]] | Gateway swaps in a new session key (`/new`, `/reset`) | `session_id: str, platform: str` | ignored |
+| [[Event Hooks#`on_session_delete`]] | A session delete or deliberate archive commits (every surface, sweeps, prune) | `session_id: str, reason: str, profile: str \| None`, optional `deleted_ids: list[str]`, `sessions_dir: str` | ignored |
+| [[Event Hooks#`post_compaction`]] | A compaction committed (any path: auto, `/compress`, gateway, Codex, micro, prune) | `session_id: str, old_session_id: str, kind: str, reason: str, before_tokens: int \| None, after_tokens: int \| None, messages_removed: int \| None` | ignored |
+| [[Event Hooks#`post_curator_run`]] | A curator pass wrote its report directory | `run_dir: str, run_json_path: str, report_md_path: str, dry_run: bool` | ignored |
+| [[Event Hooks#`gateway_platform_event`]] | An authorized platform-native event is normalized at the gateway boundary (Telegram reactions and message edits; Discord message edits and deletes, thread create and rename; see the [[Event Hooks#`gateway_platform_event`|per-event contracts]]) | `platform: str, event_type: str, payload: dict` | ignored |
 | `kanban_task_claimed` | A kanban task is claimed (dispatcher process, before the worker spawns) | `task_id: str, board: str \| None, assignee: str \| None, run_id: int \| None, profile_name: str` | ignored |
 | `kanban_task_completed` | A kanban task completes (worker process) | `task_id, board, assignee, run_id, profile_name, summary: str \| None` | ignored |
 | `kanban_task_blocked` | A kanban task is blocked (worker process) | `task_id, board, assignee, run_id, profile_name, reason: str \| None` | ignored |
@@ -1957,7 +1969,7 @@ Every name in `hermes_cli.plugins.VALID_HOOKS` has at least one core fire site. 
 | `pre_gateway_dispatch` | `gateway/run_inbound_hooks.py` `GatewayInboundHooksMixin._hm_pre_gateway_dispatch_hook`; webhook and relay ingress: `gateway/platforms/webhook_ingress.py` `_admit_once` |
 | `post_gateway_admission` | `gateway/run_inbound_consumer.py` `run_post_admission_hook`; `gateway/platforms/webhook_ingress.py` `_admit_once` |
 | `agent_loop_stopped` | `gateway/run_agent_cache.py` `GatewayAgentCacheMixin._interrupt_and_clear_session`; `tui_gateway/session_lifecycle.py` `_interrupt_session_turn` |
-| `pre_approval_request` / `post_approval_response` | `approval/context.py` `_fire_approval_hook`, called from `approval/gate.py`, `approval/prompt.py`, `approval/gateway_wait.py`, `approval/smart.py` and `tools/file_tools_write_guards.py` |
+| `pre_approval_request` / `post_approval_response` | `approval/context.py` `_fire_approval_hook`, called from `approval/gate.py`, `approval/prompt.py`, `approval/gateway_wait.py`, `approval/smart.py` and `tools/builtin/files/guards.py` |
 | `on_human_input_request` / `on_human_input_resolved` | `approval/human_input_hooks.py` `human_input_request` |
 | `on_session_prompt` / `on_session_prompt_settled` | `gateway/session_prompt_hooks.py`, called from `gateway/session_authority.py` `SessionAuthority.register_approval` / `register_clarify`, `gateway/session_pending_controls.py` (a prompt leaving `PendingControls.pending`) and `gateway/session_server_requests.py` `_ask` |
 | `on_room_member_activity` | `tui_gateway/hosted_room_member_activity.py` `emit_room_member_activity` |
@@ -2191,7 +2203,7 @@ def register(ctx):
 
 After registration, users can run `hermes my-plugin status`, `hermes my-plugin config`, etc.
 
-**Memory provider plugins** use a convention-based approach instead: add a `register_cli(subparser)` function to your plugin's `cli.py` file. The memory plugin discovery system finds it automatically — no `ctx.register_cli_command()` call needed. See the [[Memory Provider Plugins#Adding CLI Commands|Memory Provider Plugin guide]] for details.
+**Memory provider plugins** use a convention-based approach instead: add a `register_cli(subparser)` function to your plugin's `cli.py` file. The memory plugin discovery system finds it automatically — no `ctx.register_cli_command()` call needed. See the [[Building a Memory Provider Plugin#Adding CLI Commands|Memory Provider Plugin guide]] for details.
 
 **Active-provider gating:** Memory plugin CLI commands only appear when their provider is the active `memory.provider` in config. If a user hasn't set up your provider, your CLI commands won't clutter the help output.
 
@@ -2438,6 +2450,41 @@ listens for the event frame of type `plugin.<plugin_id>.pane.changed`:
   `x-canonical-namespaces` in the OpenRPC document): params are an open object with an optional
   `session_id`, and the result is whatever JSON your handler returns.
 
+### Asking your desktop half
+
+The reverse direction: a tool (or any code running for a session) asks the desktop half of the
+same plugin to act and waits for its answer. `ctx.request_client(session_id, name, payload=None, *,
+timeout=60)` sends a `plugin.request` server request to the windows viewing `session_id`, one at a
+time until one answers, so the handler runs in at most one window; the desktop half answers it with `ctx.onRequest(name, handler)`
+([[Desktop Plugin SDK]]).
+
+```python
+from hermes_cli.plugin_rpc import PluginClientRequestError
+
+def canvas_tool(args, *, session_id=None, **_):
+    try:
+        result = ctx.request_client(session_id, "canvas.run", {"script": args["script"]}, timeout=120)
+    except PluginClientRequestError as exc:
+        return json.dumps({"error": str(exc), "reason": exc.reason})
+    return json.dumps(result)
+```
+
+- It returns the JSON value the handler returned, or raises `PluginClientRequestError`:
+  `reason == "unanswered"` when no window answered (none attached, every attached one declined or has
+  the desktop half off, the turn was stopped, or `timeout` passed; once every viewer declined it raises
+  at once) and `reason == "failed"` when the handler threw (the message is its error). There is no
+  fallback value. Under `plugins.isolation: host` the same class and `reason` reach your code.
+- It blocks the calling thread; call it from a tool handler or a worker thread, never from the gateway
+  loop. A stop (Ctrl+C, the Stop button) ends the wait at once. `timeout` is in seconds, at most 600.
+- `name` is a bare dotted name like `register_rpc`'s, `payload` any JSON value. Your plugin id is
+  stamped on the request, so it reaches only your own desktop half.
+- The session is looked up like `emit_to_session`'s (the conversation id or its agent's current id), on
+  a gateway that owns sessions; with no window to ask (a `hermes chat` terminal declines, cron, a
+  `dashboard.turn_isolation` compute child) the call raises `reason == "unanswered"` at once.
+- The request is never replayed to a window that reconnects, so one call never runs the handler twice.
+- The payload and the answer travel as plain JSON, `plugins.isolation: host` included: a dict whose keys
+  look like the host wire's own tags (`__record__`) arrives unchanged.
+
 **Security.** A plugin method gets the same gate as a plugin slash command on that gateway: the connection
 needs the `session:control` capability, and a call that names a `session_id` must pass that session's
 authorization (the right agent, the owner of a local session, a superseded conversation is read-only).
@@ -2460,11 +2507,11 @@ def register(ctx):
     ctx.register_hook("post_llm_call", on_post_llm_call)
 ```
 
-The hook fires before Hermes decides, and the due flags are the values that decision uses. Keys and semantics: [[Event Hooks|`post_llm_call`]]. To do that work the way Hermes' own review does (a background copy of the session's agent with a narrow tool list), pair the signal with [[Plugin LLM Access|`ctx.fork_session`]].
+The hook fires before Hermes decides, and the due flags are the values that decision uses. Keys and semantics: [[Event Hooks|`post_llm_call`]]. To do that work the way Hermes' own review does (a background copy of the session's agent with a narrow tool list), pair the signal with [[Plugin LLM Access#Forking the session's own agent (`ctx.fork_session`)|`ctx.fork_session`]].
 
 ### Run a job when Hermes is idle (`ctx.register_idle_task`)
 
-Experimental: the signature may change in a later release ([[Plugin LLM Access|details]]).
+Experimental: the signature may change in a later release ([[Plugin LLM Access#Idle tasks (`ctx.register_idle_task`)|details]]).
 
 Some work has no turn to hang off: re-scoring your plugin's data once a day, suggesting a cleanup, compacting a cache. `ctx.register_idle_task` runs it on the same scheduler as the skill [[Curator|curator]], from the same places (gateway housekeeping for every served agent, CLI/TUI startup, the `hermes serve` maintenance tick):
 
@@ -2492,7 +2539,7 @@ def register(ctx):
 - it is not paused (`hermes plugins idle-tasks <plugin> --pause <task>`);
 - no other run of it is in flight, in this process or another one.
 
-`fn` runs on its own thread, in the agent that registered it, and the host does not wait for it: the poll returns at once, and no second run of the task starts while one is in flight. Keep a run short and safe to repeat: when the gateway stops, a run still going records nothing and runs again later ([[Plugin LLM Access|shutdown contract]]). An exception is logged and recorded as `last_status: error` and never reaches the host. State lives in the plugin's data dir, `<data dir>/idle-tasks/<name>.json` (`last_run_at`, `run_count`, `paused`, `last_summary`, `last_status`, `last_error`), so each agent schedules its own copy.
+`fn` runs on its own thread, in the agent that registered it, and the host does not wait for it: the poll returns at once, and no second run of the task starts while one is in flight. Keep a run short and safe to repeat: when the gateway stops, a run still going records nothing and runs again later ([[Plugin LLM Access#Idle tasks (`ctx.register_idle_task`)|shutdown contract]]). An exception is logged and recorded as `last_status: error` and never reaches the host. State lives in the plugin's data dir, `<data dir>/idle-tasks/<name>.json` (`last_run_at`, `run_count`, `paused`, `last_summary`, `last_status`, `last_error`), so each agent schedules its own copy.
 
 No capability gates this: the scheduler only calls your own function. Anything privileged that function does goes through its own gate (model calls through the [[Plugin LLM Access#Trust gate|`ctx.llm` trust gate]], and so on).
 
@@ -2592,7 +2639,7 @@ def after_pairing(profile_name: str, home: str) -> bool:
 
 ### Add Automation Blueprints
 
-`ctx.register_automation_blueprint(key, *, title, description, schedule_template, prompt_template, category="general", slots=(), deliver_default="origin", skills=(), tags=())` adds a fill-in-the-blanks automation to the [[Automation Blueprints Catalog|Automation Blueprints catalog]]. It appears next to the built-ins in `/blueprint` (CLI, TUI, messengers), the dashboard's Blueprints tab, and the Desktop Cron page, labelled with your plugin's name. The arguments are the fields of the built-in `AutomationBlueprint` (`cron/blueprint_catalog.py`); each slot is a dict of `BlueprintSlot` fields.
+`ctx.register_automation_blueprint(key, *, title, description, schedule_template, prompt_template, category="general", slots=(), deliver_default="origin", skills=(), tags=())` adds a fill-in-the-blanks automation to the [[Automation Blueprints (automation-blueprints-catalog)|Automation Blueprints catalog]]. It appears next to the built-ins in `/blueprint` (CLI, TUI, messengers), the dashboard's Blueprints tab, and the Desktop Cron page, labelled with your plugin's name. The arguments are the fields of the built-in `AutomationBlueprint` (`cron/blueprint_catalog.py`); each slot is a dict of `BlueprintSlot` fields.
 
 ```python
 def register(ctx):
@@ -2811,7 +2858,7 @@ description: Acme Inference — OpenAI-compatible direct API
 
 Lazy-discovered the first time anything calls `get_provider_profile()` or `list_providers()` — `auth.py`, `config.py`, `doctor.py`, `models.py`, `runtime_provider.py`, and the chat_completions transport auto-wire to it. User plugins override bundled ones by name.
 
-**Full guide:** [[Model Provider Plugins]] — field reference, overridable hooks (`prepare_messages`, `build_extra_body`, `build_api_kwargs_extras`, `fetch_models`), api_mode selection, auth types, testing.
+**Full guide:** [[Building a Model Provider Plugin|Model Provider Plugins]] — field reference, overridable hooks (`prepare_messages`, `build_extra_body`, `build_api_kwargs_extras`, `fetch_models`), api_mode selection, auth types, testing.
 
 ### Platform plugins — add a gateway channel
 
@@ -2911,7 +2958,7 @@ Memory providers are single-select — only one is active at a time, chosen via 
 
 If a provider also loads as a general plugin, general discovery owns its lifecycle hooks. The memory loader supplies hooks only as a fallback until that same plugin source loads successfully through general discovery. Repeated provider loads replace the fallback hook group; distinct callbacks within the group are preserved. This does not deduplicate hooks from different plugin sources or change provider activation.
 
-**Full guide:** [[Memory Provider Plugins]] — full `MemoryProvider` ABC, threading contract, agent isolation, CLI command registration via `cli.py`.
+**Full guide:** [[Building a Memory Provider Plugin|Memory Provider Plugins]] — full `MemoryProvider` ABC, threading contract, agent isolation, CLI command registration via `cli.py`.
 
 ### Context engine plugins — replace the context compressor
 
@@ -2935,7 +2982,7 @@ def register(ctx):
 
 Context engines are single-select — chosen via `context.engine` in `config.yaml`.
 
-**Full guide:** [[Context Engine Plugins]].
+**Full guide:** [[Building a Context Engine Plugin|Context Engine Plugins]].
 
 ### Image-generation backends
 
@@ -2967,7 +3014,7 @@ version: 1.0.0
 description: Custom image generation backend
 ```
 
-**Full guide:** [[Image Generation Provider Plugins]] — full `ImageGenProvider` ABC, `list_models()` / `get_setup_schema()` metadata, `success_response()`/`error_response()` helpers, base64 vs URL output, user overrides, pip distribution.
+**Full guide:** [[Building an Image Generation Provider Plugin|Image Generation Provider Plugins]] — full `ImageGenProvider` ABC, `list_models()` / `get_setup_schema()` metadata, `success_response()`/`error_response()` helpers, base64 vs URL output, user overrides, pip distribution.
 
 **Reference examples:** `plugins/image_gen/openai/` (DALL-E / GPT-Image via OpenAI SDK), `plugins/image_gen/openai-codex/`, `plugins/image_gen/xai/` (Grok image gen).
 
@@ -3057,7 +3104,7 @@ Rules:
 
 ## Non-Python extension surfaces
 
-Hermes also accepts extensions that aren't Python plugins at all. These are shown in the [[Plugins|Pluggable interfaces table]]; the sections below sketch each authoring style briefly.
+Hermes also accepts extensions that aren't Python plugins at all. These are shown in the [[Plugins#Pluggable interfaces — where to go for each|Pluggable interfaces table]]; the sections below sketch each authoring style briefly.
 
 ### MCP servers — register external tools
 

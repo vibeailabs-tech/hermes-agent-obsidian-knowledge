@@ -14,7 +14,7 @@ description: "Frequently asked questions and solutions to common issues with Her
 # FAQ & Troubleshooting
 
 Python dependency commands on this page use a
-[[Package Management#Developer workflow|PM-prepared source checkout]].
+[[Package management#Developer workflow|PM-prepared source checkout]].
 After a dependency change, reactivate the checkout and restart Hermes.
 
 Quick answers and fixes for the most common questions and issues.
@@ -37,7 +37,7 @@ Hermes Agent works with any OpenAI-compatible API. Supported providers include:
 - **MiniMax** — global and China endpoints
 - **Local models** — via [Ollama](https://ollama.com/), [vLLM](https://docs.vllm.ai/), [llama.cpp](https://github.com/ggerganov/llama.cpp), [SGLang](https://github.com/sgl-project/sglang), or any OpenAI-compatible server
 
-Set your provider with `hermes model` or by editing `~/.hermes/.env`. See the [[Environment Variables]] reference for all provider keys.
+Set your provider with `hermes model` or by editing `~/.hermes/.env`. See the [[Environment Variables Reference]] reference for all provider keys.
 
 ### Does it work on Windows/Android/my platform??
 See **[[Platform Support]]** for the full platform availability matrix.
@@ -122,7 +122,7 @@ agent = AIAgent(model="anthropic/claude-opus-4.7")
 response = agent.chat("Explain quantum computing briefly")
 ```
 
-See the [[Code Execution|Python Library guide]] for full API usage.
+See the [[Code Execution (Programmatic Tool Calling)|Python Library guide]] for full API usage.
 
 ---
 
@@ -721,7 +721,7 @@ See [[Subagent Delegation]] for more on how delegation works.
 
 4. **Use Telegram or Discord instead.** These platforms support per-chat binding more naturally — each Telegram group or Discord channel gets its own session, and you can run multiple bot tokens (one per agent) on the same account.
 
-See [[Agents - Running Multiple Agents|Agents]] and [[WhatsApp|WhatsApp setup]] for more details.
+See [[Agents - Running Multiple Agents|Agents]] and [[WhatsApp Setup|WhatsApp setup]] for more details.
 
 ### Controlling what shows up in Telegram (hiding logs and reasoning)
 

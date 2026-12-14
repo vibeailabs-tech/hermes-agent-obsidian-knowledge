@@ -176,7 +176,7 @@ Azure client secrets have a hard expiry. Before yours expires:
 Once credentials verify cleanly, continue with:
 
 - **Webhook listener setup** — stand up the `msgraph_webhook` gateway platform that receives Graph change notifications: [[Microsoft Graph Webhook Listener]].
-- **Pipeline configuration** — install the `teams-pipeline` plugin and configure the meeting pipeline and operator CLI: [[Teams Meetings]].
-- **Outbound delivery** — wire summaries back into a Teams channel or chat: [[Microsoft Teams#Meeting Summary Delivery (Teams Meeting Pipeline)|Microsoft Teams → Meeting Summary Delivery]].
+- **Pipeline configuration** — install the `teams-pipeline` plugin and configure the meeting pipeline and operator CLI: [[Microsoft Teams Meetings]].
+- **Outbound delivery** — wire summaries back into a Teams channel or chat: [[Microsoft Teams Setup#Meeting Summary Delivery (Teams Meeting Pipeline)|Microsoft Teams → Meeting Summary Delivery]].
 
 This credentials setup is a standalone prerequisite and is safe to complete in advance.

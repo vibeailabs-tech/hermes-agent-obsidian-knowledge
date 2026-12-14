@@ -1,5 +1,5 @@
 ---
-title: "Session Storage Recovery"
+title: "Session storage recovery"
 type: source
 tags:
   - hermes
@@ -8,11 +8,9 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/session-storage-recovery"
 aliases:
   - "session-storage-recovery"
+  - "Session Storage Recovery"
 description: "What to do when Hermes says another process holds an old copy of the session database's write-ahead log, and what the files beside state.db are"
 ---
-
-# Session Storage Recovery
-
 # Session storage recovery
 
 Hermes keeps every conversation in one SQLite file per agent, `state.db`, with two
@@ -120,5 +118,5 @@ hermes sessions recover --source ~/.hermes/state.db --inspect-only
 `--inspect-only` never modifies the file. If it reports the store as recoverable, follow the
 command it prints, or restore the newest snapshot from `state-snapshots/`. The mechanics
 behind all of this are in the developer guide:
-[[State DB Recovery|State DB recovery]] and
+[[State database and FTS recovery|State DB recovery]] and
 [[Session Storage|Session storage]].

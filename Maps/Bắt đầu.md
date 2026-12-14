@@ -19,4 +19,4 @@ Mục trong docs gốc: Getting Started.
 - [[Nix & NixOS Setup|Nix Setup]] — Install and deploy Hermes Agent with Nix — from quick `nix run` to fully declarative NixOS module with container mode
 - [[Official Domains & Phishing Safety]] — How to verify you are using genuine Hermes Agent resources, and how to spot impersonation scams.
 - [[Platform Support]] — Which operating systems, distribution methods, and features Hermes Agent supports.
-- [[Android - Termux|Android / Termux]] — Install Hermes Agent on Android from its signed Termux APT repository
+- [[Hermes on Android with Termux|Android / Termux]] — Install Hermes Agent on Android from its signed Termux APT repository

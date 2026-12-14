@@ -10,11 +10,10 @@ aliases:
   - "configuration"
 description: "Configure Hermes Agent — config.yaml, providers, models, API keys, and more"
 ---
-
 # Hermes Agent Configuration
 
 Python dependency commands on this page use a
-[[Package Management#Developer workflow|PM-prepared source checkout]].
+[[Package management#Developer workflow|PM-prepared source checkout]].
 After a dependency change, reactivate the checkout and restart Hermes.
 
 All settings are stored in the `~/.hermes/` directory for easy access.
@@ -287,7 +286,7 @@ local backend — background-process logs/pid/exit files, code-execution
 sandboxes, and spilled tool results. When it's empty (the default), Hermes
 honors an explicit `TMPDIR`/`TMP`/`TEMP` from the environment and otherwise
 uses a managed directory on real storage at `~/.hermes/cache/terminal`
-instead of `/tmp` — on many distros (Arch-based setups in particular) `/tmp`
+instead of `/tmp` — on many distros (Arch-based setups in particular) `/tmp` 
 is a small RAM-backed tmpfs that Hermes session artifacts can fill under
 load. The managed directory is auto-pruned: artifacts idle for 24 hours (no write
 anywhere inside them) are swept hourly by gateway housekeeping and once per process
@@ -373,9 +372,9 @@ user systemd session, each **foreground** `terminal` command is launched in its 
 transient user scope (`systemd-run --user --scope --unit hermes-fg-<gateway-pid>-<suffix>`).
 An OOM, a memory-limit breach, or a `systemd-oomd` cgroup kill inside that command
 therefore stops the command's own cgroup instead of the gateway's — the messaging
-control plane keeps serving. This is the same isolation [cron
-workers](https://hermesagent.com/docs/user-guide/features/cron#restart-safe-workers-under-systemd) and
-[[Kanban (Multi-Agent Board)#Workers and systemd cgroups|kanban workers]] already get, and
+control plane keeps serving. This is the same isolation [[Scheduled Tasks (Cron)#Restart-safe workers under systemd|cron
+workers]] and
+[[Kanban — Multi-Agent Collaboration#Workers and systemd cgroups|kanban workers]] already get, and
 the same machinery `terminal(background=true)` uses.
 
 Two consequences worth knowing:
@@ -431,6 +430,7 @@ prefer `HERMES_HOME` for Hermes data and `HERMES_REAL_HOME` for the account home
 
 ```python
 from pathlib import Path
+import os
 
 hermes_home = Path(os.environ["HERMES_HOME"])
 real_home = Path(os.environ.get("HERMES_REAL_HOME", os.environ["HOME"]))
@@ -539,7 +539,7 @@ Parallel subagents spawned via `delegate_task(tasks=[...])` share this one conta
 - `--cap-drop ALL` with only `DAC_OVERRIDE`, `CHOWN`, `FOWNER` added back
 - `--security-opt no-new-privileges`
 - `--pids-limit 256`
-- Size-limited tmpfs for `/tmp` (512MB), `/var/tmp` (256MB), `/run` (64MB)
+- Size-limited tmpfs for `/tmp` (512MB), `/var/tmp` (256MB), `/run` (64MB) 
 
 **Credential forwarding:** Env vars listed in `docker_forward_env` are resolved from your shell environment first, then `~/.hermes/.env`. Skills can also declare `required_environment_variables` which are merged automatically.
 
@@ -872,6 +872,8 @@ Security tradeoff:
 
 Use the opt-in only when you intentionally want the container to work on live host files.
 
+The mount is writable, so Hermes refuses to bind your home directory, a Hermes home (the active profile's, the one Hermes was launched with, and the root holding all profiles), any directory that contains one of them, or profile state inside a Hermes home such as `sessions/`, the kanban board databases or another profile under `profiles/`. Symlinks are resolved first. A few work trees Hermes starts sessions in stay mountable: kanban task workspaces, a profile's `workspace/` and a Docker sandbox's `workspace`. These are trusted by location, so a file you put there is mounted with them. The `hermes-agent` install checkout inside a Hermes home (the default install location) is refused too: the container could otherwise rewrite code the host runs; mount it through `docker_volumes` if you work on Hermes itself in the sandbox. Launching from `~` with this flag on logs a warning and the container keeps its own `/workspace`; start the session in a project directory instead. Directories inside your home, such as `~/projects/my-app`, are mounted as before. Before an existing container is reused, its mounts are checked: one that binds a refused directory, or whose mounts cannot be read, is not reused and is left in place (it may belong to another session sharing the container key), and Hermes tries the next candidate (running ones first, at most five) or starts a fresh container. Only binds this profile requests as a separate `-v <source>:<destination>` pair (from `docker_volumes`, or `-v` in `docker_extra_args`) count as its own request; the same bind written another way in `docker_extra_args` (`--volume`, `--volume=…`, `--mount`) is judged like any other, so use `docker_volumes` for a bind you want reuse to accept. Before removing a skipped container by hand (`docker rm -f <container>`), check which profile or session created it and that nothing is running in it.
+
 A host path in `terminal.cwd` (for example `C:\Users\me\project` on Windows, or a desktop/TUI session's workspace) never becomes the container's working directory: when it is the directory mounted at `/workspace`, file tools and terminal commands use `/workspace`; otherwise the container keeps its own working directory. If a file tool still cannot enter its working directory, the error names the invalid `terminal.cwd` for the active backend rather than the shell's raw `cd:` line.
 
 ### Persistent Shell
@@ -893,6 +895,7 @@ The SSH backend reads `terminal.persistent_shell`; the local backend has its own
 
 ```bash
 hermes config set terminal.persistent_shell false   # SSH
+export TERMINAL_LOCAL_PERSISTENT=false              # local
 ```
 
 **Precedence:**
@@ -904,7 +907,7 @@ hermes config set terminal.persistent_shell false   # SSH
 
 Docker, Modal, Daytona, Vercel Sandbox and plugin backends (Singularity included) ignore these settings.
 
-See [[Code Execution]] and the [[Tools & Toolsets|Terminal section of the README]] for details on each backend.
+See [[Code Execution (Programmatic Tool Calling)|Code Execution]] and the [[Tools & Toolsets|Terminal section of the README]] for details on each backend.
 
 ## Skill Settings
 
@@ -977,7 +980,7 @@ skills:
   write_approval: false   # false = write freely (default) | true = stage every write for review
 ```
 
-When on, skill writes are staged under `~/.hermes/pending/skills/` and reviewed with `/skills pending`, `/skills diff <id>`, `/skills approve <id>`, `/skills reject <id>` — from the CLI or any messaging platform. Toggle at runtime with `/skills approval on|off`. Memory has the same gate (`memory.write_approval`, below). Neither gate covers direct edits by the generic file tools or the terminal. Full walkthrough: [[Skills System|Gating agent skill writes]].
+When on, skill writes are staged under `~/.hermes/pending/skills/` and reviewed with `/skills pending`, `/skills diff <id>`, `/skills approve <id>`, `/skills reject <id>` — from the CLI or any messaging platform. Toggle at runtime with `/skills approval on|off`. Memory has the same gate (`memory.write_approval`, below). Neither gate covers direct edits by the generic file tools or the terminal. Full walkthrough: [[Skills System#Gating agent skill writes (`skills.write_approval`)|Gating agent skill writes]].
 
 ## Memory Configuration
 
@@ -990,7 +993,7 @@ memory:
   write_approval: false     # true = require approval for memory-tool writes
 ```
 
-With `memory.write_approval: true`, writes made through the `memory` tool need your approval before they land: interactive CLI turns prompt inline; messaging sessions and the background self-improvement review stage the write for `/memory pending` → `/memory approve <id>` / `/memory reject <id>` review. Toggle at runtime with `/memory approval on|off`. See [[Persistent Memory|Controlling memory writes]].
+With `memory.write_approval: true`, writes made through the `memory` tool need your approval before they land: interactive CLI turns prompt inline; messaging sessions and the background self-improvement review stage the write for `/memory pending` → `/memory approve <id>` / `/memory reject <id>` review. Toggle at runtime with `/memory approval on|off`. See [[Persistent Memory#Controlling memory writes (`write_approval`)|Controlling memory writes]].
 
 ## Context File Truncation
 
@@ -1150,7 +1153,7 @@ compression:
   protect_first_n: 3                                # Non-system head messages pinned across compactions (0 = pin nothing)
   in_place: true                                    # Compact on the same session id (no rotation) — see below
   idle_compact_after_seconds: 0                     # Opt-in idle compaction (0 = disabled) — see below
-  prepare_ahead: false                              # Opt-in: prepare the next summary in the background — see below
+  prepare_ahead: true                               # Prepare the next summary in the background — see below
   hygiene_hard_message_limit: 5000                  # Gateway safety valve — see below
   hygiene_timeout_seconds: 30                       # Max seconds of NO summary-model output before hygiene compression is cut off
   hygiene_total_ceiling_seconds: 600                # Absolute cap on the hygiene wait even while tokens are still streaming
@@ -1205,7 +1208,7 @@ In the messaging gateway the compaction does not wait for you to come back: the 
 
 **Compaction before the prompt cache expires** is step 2 of the prompt-cache lifecycle; see [[Hermes Agent Configuration#Keeping the prompt cache warm]] below.
 
-`prepare_ahead` (default `false`) writes the next compaction summary in the background once the session is close to the trigger, while tools run and between turns. One summary is prepared per compaction. When automatic compaction fires and the summarized messages are still the same messages (text edits by plugins are fine; a dropped message or a rewind is not), the prepared summary is used instead of a summary call at that moment, and every message newer than it stays outside it, in the uncompressed tail. If the prepared summary is still being written when compaction fires, compaction waits for it (within the usual compression time limit) rather than writing it again. If there is no prepared summary or it no longer matches, compaction runs exactly as it does without the option. It spends an auxiliary summary call that may go unused, and it does not apply to manual `/compress`, plugin context engines, or native/app-server compaction. With a memory provider that adds context to compaction summaries it switches itself off after the first compaction, since every prepared summary would be discarded.
+`prepare_ahead` (default `true`; set `false` to write every summary when compaction runs) writes the next compaction summary in the background once the session is close to the trigger, while tools run and between turns. One summary is prepared per compaction. When automatic compaction fires, or you type a plain `/compress`, and the summarized messages are still the same messages (text edits by plugins are fine; a dropped message or a rewind is not), the prepared summary is used instead of a summary call at that moment, and every message newer than it stays outside it, in the uncompressed tail. If the prepared summary is still being written when compaction fires, compaction waits for it (within the usual compression time limit) rather than writing it again. If there is no prepared summary or it no longer matches, compaction runs exactly as it does without the option. A prepared summary that would not make the conversation smaller is skipped the same way. A finished summary survives closing the chat or switching to another one: it is saved with the session and used by the next compaction after you come back to it, while `/new` and `/reset` throw it away. `/compress <focus>` and `/compress here [N]` always write a new summary, since they ask for a different one. It spends an auxiliary summary call that may go unused, and it does not apply to plugin context engines or native/app-server compaction. With a memory provider that adds context to compaction summaries it switches itself off after the first compaction, since every prepared summary would be discarded.
 
 `proactive_prune_tokens` enables a deterministic, no-LLM prune of old tool-result payloads that runs independently of `threshold`. On large-window models the `threshold` compaction (≈50% of the window) rarely fires, so bulky tool outputs (terminal dumps, file reads, web extracts) ride along in history and get re-sent on every subsequent turn. When re-sent history exceeds `proactive_prune_tokens` (default `0` = off), the prune dedupes identical results and summarizes older oversized tool results, protecting the most recent `protect_last_n` messages and never calling the model. Tool-call arguments are execution records and are never rewritten by pruning; the summary model has a separate bounded serializer for copies included in its prompt. The pressure pass likewise demotes tool-result bodies only. During full semantic compaction the carried head/tail rows keep those tool-result demotions (so an oversized tail can still compress), while tool-call arguments stay byte-exact. Each committed prune rewrites already-sent history and breaks the prompt cache, so `proactive_prune_min_reclaim_tokens` (default `4096`) keeps those commits episodic; `proactive_prune_min_result_chars` (default `8000`, clamped to ≥ 200) sets the size below which a tool result is left untouched.
 
@@ -1490,7 +1493,7 @@ agent:
 
 The evidence that feeds this guard (which test/lint/build commands ran, which files were edited since) lives in `~/.hermes/verification_evidence.db`. That ledger is only written or created while the guard is enabled; with `verify_on_stop: false` nothing is recorded and an existing file can be deleted freely.
 
-For a user/plugin policy gate at the same point — keep the agent going with your own checks — see the [[Event Hooks|`pre_verify` hook]].
+For a user/plugin policy gate at the same point — keep the agent going with your own checks — see the [[Event Hooks#`pre_verify`|`pre_verify` hook]].
 
 ## Standing Goals (`/goal`)
 
@@ -1501,7 +1504,7 @@ goals:
   max_turns: 20   # Max continuation turns before Hermes auto-pauses the goal (default: 20)
 ```
 
-`max_turns` caps how many continuation turns a goal can drive before Hermes auto-pauses it and asks the user to `/goal resume`. It protects against judge false negatives (goal actually done but judge says continue) and unbounded model spend on fuzzy or unachievable goals. See [[Persistent Goals|Goals]] for the full feature.
+`max_turns` caps how many continuation turns a goal can drive before Hermes auto-pauses it and asks the user to `/goal resume`. It protects against judge false negatives (goal actually done but judge says continue) and unbounded model spend on fuzzy or unachievable goals. See [[Persistent Goals ( - goal)|Goals]] for the full feature.
 
 ### API Timeouts
 
@@ -1591,7 +1594,7 @@ Hermes turns on cross-session prompt caching automatically when the active provi
 
 For Claude on **native Anthropic**, **OpenRouter**, and **Nous Portal**, Hermes attaches `cache_control` breakpoints with the 1-hour TTL (`ttl: "1h"`) on the system prompt and skill blocks. The first send within a fresh hour pays full input rates; subsequent sends across any session within the same hour pull from the cache at the discounted cached-read rate. This means the system prompt, loaded skill content, and the early portion of any long-context include get reused across `hermes` sessions and across forked subagents for the first hour.
 
-The Qwen Cloud (Alibaba DashScope) upstream caps cache TTL at 5 minutes, so Hermes uses the 5-minute breakpoint TTL there instead. Other Claude-via-third-party paths (AWS Bedrock, Azure Foundry) fall back to the provider's own caching defaults. xAI Grok uses a separate session-pinned conversation-id mechanism — see [[LLM and Model Providers|xAI prompt caching]].
+The Qwen Cloud (Alibaba DashScope) upstream caps cache TTL at 5 minutes, so Hermes uses the 5-minute breakpoint TTL there instead. Other Claude-via-third-party paths (AWS Bedrock, Azure Foundry) fall back to the provider's own caching defaults. xAI Grok uses a separate session-pinned conversation-id mechanism — see [[LLM and Model Providers#xAI (Grok) — Responses API + Prompt Caching|xAI prompt caching]].
 
 Leave it on: it saves money even on single-turn conversations because the system prompt alone is a meaningful fraction of the input token count. `cache_ttl: "off"` (or `false`, `none`, `disabled`, `no`) turns it off entirely, for OAuth plans that bill cache writes as extra usage or proxies that inject their own `cache_control`.
 
@@ -1679,6 +1682,10 @@ The **Delegation** entry is special: it routes the model used by `delegate_task`
 
 The **Voice chat** entry picks the model that answers spoken voice-mode turns (tools included); typed turns stay on the main model. See [[Voice Mode#Voice chat model]].
 
+With `provider: auto` (or `main`) and an empty model, voice turns run on the **live session's model**, including session-scoped `/model` choices. Their thinking defaults to **off** for speed (`auxiliary.voice_chat.reasoning_effort: none`; a model that cannot switch reasoning off gets its lowest accepted level), and the session's effort comes back on the next typed turn. Live-voice delegations, where GPT-Live, Grok Voice or Gemini Live hands a task to Hermes, take the same effort on the session's own model; they never use the voice chat model.
+
+The tradeoff: on native Anthropic, different thinking settings put voice and typed turns in different message-cache namespaces, so switching between them rewrites the conversation prefix. To keep one namespace at the cost of slower spoken replies, set `reasoning_effort: ""`: voice turns and delegations then inherit the live session's thinking, also when a separate voice model is selected.
+
 If you do not want Hermes to auto-generate titles after the first exchange, set
 `auxiliary.title_generation.enabled: false`. Manual titles still work through
 `/title` and `hermes sessions rename`.
@@ -1722,15 +1729,7 @@ Matching auxiliary calls are sent with `stream=True` and the chunks (including t
 
 ### Video Tutorial
 
-<div style={{position: 'relative', width: '100%', aspectRatio: '16 / 9', marginBottom: '1.5rem'}}>
-  <iframe
-    src="https://www.youtube.com/embed/NoF-YajElIM"
-    title="Hermes Agent — Auxiliary Models Tutorial"
-    style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0}}
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowFullScreen
-  />
-</div>
+[Hermes Agent — Auxiliary Models Tutorial](https://www.youtube.com/embed/NoF-YajElIM)
 
 ### The universal config pattern
 
@@ -1768,7 +1767,7 @@ auxiliary:
 
 When `base_url` is set, Hermes ignores the provider and calls that endpoint directly (using `api_key` for auth; see below for the fallbacks). When only `provider` is set, Hermes uses that provider's built-in auth and base URL.
 
-Available providers for auxiliary tasks: `auto`, `main`, plus any provider in the [[Environment Variables|provider registry]] — `openrouter`, `nous`, `openai-codex`, `anthropic`, `gemini`, `qwen-oauth`, `zai`, `kimi-coding`, `kimi-coding-cn`, `minimax`, `minimax-cn`, `minimax-oauth`, `deepseek`, `nvidia`, `xai`, `xai-oauth`, `ollama-cloud`, `alibaba`, `bedrock`, `huggingface`, `arcee`, `xiaomi`, `kilocode`, `opencode-zen`, `opencode-go`, `commandcode`, `commandcode-anthropic`, `ai-gateway`, `azure-foundry` — or any named custom provider from your `providers:` dict (e.g. `provider: "beans"`).
+Available providers for auxiliary tasks: `auto`, `main`, plus any provider in the [[Environment Variables Reference|provider registry]] — `openrouter`, `nous`, `openai-codex`, `anthropic`, `gemini`, `qwen-oauth`, `zai`, `kimi-coding`, `kimi-coding-cn`, `minimax`, `minimax-cn`, `minimax-oauth`, `deepseek`, `nvidia`, `xai`, `xai-oauth`, `ollama-cloud`, `alibaba`, `bedrock`, `huggingface`, `arcee`, `xiaomi`, `kilocode`, `opencode-zen`, `opencode-go`, `commandcode`, `commandcode-anthropic`, `ai-gateway`, `azure-foundry` — or any named custom provider from your `providers:` dict (e.g. `provider: "beans"`).
 
 Local OpenAI-compatible servers work under their own names too: `provider: ollama` (also `vllm`, `llamacpp`, `llama.cpp`) with a `base_url` such as `http://127.0.0.1:11434` and an empty `api_key` routes through the custom endpoint with a placeholder key, and a bare `host:port` base_url gets the `/v1` suffix automatically.
 
@@ -1912,7 +1911,7 @@ Each entry supports the same three knobs as any auxiliary task config:
 
 ### Native vision embed budgets (top-level `vision:`)
 
-Separate from `auxiliary.vision` (which picks the describer model): when the *main* model is vision-capable, `vision_analyze` and browser screenshots embed real pixels into tool results that are re-sent every later turn. `vision.embed_target_bytes` (default `262144`, clamped 64 KiB..4 MiB) sizes one embed; `vision.max_calls_per_image` caps how often the same image may be embedded per session (unset = 3 inside delegated subagents, unlimited for the main agent; `0` = unlimited); `vision.replay_recent_images` (default `3`, `0` = off) re-sends the newest user images on turns rebuilt from the session database (API server, `--resume`). See [[Vision & Image Paste|Vision → Native embeds ride the session]].
+Separate from `auxiliary.vision` (which picks the describer model): when the *main* model is vision-capable, `vision_analyze` and browser screenshots embed real pixels into tool results that are re-sent every later turn. `vision.embed_target_bytes` (default `262144`, clamped 64 KiB..4 MiB) sizes one embed; `vision.max_calls_per_image` caps how often the same image may be embedded per session (unset = 3 inside delegated subagents, unlimited for the main agent; `0` = unlimited); `vision.replay_recent_images` (default `3`, `0` = off) re-sends the newest user images on turns rebuilt from the session database (API server, `--resume`). See [[Vision & Image Paste#Native embeds ride the session: `vision.embed_target_bytes` and `vision.max_calls_per_image`|Vision → Native embeds ride the session]].
 
 ### Limiting auxiliary concurrency
 
@@ -2399,7 +2398,7 @@ tts:
     model_id: "eleven_multilingual_v2"
   openai:
     model: "gpt-4o-mini-tts"
-    voice: "alloy"              # alloy, echo, fable, onyx, nova, shimmer
+    voice: ""                   # unset: marin on gpt-*-tts (OpenAI/Nous), alloy on tts-1 / custom servers
     speed: 1.0                  # Speed multiplier (clamped to 0.25–4.0 by the API)
     base_url: "https://api.openai.com/v1"  # Override for OpenAI-compatible TTS endpoints
     pcm_sample_rate: 24000      # Streaming PCM rate; overridden by the endpoint's X-Audio-Sample-Rate header
@@ -2692,7 +2691,7 @@ Direct OpenAI API requests and custom proxy endpoints are unchanged.
 stt:
   enabled: true                # Auto-transcribe inbound voice messages (default: true)
   echo_transcripts: true       # Post raw transcripts back to the chat as 🎙️ "..." (default: true)
-  provider: "local"            # "local" | "groq" | "openai" | "mistral" | "xai" | "elevenlabs" | "deepinfra" | ...
+  provider: "local"            # "local" | "groq" | "openai" | "mistral" | "xai" | "elevenlabs" | "deepinfra" | "gemini" | ...
   language: "en"               # Global hint; a nonempty provider language wins. Blank falls back to HERMES_LOCAL_STT_LANGUAGE, then auto-detect
   streaming: false             # live partial text while you speak (openai, xai, elevenlabs); see Voice Mode > Live transcription
   cloud_trim_silence: true     # trim long pauses with ffmpeg before uploading to a cloud provider (default: true)
@@ -2763,12 +2762,13 @@ Provider behavior:
 - `local` uses `faster-whisper` running on your machine. Install it separately with `python -c "import pm; pm.sync_venv(['stt-whisper'], explicit=True)"`. Silence-hallucination hardening is on by default: a Silero VAD filter keeps silence/noise from ever reaching Whisper, cross-window conditioning is disabled, and segments the model itself flags as probably-not-speech *and* low-confidence are dropped. Set `stt.local.vad: false` to transcribe non-speech audio (music, ambient) with the raw behavior. The model stays loaded in memory between voice messages for low-latency transcription; set `stt.local.unload_after_idle_seconds` (e.g. `300` for 5 minutes) to automatically release the model when idle. This frees GPU memory on CUDA hosts (the main win when a local LLM shares the GPU); on CPU the memory becomes reusable by the process, though the OS-visible footprint may not shrink until the process needs the space for something else. The next voice message reloads the model transparently.
 - `groq` uses Groq's Whisper-compatible endpoint and reads `GROQ_API_KEY`. Set `stt.groq.language` or `stt.language` to pin a hint; `HERMES_LOCAL_STT_LANGUAGE` is used only when both are empty.
 - `openai` uses the OpenAI speech API and reads `VOICE_TOOLS_OPENAI_KEY`.
+- `gemini` uses Gemini Transcribe 1 (`stt.gemini.model`, default `gemini-transcribe-1`) and reads `GEMINI_API_KEY` or `GOOGLE_API_KEY`. `stt.gemini.mode: smart` drops filler words and applies spoken self-corrections; the default `verbatim` keeps every word. `stt.gemini.language` wins over `stt.language`; blank auto-detects.
 
-Cloud providers (groq, openai, mistral, xai, elevenlabs, deepinfra) get a **pre-upload silence trim** by default when `ffmpeg` is installed: long pauses in a voice note are collapsed client-side before the file uploads, keeping `cloud_trim_keep_ms` of each pause so natural pacing survives. Shorter audio means faster uploads, lower per-audio-minute billing, and fewer silence hallucinations from the remote model. Clips shorter than 12 seconds skip the trim entirely (savings can't matter there, and several providers bill a per-request minimum anyway). The trim is best-effort — if ffmpeg is missing, the trim fails, the clip is mostly silence, or trimming would save less than ~10%, the original file is uploaded untouched. Set `stt.cloud_trim_silence: false` to always upload the original (e.g. when transcribing music or ambient audio through a cloud provider). Command-type and plugin providers never get trimmed audio.
+Cloud providers (groq, openai, mistral, xai, elevenlabs, deepinfra, gemini) get a **pre-upload silence trim** by default when `ffmpeg` is installed: long pauses in a voice note are collapsed client-side before the file uploads, keeping `cloud_trim_keep_ms` of each pause so natural pacing survives. Shorter audio means faster uploads, lower per-audio-minute billing, and fewer silence hallucinations from the remote model. Clips shorter than 12 seconds skip the trim entirely (savings can't matter there, and several providers bill a per-request minimum anyway). The trim is best-effort — if ffmpeg is missing, the trim fails, the clip is mostly silence, or trimming would save less than ~10%, the original file is uploaded untouched. Set `stt.cloud_trim_silence: false` to always upload the original (e.g. when transcribing music or ambient audio through a cloud provider). Command-type and plugin providers never get trimmed audio.
 
-Recordings over the provider's per-request upload limit (25 MB for OpenAI/Groq/DeepInfra, 500 MB for Mistral and xAI, about 5 GB for ElevenLabs, plus per-model length limits for OpenAI's `gpt-4o-transcribe` family and `whisper-1`) are re-encoded to compact AAC and, if still too large, split at pauses and transcribed piece by piece. See [[Voice Mode#Long recordings and upload limits]].
+Recordings over the provider's per-request upload limit (25 MB for OpenAI/Groq/DeepInfra, 500 MB for Mistral and xAI, 70 MB for Gemini (inline audio), about 5 GB for ElevenLabs, plus per-model length limits for OpenAI's `gpt-4o-transcribe` family and `whisper-1`) are re-encoded to compact AAC and, if still too large, split at pauses and transcribed piece by piece. See [[Voice Mode#Long recordings and upload limits]].
 
-An explicitly selected `stt.provider` is honored strictly — if it's unavailable, transcription errors with guidance to run `hermes tools` rather than switching providers. Only when no provider has ever been selected does Hermes auto-detect in this order: `local` → `groq` → `openai`.
+An explicitly selected `stt.provider` is honored strictly — if it's unavailable, transcription errors with guidance to run `hermes tools` rather than switching providers. When no provider has ever been selected, Hermes uses the Nous Subscription route if this profile is signed in to a Nous Portal plan that includes speech-to-text, and Local Whisper otherwise (installed on first use). A cloud API key alone (Groq, OpenAI, Mistral, xAI, ElevenLabs, DeepInfra, Gemini) never selects that paid provider: set `stt.provider` to use it.
 
 Groq and OpenAI model overrides are environment-driven:
 
@@ -2790,7 +2790,7 @@ stt:
   prompt: "Hermes, Teknium, Nous Research, kanban, Ollama"
 ```
 
-**Composition.** The config value is the base. Plugins that register the [[Event Hooks|`pre_transcription`]] hook mutate on top of it, last-writer-wins per field. Multiple plugins' hints compose deterministically: plugin discovery loads plugins in sorted order by plugin id, and each plugin's callbacks run in its own registration order, so the same set of plugins always produces the same final prompt. A hook returning an empty string for `prompt` clears the config prompt for that request. Hooks may also override `language` and `model`; `file_path` is read-only and any attempt to change it is logged and dropped. With no hook registered and no `stt.prompt` set, the outgoing request is identical to previous releases.
+**Composition.** The config value is the base. Plugins that register the [[Event Hooks#`pre_transcription`]] hook mutate on top of it, last-writer-wins per field. Multiple plugins' hints compose deterministically: plugin discovery loads plugins in sorted order by plugin id, and each plugin's callbacks run in its own registration order, so the same set of plugins always produces the same final prompt. A hook returning an empty string for `prompt` clears the config prompt for that request. Hooks may also override `language` and `model`; `file_path` is read-only and any attempt to change it is logged and dropped. With no hook registered and no `stt.prompt` set, the outgoing request is identical to previous releases.
 
 **Provider support.**
 
@@ -2803,6 +2803,7 @@ stt:
 | `deepinfra` | `prompt` | OpenAI-compatible path, forwarded unchanged |
 | `xai` | not supported | Logged at DEBUG, the request proceeds without the prompt |
 | `elevenlabs` | not supported | Logged at DEBUG, the request proceeds without the prompt |
+| `gemini` | not supported | Logged at DEBUG, the request proceeds without the prompt |
 | `local_command` | not supported | Logged at DEBUG, the request proceeds without the prompt |
 | `stt.providers.<name>` with `type: command` | not supported | Logged at DEBUG, the request proceeds without the prompt |
 | Plugin-registered providers | `prompt` in the `transcribe(**extra)` kwargs | Only sent when a prompt is set, so providers that predate this key see unchanged calls |
@@ -2817,16 +2818,21 @@ stt:
 ```yaml
 voice:
   record_key: "ctrl+b"         # Push-to-talk key inside the CLI
-  max_recording_seconds: 120    # Hard stop for long recordings
+  max_recording_seconds: 120    # Hard stop for long recordings (CLI, TUI, Desktop); 0 = no limit
   auto_tts: false               # Enable automatic spoken replies in gateway chats
   auto_tts_mode: "all"          # "all" (legacy default) | "voice_only"
+  concise_responses: true       # Brief, speakable replies on turns whose reply is heard
+  instructions: ""              # Your own words for every voice conversation (spoken turns + GPT-Live)
   beep_enabled: true            # Play record start/stop beeps in CLI voice mode
   beep_volume: 0.3              # Beep amplitude (0.0-1.0); raise it on quiet systems / headphones
   silence_threshold: 200        # RMS threshold for speech detection
   silence_duration: 3.0         # Seconds of silence before auto-stop
+  streaming_stt: "auto"         # Desktop Voice Chat live STT: auto | on (also dictation) | off
+  endpoint_ms: 600              # Desktop Voice Chat end-of-turn hold for a finished-sounding turn
+  endpoint_max_ms: 1400         # ...and for one that trails off
 ```
 
-Use `/voice on` in the CLI to enable microphone mode, `record_key` to start/stop recording, and `/voice tts` to toggle spoken replies. See [[Voice Mode]] for end-to-end setup and platform-specific behavior.
+Use `/voice on` in the CLI to enable microphone mode, `record_key` to start/stop recording, and `/voice tts` to toggle spoken replies. Set `concise_responses: false` when dictation should behave like typed input, without the short spoken-reply guidance Hermes adds on turns whose reply is heard (CLI/TUI/Desktop voice, messaging chats in `/voice` mode). `voice.instructions` holds your own words for every voice conversation (spoken turns and the GPT-Live persona). This does not change transcription language, TTS, tools, or persisted conversation history. See [[Voice Mode]] for end-to-end setup and platform-specific behavior.
 
 For gateway chats with no explicit per-chat `/voice` mode, `voice.auto_tts_mode`
 controls which replies receive audio when `voice.auto_tts` is enabled. The
@@ -2918,7 +2924,7 @@ group_sessions_per_user: true  # true = per-user isolation in groups/channels, f
 - Direct messages are unaffected. Hermes still keys DMs by chat/DM ID as usual.
 - Threads stay isolated from their parent channel either way; with `true`, each participant also gets their own session inside the thread.
 
-For the behavior details and examples, see [[Sessions]] and the [[Discord|Discord guide]].
+For the behavior details and examples, see [[Sessions]] and the [[Discord Setup|Discord guide]].
 
 ## Native Hosted-Room Discussion Limits
 
@@ -3141,7 +3147,7 @@ toolset with `hermes tools` (or `hermes tools disable browser [--platform NAME]`
 - `auto_dismiss` — capture, dismiss immediately.
 - `auto_accept` — capture, accept immediately. Useful for pages with aggressive `beforeunload` prompts.
 
-See the [[Browser Automation|browser feature page]] for the full dialog workflow.
+See the [[Browser Automation#`browser_dialog`|browser feature page]] for the full dialog workflow.
 
 **Removed keys (migrated automatically).** `browser.backend` is gone — `browser_exec` is the
 only browser path. An old `backend: off` (quoted or not) is removed with a one-time notice to
@@ -3473,6 +3479,17 @@ webapp:
 - `public_url` — the external `http://` or `https://` address a reverse proxy or tunnel serves (forwarding to `host:port`). Setting it engages the Webapp sign-in gate even on a loopback `host`, adds that hostname to the allowed `Host`/`Origin` list, and sets the OAuth callback base URL (`<public_url>/auth/callback`). Credentials, query strings, and fragments are rejected. `dashboard.public_url` applies only to the deprecated `hermes dashboard` and is ignored here, while `dashboard.trusted_proxies` *does* apply so the Webapp trusts `X-Forwarded-*` headers from proxies outside loopback ([[Hermes Docker Setup|Docker → Behind a tunnel or reverse proxy]]).
 
 Sign-in turns on whenever `host` is non-loopback or `public_url` is set. Behind the gate, `hermes webapp` opens the Webapp's address directly (one-use launch links are only for unauthenticated loopback binds). Local native clients (CLI, TUI, and Desktop app) connect over the gateway's local socket and do not go through browser sign-in.
+
+### Native clients' listener port
+
+With the Webapp off (or when its listener cannot start), the gateway serves the CLI, TUI and Desktop on a private listener on `127.0.0.1` with an ephemeral port. To reach it through an SSH `PermitOpen` rule or an OS sandbox that allows only known loopback ports (macOS `sandbox-exec`, a network namespace with a port allowlist), pin that port:
+
+```yaml
+gateway:
+  api_port: 8098     # absent, null, 0, "0" or "" = ephemeral (default); 1-65535 pins the private listener
+```
+
+The pinned port has to be free: a port another process holds fails the start, like any other bind. Use a port other than `webapp.port`, which is unaffected. A value that is not a port (non-numeric text, an unexpanded `${VAR}`, `false`, a fraction, a number outside 1-65535) stops the gateway's start with an error naming `gateway.api_port` (exit status 78, which the generated service units do not restart). The value is checked before `--replace` stops a running gateway. Restart the gateway after changing it.
 
 These settings are always read from the config of the gateway serving the agent: the default agent's `config.yaml` for multiplexed agents, or a standalone agent's own `config.yaml`.
 

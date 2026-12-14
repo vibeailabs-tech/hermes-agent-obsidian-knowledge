@@ -8,9 +8,8 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/reference/optional-skills-catalog"
 aliases:
   - "optional-skills-catalog"
-description: "Table of ~60 additional installable skills"
+description: "Official optional skills shipped with hermes-agent — install via hermes skills install official/<category>/<skill>"
 ---
-
 # Optional Skills Catalog
 
 Optional skills ship with hermes-agent under `optional-skills/` but are **not active by default**. Install them explicitly:
@@ -211,6 +210,7 @@ hermes skills uninstall <skill-name>
 | [**box**](https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-box) | Box manages cloud files, sharing, search, and metadata. |
 | [**canvas**](https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-canvas) | Fetch Canvas LMS courses and assignments via API token. |
 | [**decision-questionnaire**](https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire) | Turn an unanswerable decision into a questionnaire doc. |
+| [**google-workspace**](https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-google-workspace) | Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python. |
 | [**here-now**](https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-here-now) | Publish sites to &#123;slug&#125;.here.now and store files in Drives. |
 | [**live-dashboard**](https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-live-dashboard) | Build self-updating dashboards from live sources. |
 | [**memento-flashcards**](https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards) | Spaced-repetition flashcards: create, review, quiz, export. |

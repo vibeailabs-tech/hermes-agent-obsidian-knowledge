@@ -8,7 +8,6 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/sessions"
 description: "Session persistence, resume, search, management, and per-platform session tracking"
 ---
-
 # Sessions
 
 Hermes Agent automatically saves every conversation as a session. Sessions enable conversation resume, cross-session search, and full conversation history management.
@@ -104,7 +103,7 @@ into chat.
 > VACUUMs the database without touching any session data. With the gateway running, `prune`
 > asks the gateway to delete the sessions it selected. `optimize`, and `prune` with no gateway
 > running, refuse while another Hermes process (Desktop, dashboard, cron) holds `state.db`. Stop
-> it first, or pass `--force`; see [[Session Storage Recovery|Session storage recovery]].
+> it first, or pass `--force`; see [[Session storage recovery]].
 > Compression reduces the active context; it is not a privacy delete.
 > Pass a name to `/new` (e.g. `/new payments-refactor`) to set the new session's
 > initial title up front — useful for finding it later with `/resume <name>` or
@@ -240,7 +239,7 @@ hermes sessions list --workspace ~/code/hermes-agent
 
 When you resume a session, Hermes displays a compact recap of the previous conversation in a styled panel before the input prompt:
 
-<img className="docs-terminal-figure" src="/docs/img/docs/session-recap.svg" alt="Stylized preview of the Previous Conversation recap panel shown when resuming a Hermes session." />
+![Stylized preview of the Previous Conversation recap panel shown when resuming a Hermes session.](https://hermesagent.com/docs/img/docs/session-recap.svg)
 <p className="docs-figure-caption">Resume mode shows a compact recap panel with recent user and assistant turns before returning you to the live prompt.</p>
 
 The recap:

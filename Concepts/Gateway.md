@@ -15,6 +15,6 @@ Process giữ kết nối ra các kênh chat và đẩy việc cho agent. Đóng
 
 Tổng quan kênh: [[Messaging Gateway]]. Bản đồ từng kênh nằm ở [[Kênh nhắn tin]].
 
-Bên trong: boot, quyền người dùng, routing phiên: [[Gateway Internals]]. Vòng đời phiên: [[Gateway Session Lifecycle]]. Một gateway cho mọi agent: [[Multiplexing Gateway Internals]] và [[Running Many Gateways at Once]].
+Bên trong: boot, quyền người dùng, routing phiên: [[Gateway Internals]]. Vòng đời phiên: [[Session Lifecycle]]. Một gateway cho mọi agent: [[Multiplexing Gateway]] và [[Running Many Gateways at Once]].
 
-Relay khi connector giữ credential của nền tảng: [[Hermes Relay]].
+Relay khi connector giữ credential của nền tảng: [[Hermes Relay (Connector)]].

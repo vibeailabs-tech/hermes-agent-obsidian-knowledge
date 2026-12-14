@@ -14,8 +14,8 @@ Mục trong docs gốc: Guides & Tutorials.
 
 - [[Tips & Best Practices]] — Practical advice to get the most out of Hermes Agent — prompt tips, CLI shortcuts, context files, memory, cost optimization, and security
 - [[Run Local LLMs on Mac|Local LLMs on Mac]] — Set up a local OpenAI-compatible LLM server on macOS with llama.cpp or MLX, including model selection, memory optimization, and real benchmarks on Apple Silicon
-- [[Tutorial - Daily Briefing Bot|Daily Briefing Bot]] — Build an automated daily briefing bot that researches topics, summarizes findings, and delivers them to Telegram or Discord every morning
-- [[Tutorial - Team Telegram Assistant|Team Telegram Assistant]] — Step-by-step guide to setting up a Telegram bot that your whole team can use for code help, research, system admin, and more
+- [[Tutorial - Build a Daily Briefing Bot|Daily Briefing Bot]] — Build an automated daily briefing bot that researches topics, summarizes findings, and delivers them to Telegram or Discord every morning
+- [[Set Up a Team Telegram Assistant|Team Telegram Assistant]] — Step-by-step guide to setting up a Telegram bot that your whole team can use for code help, research, system admin, and more
 - [[Using Hermes as a Python Library|Use Hermes as a Python Library]] — Embed AIAgent in your own Python scripts, web apps, or automation pipelines — no CLI required
 - [[Use MCP with Hermes]] — A practical guide to connecting MCP servers to Hermes Agent, filtering their tools, and using them safely in real workflows
 - [[Use Voice Mode with Hermes]] — A practical guide to setting up and using Hermes voice mode across CLI, Telegram, Discord, and Discord voice channels
@@ -23,12 +23,12 @@ Mục trong docs gốc: Guides & Tutorials.
 - [[Automate Anything with Cron|Automate with Cron]] — Real-world automation patterns using Hermes cron — monitoring, reports, pipelines, and multi-skill workflows
 - [[Working with Skills|Work with Skills]] — Find, install, use, and create skills — on-demand knowledge that teaches Hermes new workflows
 - [[Delegation & Parallel Work|Delegation Patterns]] — When and how to use subagent delegation — patterns for parallel research, code review, and multi-file work
-- [[Tutorial - GitHub PR Review Agent|GitHub PR Review Agent]] — Build an automated AI code reviewer that monitors your repos, reviews pull requests, and delivers feedback — hands-free
+- [[Tutorial - Build a GitHub PR Review Agent|GitHub PR Review Agent]] — Build an automated AI code reviewer that monitors your repos, reviews pull requests, and delivers feedback — hands-free
 - [[Give Your Agent Its Own Email Address]] — Set up a dedicated mailbox your agent can read and send from using the bundled Himalaya skill, with a cron polling pattern and safety notes
 - [[Automation Blueprints]] — Ready-to-use automation blueprints — scheduled tasks, GitHub event triggers, API webhooks, and multi-skill workflows
 - [[AWS Bedrock]] — Use Hermes Agent with Amazon Bedrock — native Converse API, Anthropic SDK routing, OpenAI models via Bedrock Mantle, IAM authentication, Guardrails, and cross-region inference
 - [[Microsoft Foundry]] — Use Hermes Agent with Microsoft Foundry — OpenAI-style and Anthropic-style endpoints, auto-detection of transport and deployed models
-- [[Script-Only Cron Jobs (No LLM)]] — Classic watchdog cron jobs that skip the LLM entirely — a script runs on schedule and its stdout gets delivered to your messaging platform. Memory alerts, disk alerts, CI pings, periodic health checks.
+- [[Script-Only Cron Jobs]] — Classic watchdog cron jobs that skip the LLM entirely — a script runs on schedule and its stdout gets delivered to your messaging platform. Memory alerts, disk alerts, CI pings, periodic health checks.
 - [[Cron Troubleshooting]] — Diagnose and fix common Hermes cron issues — jobs not firing, delivery failures, skill loading errors, and performance problems
 - [[Desktop Native Sign-In (RFC 8252)]] — How the Hermes Desktop app signs in to a gated machine using your system browser and PKCE, and how Hermes Cloud accounts and machines are signed in
 - [[Hermes Agent with Gemini]] — Run Gemini models from Google in Hermes Agent using your Google AI Ultra plan or a Gemini API key — setup, models, thinking levels, monthly allowance, remote SSH sign-in, and data terms

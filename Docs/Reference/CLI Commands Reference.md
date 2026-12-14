@@ -10,11 +10,10 @@ aliases:
   - "cli-commands"
 description: "Authoritative reference for Hermes terminal commands and command families"
 ---
-
 # CLI Commands Reference
 
 Python dependency commands on this page use a
-[[Package Management#Developer workflow|PM-prepared source checkout]].
+[[Package management#Developer workflow|PM-prepared source checkout]].
 After a dependency change, reactivate the checkout and restart Hermes.
 
 This page covers the **terminal commands** you run from your shell.
@@ -71,7 +70,7 @@ The install also ships `hermes-agent`, a minimal runner that sends one query and
 | `hermes peer` | Register peer Hermes gateways on other machines and DM their agents' canonical Bot Chats (`hermes peer dm <peer>[/<agent>] "…"`). The transport behind cross-machine agent-to-agent messaging. |
 | `hermes secrets` | Manage external secret sources (currently Bitwarden Secrets Manager) for pulling API keys at process startup instead of from `~/.hermes/.env`. |
 | `hermes migrate` | Move over from another agent (`migrate grok-bot`, `migrate claude-code`, ... or bare to detect), or rewrite `config.yaml` for retired models and deprecated settings (`migrate xai`). |
-| `hermes codex-runtime` | Noninteractive counterpart of `/model --runtime`: `migrate [--dry-run] [--json]` regenerates the Hermes-managed block in `~/.codex/config.toml` for the selected agent. See [[Codex App-Server Runtime (optional)#Running the migration from a script|Codex app-server runtime]]. |
+| `hermes codex-runtime` | Noninteractive counterpart of `/model --runtime`: `migrate [--dry-run] [--json]` regenerates the Hermes-managed block in `~/.codex/config.toml` for the selected agent. See [[Codex App-Server Runtime#Running the migration from a script|Codex app-server runtime]]. |
 | `hermes status` | Show agent, auth, and platform status. |
 | `hermes usage` | Show the configured account's rate-limit windows (the `/usage` block) without a session; `--json` for scripts. |
 | `hermes cron` | Inspect and tick the cron scheduler. |
@@ -107,7 +106,7 @@ The install also ships `hermes-agent`, a minimal runner that sends one query and
 | `hermes portal` | Nous Portal status, subscription link, and Tool Gateway routing. See [[Nous Tool Gateway|Tool Gateway]]. |
 | `hermes tools` | Configure enabled tools per platform. |
 | `hermes computer-use` | Install or check the Computer Use (cua-driver) backend (macOS/Windows/Linux). |
-| `hermes pets` | Browse, install, and select [[Pets (Petdex Mascots)|petdex]] animated pets shown across the CLI, TUI, and desktop app. Subcommands: `list`, `install`, `select`, `show`, `off`, `scale`, `remove`, `doctor`. |
+| `hermes pets` | Browse, install, and select [[Pets|petdex]] animated pets shown across the CLI, TUI, and desktop app. Subcommands: `list`, `install`, `select`, `show`, `off`, `scale`, `remove`, `doctor`. |
 | `hermes clipboard image` | Write this machine's clipboard image to a file (`--json` for scripts). Device-local: no gateway, no session store. |
 | `hermes sessions` | Browse, export, prune, rename, and delete sessions. |
 | `hermes insights` | Show token/cost/activity analytics. |
@@ -336,7 +335,7 @@ Subcommands:
 | `setup` | Interactive messaging-platform setup. |
 | `migrate` | Fold per-agent standalone gateways onto the one host gateway (`--multiplex`, the only mode — `hermes update` runs it automatically unless a real boundary blocks it). Re-running it converges a half-migrated host; a manifest on disk is the resume record, never a rollback (there is no `--standalone`). Runs a preflight (duplicate bot tokens, secondary port-binders without a `/p/<profile>/` ingress) and changes nothing when blocked. Flags: `--dry-run`, `-y`/`--yes`. `--backends [--json]` instead reports serve/dashboard background services and their ownership, changing no service, unit, plist or ledger (normal startup bookkeeping still runs; see [[Hermes Web Dashboard#Reporting dashboard background services]]). `--backends --apply --dry-run [--json]` prints the plan for moving this home's old dashboard/serve backend onto the gateway's Webapp on the same address, and every blocker, changing nothing (options `--address HOST:PORT`, `--keep-webapp-address`, `--force-interrupt`; see [[Hermes Web Dashboard#Planning a move to the gateway (dry run)|Planning a move to the gateway]]). `--backends --apply [--yes]` moves it (asking on a terminal without `--yes`), `--backends --restore [--detach]` undoes a finished move and `--backends --status [--json]` reports the last run (more options: `--detach`, `--expect TOKEN`; exit codes 4/5 for a rolled-back / incomplete run, 7 for a `--detach` run that did not confirm, 8 when `--expect` no longer matches; see [[Hermes Web Dashboard#Moving a dashboard backend to the gateway]]). See [[Running Many Gateways at Once|Migrating from per-agent gateways]]. |
 | `migrate-legacy` | Remove legacy `hermes.service` units left over from pre-rename installs. Agent units (`hermes-gateway-<profile>.service`) and unrelated services are never touched. Flags: `--dry-run`, `-y`/`--yes`. |
-| `enroll` | Experimental: enroll this gateway with a relay connector and save relay credentials for connector-backed platforms. See [[Hermes Relay]]. |
+| `enroll` | Experimental: enroll this gateway with a relay connector and save relay credentials for connector-backed platforms. See [[Hermes Relay (Connector)|Hermes Relay]]. |
 
 Options:
 
@@ -424,7 +423,7 @@ Subcommands:
 | `restart` | Tear down running clients so the next edit re-spawns. |
 | `which <id>` | Print the resolved binary path for one server. |
 
-See [[LSP — Semantic Diagnostics]] for
+See [[Language Server Protocol (LSP)|LSP — Semantic Diagnostics]] for
 the full guide, supported languages, and configuration knobs.
 
 ## `hermes setup`
@@ -676,7 +675,7 @@ Runs the `~/.codex/config.toml` migration that `/model --runtime codex_app_serve
 hermes proxy <subcommand>
 ```
 
-Run a local OpenAI-compatible HTTP server that forwards requests to an OAuth-authenticated upstream provider (e.g. Nous Portal, xAI). External apps can point at the proxy with any bearer token; the proxy attaches your real OAuth credentials on the way out. See [[Subscription Proxy]] for the full guide.
+Run a local OpenAI-compatible HTTP server that forwards requests to an OAuth-authenticated upstream provider (e.g. Nous Portal, xAI). External apps point at the proxy with the token in `~/.hermes/proxy_token` (`hermes proxy start` also shows it on a terminal); the proxy attaches your real OAuth credentials on the way out. See [[Subscription Proxy]] for the full guide.
 
 | Subcommand | Description |
 |------------|-------------|
@@ -842,7 +841,7 @@ Multi-agent, multi-project collaboration board. Each install can host many board
 |------|---------|
 | `--board <slug>` | Operate on a specific board. Defaults to the current board (set via `hermes kanban boards switch`, the `HERMES_KANBAN_BOARD` env var, or `default`). |
 
-**This is the human / scripting surface.** Agent workers spawned by the dispatcher drive the board through a dedicated `kanban_*` [[Kanban (Multi-Agent Board)#How workers interact with the board|toolset]] (`kanban_show`, `kanban_complete`, `kanban_request_review`, `kanban_request_changes`, `kanban_block`, `kanban_create`, `kanban_link`, `kanban_comment`, `kanban_heartbeat`; orchestrator agents also get `kanban_list` and `kanban_unblock`) instead of shelling to `hermes kanban`. Workers have `HERMES_KANBAN_BOARD` pinned in their env so they physically cannot see other boards.
+**This is the human / scripting surface.** Agent workers spawned by the dispatcher drive the board through a dedicated `kanban_*` [[Kanban — Multi-Agent Collaboration#How workers interact with the board|toolset]] (`kanban_show`, `kanban_complete`, `kanban_request_review`, `kanban_request_changes`, `kanban_block`, `kanban_create`, `kanban_link`, `kanban_comment`, `kanban_heartbeat`; orchestrator agents also get `kanban_list` and `kanban_unblock`) instead of shelling to `hermes kanban`. Workers have `HERMES_KANBAN_BOARD` pinned in their env so they physically cannot see other boards.
 
 | Action | Purpose |
 |--------|---------|
@@ -873,7 +872,7 @@ Multi-agent, multi-project collaboration board. Each install can host many board
 | `dispatch` | One dispatcher pass on the active board. Flags: `--dry-run`, `--max N`, `--failure-limit N`, `--json`. |
 | `context <id>` | Print the full context a worker would see (title + body + parent results + comments). |
 | `specify <id>` / `specify --all` | Flesh out a triage-column task into a concrete spec (title + body with goal, approach, acceptance criteria) via the auxiliary LLM, then promote it to `todo`. Flags: `--tenant` (scope `--all` to one tenant), `--author`, `--json`. Configure the model under `auxiliary.triage_specifier` in `config.yaml`. |
-| `decompose <id>` / `decompose --all` | Fan a triage-column task out into a graph of child tasks routed to specialist agents by description. Falls back to specify-style single-task promotion when the LLM decides the task doesn't benefit from fan-out. Same flags as `specify`. Configure the decomposer model under `auxiliary.kanban_decomposer` in `config.yaml`; `kanban.orchestrator_profile` only controls who owns the root/orchestration task after fan-out. Also runs automatically every dispatcher tick when `kanban.auto_decompose: true` (the default). See [[Kanban (Multi-Agent Board)#Auto vs Manual orchestration]]. |
+| `decompose <id>` / `decompose --all` | Fan a triage-column task out into a graph of child tasks routed to specialist agents by description. Falls back to specify-style single-task promotion when the LLM decides the task doesn't benefit from fan-out. Same flags as `specify`. Configure the decomposer model under `auxiliary.kanban_decomposer` in `config.yaml`; `kanban.orchestrator_profile` only controls who owns the root/orchestration task after fan-out. Also runs automatically every dispatcher tick when `kanban.auto_decompose: true` (the default). See [[Kanban — Multi-Agent Collaboration#Auto vs Manual orchestration]]. |
 | `gc` | Remove scratch workspaces for archived tasks. |
 
 Examples:
@@ -896,7 +895,7 @@ Board resolution order (highest precedence first): `--board <slug>` flag → `HE
 
 All actions are also available as a slash command in the gateway (`/kanban …`), with the same argument surface — including `boards` subcommands and the `--board` flag.
 
-For the full design — comparison with Cline Kanban / Paperclip / NanoClaw / Gemini Enterprise, eight collaboration patterns, four user stories, concurrency correctness proof — see the [[Kanban (Multi-Agent Board)|Kanban user guide]].
+For the full design — comparison with Cline Kanban / Paperclip / NanoClaw / Gemini Enterprise, eight collaboration patterns, four user stories, concurrency correctness proof — see the [[Kanban — Multi-Agent Collaboration|Kanban user guide]].
 
 ## `hermes egress`
 
@@ -1132,9 +1131,9 @@ Upload a debug summary to a public paste service and get a shareable URL, or (wi
 | `--no-redact` | Disable secret redaction of the logs sent with `--nous` or printed with `--local`. It has no effect on the public paste, which never carries log text. |
 | `--yes` | Skip the confirmation prompt (required when stdin is not a TTY). |
 
-**Public paste (default).** The upload is an allowlisted summary, never log lines or message text: Hermes, Python and OS versions; install kind; names of connected platforms and configured built-in toolsets; which `config.yaml` keys are set (key names only, no values; user-named entries such as providers or MCP servers are counted, not named); and counts of warnings/errors by logger, exception class and HTTP status from the recent log tails. The same summary is what the gateway `/debug upload` command and the dashboard **Share debug report** button upload. Public uploads go to paste.rs, falling back to dpaste.com.
+**Public paste (default).** The upload is an allowlisted summary, never log lines or message text: Hermes, Python and OS versions; install kind; names of connected platforms and configured built-in toolsets; which `config.yaml` keys are set (key names only, no values; user-named entries such as providers or MCP servers are counted, not named); and counts of warnings/errors by logger, exception class and HTTP status from the recent log tails. The same summary is what the gateway `/debug upload` command uploads. Public uploads go to paste.rs, falling back to dpaste.com.
 
-**Private bundle (`--nous`).** The full debug report, the system dump and the agent, gateway, GUI/dashboard and desktop logs (512 KB per file), plus the update and Desktop update hand-off logs when present, go to private Nous diagnostics storage. Secrets are redacted unless `--no-redact` is set; other personal data in the logs (names, IDs, message text) is not. The returned viewer link is only for the Nous team and auto-deletes after 14 days. `--local` prints the same bundle without uploading anything.
+**Private bundle (`--nous`).** The full debug report, the system dump and the agent, gateway, GUI/dashboard and desktop logs (512 KB per file), plus the update and Desktop update hand-off logs when present, go to private Nous diagnostics storage. Secrets are redacted unless `--no-redact` is set; other personal data in the logs (names, IDs, message text) is not. The returned viewer link is only for the Nous team and auto-deletes after 14 days. The **Debug share** button on the Desktop and dashboard System pages sends this same bundle (always redacted) for the profile you are viewing. `--local` prints the same bundle without uploading anything.
 
 ### Examples
 
@@ -1231,6 +1230,8 @@ hermes import <zipfile> [options]
 ```
 
 Restore a previously created Hermes backup into your Hermes home directory. All files in the archive overwrite existing files in your Hermes home; `--force` only skips the confirmation prompt that fires when the target already has a Hermes installation.
+
+A memory provider's files the backup carries from outside the Hermes home (the paths its `backup_paths()` names, such as `~/.honcho`) are restored only under paths that a memory provider installed on this machine declares (a declared path outside your home directory, or the home directory itself, never counts). Any other such file is left alone, listed under the import's warnings, and the import ends incomplete. On a new machine the first import installs the memory provider plugins the backup holds without running them. When it also left such files out, it names the plugin folders it added, leaves the gateway service stopped, and ends incomplete (exit status 1) saying that running the same import again may restore them, with the command to run (`hermes -p <profile> import --force -- <zipfile>`; under a custom `HERMES_HOME` root or on Windows, the instruction and the archive path). That second run loads the plugins as any start does, restores the files they declare and starts the gateway; files they do not declare stay listed under its warnings.
 
 | Option | Description |
 |--------|-------------|
@@ -1538,8 +1539,8 @@ hermes skills install https://example.com/SKILL.md --name my-skill        # Over
 hermes skills check
 hermes skills update
 hermes skills config
-hermes skills reset google-workspace
-hermes skills reset google-workspace --restore --yes
+hermes skills reset himalaya
+hermes skills reset himalaya --restore --yes
 hermes skills opt-out                  # stop future bundled-skill seeding (nothing deleted)
 hermes skills opt-out --remove --yes   # also delete UNMODIFIED bundled skills
 hermes skills opt-in --sync            # undo: remove marker and re-seed now
@@ -1902,7 +1903,7 @@ hermes pets <list|install|select|show|off|scale|remove|doctor>
 | `remove` | Delete an installed pet. |
 | `doctor` | Check pet setup + terminal graphics support. |
 
-You can also generate a brand-new pet from a text description with the `/pet hatch` slash command. See [[Pets (Petdex Mascots)|Pets]].
+You can also generate a brand-new pet from a text description with the `/pet hatch` slash command. See [[Pets]].
 
 ## `hermes sessions`
 
@@ -2280,10 +2281,10 @@ hermes pm install chromium
 For source development, run the setup script once, then activate the installed
 environment with `source ./activate` or PowerShell `. .\activate.ps1`.
 Use `deactivate` to restore the previous shell environment. See the
-[[Package Management#Developer workflow|developer workflow]] for preparation,
+[[Package management#Developer workflow|developer workflow]] for preparation,
 daily commands, dependency refresh, and test environments.
 
-See [[Package Management|Package management]] for every subcommand,
+See [[Package management]] for every subcommand,
 source-versus-bundle behavior, lazy-install policy, and maintainer commands.
 
 ## `hermes update`

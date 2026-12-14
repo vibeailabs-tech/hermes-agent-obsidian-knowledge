@@ -81,7 +81,7 @@ if __name__ == "__main__":
 ```
 
 Run it from your source checkout after selecting an isolated development home
-with the [[Package Management#Developer workflow|PM developer workflow]]:
+with the [[Package management#Developer workflow|PM developer workflow]]:
 
 ```bash
 source ./activate

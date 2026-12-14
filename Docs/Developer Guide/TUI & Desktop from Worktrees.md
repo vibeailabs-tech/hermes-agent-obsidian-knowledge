@@ -39,7 +39,7 @@ Two env vars name the canonical checkout:
 | `HERMES_MAIN_CHECKOUT` | The deps checkout — where `node_modules` really lives, and whose `.venv/bin/python` runs the backend. |
 | `HERMES_GUI_DEPS_CHECKOUT` | Where the desktop deps (`apps/desktop/node_modules`) live. Defaults to `HERMES_MAIN_CHECKOUT`; override only if you keep desktop deps elsewhere. |
 
-Neither is read by Hermes itself — they're private to these helpers. The variables Hermes *does* read are covered in [[Environment Variables]].
+Neither is read by Hermes itself — they're private to these helpers. The variables Hermes *does* read are covered in [[Environment Variables Reference]].
 
 ## `htui` — TUI from the worktree
 
@@ -169,4 +169,4 @@ _hermes_link_deps() {
 - [[TUI]] — `hermes --tui --dev` and the `HERMES_TUI_DIR` prebuild path
 - [[Hermes Desktop|Desktop App]] — building from source and the backend resolution ladder
 - [`apps/desktop/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/README.md) — dev server, sandbox script, and packaging
-- [[Environment Variables]] — every `HERMES_*` variable Hermes reads
+- [[Environment Variables Reference]] — every `HERMES_*` variable Hermes reads

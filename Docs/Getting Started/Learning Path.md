@@ -46,7 +46,7 @@ Use Hermes Agent as an interactive terminal assistant for writing, reviewing, an
 1. [[Installation]]
 2. [[Hermes Agent Quickstart|Quickstart]]
 3. [[CLI Interface|CLI Usage]]
-4. [[Code Execution]]
+4. [[Code Execution (Programmatic Tool Calling)]]
 5. [[Context Files]]
 6. [[Tips & Best Practices|Tips & Tricks]]
 
@@ -60,15 +60,15 @@ Deploy Hermes Agent as a bot on your favorite messaging platform.
 1. [[Installation]]
 2. [[Hermes Agent Configuration|Configuration]]
 3. [[Messaging Gateway|Messaging Overview]]
-4. [[Telegram|Telegram Setup]]
-5. [[Discord|Discord Setup]]
+4. [[Telegram Setup|Telegram Setup]]
+5. [[Discord Setup|Discord Setup]]
 6. [[Voice Mode]]
 7. [[Use Voice Mode with Hermes]]
 8. [[Security]]
 
 For full project examples, see:
-- [[Tutorial - Daily Briefing Bot|Daily Briefing Bot]]
-- [[Tutorial - Team Telegram Assistant|Team Telegram Assistant]]
+- [[Tutorial - Build a Daily Briefing Bot|Daily Briefing Bot]]
+- [[Set Up a Team Telegram Assistant|Team Telegram Assistant]]
 
 ### "I want to automate tasks"
 
@@ -148,7 +148,7 @@ Not sure what's available? Here's a quick directory of major features:
 | **MCP** | Connect to external tool servers via Model Context Protocol | [[MCP (Model Context Protocol)|MCP]] |
 | **Cron** | Schedule recurring agent tasks | [[Scheduled Tasks (Cron)|Cron]] |
 | **Delegation** | Spawn sub-agents for parallel work | [[Subagent Delegation|Delegation]] |
-| **Code Execution** | Run Python scripts that call Hermes tools programmatically | [[Code Execution]] |
+| **Code Execution** | Run Python scripts that call Hermes tools programmatically | [[Code Execution (Programmatic Tool Calling)]] |
 | **Browser** | Web browsing and scraping | [[Browser Automation|Browser]] |
 | **Hooks** | Event-driven callbacks and middleware | [[Event Hooks|Hooks]] |
 | **Batch Processing** | Process multiple inputs in bulk | [[Batch Processing]] |

@@ -14,7 +14,7 @@ description: "Use Hermes Agent with Amazon Bedrock — native Converse API, Anth
 # AWS Bedrock
 
 Python dependency commands on this page use a
-[[Package Management#Developer workflow|PM-prepared source checkout]].
+[[Package management#Developer workflow|PM-prepared source checkout]].
 After a dependency change, reactivate the checkout and restart Hermes.
 
 Hermes Agent supports Amazon Bedrock as a native provider. This gives you full access to the Bedrock ecosystem: IAM authentication, Guardrails, cross-region inference profiles, and all foundation models.

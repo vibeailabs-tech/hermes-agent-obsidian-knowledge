@@ -27,7 +27,7 @@ Mục trong docs gốc: Using Hermes.
 - [[Hermes Desktop]] — The native Hermes desktop app and browser Webapp — chat with streaming tool output, side-by-side previews, a file browser, voice, cron, agents, skills, and settings on macOS, Windows, and Linux.
 - [[Egress proxy]]
 - [[Egress credential-injection proxy (iron-proxy)]]
-- [[Network Egress Isolation (Docker)]] — Segment Docker networks so the agent sandbox can only reach allowlisted hosts
+- [[Network Egress Isolation for Docker Deployments]] — Segment Docker networks so the agent sandbox can only reach allowlisted hosts
 - [[Import from Other Agents]] — One-command import of an OpenClaw (~/.openclaw), Claude Code (~/.claude), OpenAI Codex CLI (~/.codex), Cursor (~/.cursor), Grok Bot or OpenBot setup into Hermes — instructions, rules, allowlists, MCP servers, skills, memories and Grok Bot / OpenBot routines.
 - [[Local Models]] — Run models entirely on your own machine — no account, no API key, nothing leaves your computer.
 - [[Managed Scope]] — Administrator-pinned, user-immutable config and secrets via a system-level managed directory
@@ -39,9 +39,9 @@ Mục trong docs gốc: Using Hermes.
 - [[Bitwarden Secrets Manager]]
 - [[Command Helper Secret Source]]
 - [[1Password]]
-- [[Session Storage Recovery]] — What to do when Hermes says another process holds an old copy of the session database's write-ahead log, and what the files beside state.db are
-- [[Google Workspace — Gmail, Calendar, Drive, Sheets & Docs]] — Send email, manage calendar events, search Drive, read/write Sheets, and access Docs — all through OAuth2-authenticated Google APIs
-- [[Switching to a Source Install]] — Run a separate source checkout without overwriting packaged files or losing track of user data
+- [[Session storage recovery]] — What to do when Hermes says another process holds an old copy of the session database's write-ahead log, and what the files beside state.db are
+- [[Google Workspace Skill]] — Send email, manage calendar events, search Drive, read/write Sheets, and access Docs — all through OAuth2-authenticated Google APIs
+- [[Switching to a source install]] — Run a separate source checkout without overwriting packaged files or losing track of user data
 - [[Which File Does What|Which File Does What?]] — SOUL.md vs USER.md vs MEMORY.md vs AGENTS.md — a one-page map of the agent's files, who writes each one, and when the agent actually sees them
 - [[Windows (Native) Guide]] — Run Hermes Agent natively on Windows 10 / 11 — install, feature matrix, UTF-8 console, Git Bash, gateway as a Scheduled Task, editor handling, PATH, uninstall, and common pitfalls
 - [[Windows (WSL2) Guide]] — Run Hermes Agent on Windows via WSL2 — setup, filesystem access between Windows and Linux, networking, and common pitfalls

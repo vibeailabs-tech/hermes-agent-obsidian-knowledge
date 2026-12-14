@@ -14,7 +14,7 @@ description: "Use Hermes Agent with Microsoft Foundry — OpenAI-style and Anthr
 # Microsoft Foundry
 
 Python dependency commands on this page use a
-[[Package Management#Developer workflow|PM-prepared source checkout]].
+[[Package management#Developer workflow|PM-prepared source checkout]].
 After a dependency change, reactivate the checkout and restart Hermes.
 
 Hermes Agent's `azure-foundry` provider supports Microsoft Foundry (formerly Azure AI Foundry) and Azure OpenAI. A single Foundry resource can host models with two different wire formats:
@@ -360,7 +360,7 @@ Verify the same `Azure AI User` (or `Foundry User`) role is assigned on the Foun
 
 ## Related
 
-- [[Environment Variables|Environment variables]]
+- [[Environment Variables Reference|Environment variables]]
 - [[Hermes Agent Configuration|Configuration]]
 - [[AWS Bedrock]] — the other major cloud provider integration
 - [Microsoft: Configure Entra ID for Foundry](https://learn.microsoft.com/azure/ai-foundry/foundry-models/how-to/configure-entra-id) — upstream documentation for the keyless path

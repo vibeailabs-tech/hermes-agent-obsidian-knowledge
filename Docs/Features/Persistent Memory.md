@@ -328,7 +328,7 @@ The opt-in uses the shared `hooks.output_spill` threshold, preview lengths, and
 directory; `hooks.output_spill.enabled: false` still disables it. Normal plugin
 hooks continue to spill by default, independently of the memory opt-in. Settings
 are captured at provider registration: restart Hermes after changing them.
-See [[Memory Provider Plugins#Oversized prefetch results|oversized prefetch results]]
+See [[Building a Memory Provider Plugin#Oversized prefetch results|oversized prefetch results]]
 for the configuration details.
 
 ## Controlling memory writes (`write_approval`)

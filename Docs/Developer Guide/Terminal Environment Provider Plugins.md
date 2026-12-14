@@ -21,7 +21,7 @@ sandbox vendors integrate as **plugins** instead — a standalone plugin repo
 installed under `~/.hermes/plugins/`, registering a backend the user selects
 exactly like a built-in one via `terminal.backend` in `config.yaml`.
 
-This page mirrors the [[Browser Provider Plugins]]
+This page mirrors the [[Building a Browser Provider Plugin]]
 guide — same registration flow, same scope semantics.
 
 ## What a provider controls

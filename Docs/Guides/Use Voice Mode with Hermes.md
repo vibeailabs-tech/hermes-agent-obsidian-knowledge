@@ -10,11 +10,10 @@ aliases:
   - "use-voice-mode-with-hermes"
 description: "A practical guide to setting up and using Hermes voice mode across CLI, Telegram, Discord, and Discord voice channels"
 ---
-
 # Use Voice Mode with Hermes
 
 Python dependency commands on this page use a
-[[Package Management#Developer workflow|PM-prepared source checkout]].
+[[Package management#Developer workflow|PM-prepared source checkout]].
 After a dependency change, reactivate the checkout and restart Hermes.
 
 This guide is the practical companion to the [[Voice Mode|Voice Mode feature reference]].
@@ -186,6 +185,7 @@ voice:
   max_recording_seconds: 120
   auto_tts: false
   auto_tts_mode: "all"  # all (legacy default) | voice_only
+  concise_responses: true
   beep_enabled: true
   silence_threshold: 200
   silence_duration: 3.0
@@ -485,6 +485,6 @@ That progression keeps the debugging surface small.
 
 - [[Voice Mode|Voice Mode feature reference]]
 - [[Messaging Gateway]]
-- [[Discord|Discord setup]]
-- [[Telegram|Telegram setup]]
+- [[Discord Setup|Discord setup]]
+- [[Telegram Setup|Telegram setup]]
 - [[Hermes Agent Configuration|Configuration]]

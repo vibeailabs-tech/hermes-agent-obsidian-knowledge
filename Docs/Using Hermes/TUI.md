@@ -8,7 +8,6 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/tui"
 description: "Launch the modern terminal UI for Hermes — mouse-friendly, rich overlays, and non-blocking input."
 ---
-
 # TUI
 
 The TUI is the modern front-end for Hermes — a terminal UI backed by the same Python runtime as the [[CLI Interface|Classic CLI]]. Same agent, same sessions, same slash commands; a cleaner, more responsive surface for interacting with them.
@@ -40,6 +39,7 @@ hermes --tui --dev
 You can also enable it via env var:
 
 ```bash
+export HERMES_TUI=1
 hermes          # now uses the TUI
 hermes chat     # same
 ```
@@ -95,6 +95,7 @@ On first launch Hermes installs the TUI's Node dependencies into `ui-tui/node_mo
 Distributions that ship a prebuilt bundle (Nix, system packages) can point Hermes at it:
 
 ```bash
+export HERMES_TUI_DIR=/path/to/prebuilt/ui-tui
 hermes --tui
 ```
 
@@ -151,9 +152,9 @@ Open it with any of these:
 - `/resume new` to create a fresh live session immediately.
 - Click the `N live sessions` count in the status line.
 
-<img alt="Hermes TUI Session Orchestrator with one live session and a +new row" src="/docs/img/docs/tui-session-orchestrator/session-orchestrator.png" />
+![Hermes TUI Session Orchestrator with one live session and a +new row](https://hermesagent.com/docs/img/docs/tui-session-orchestrator/session-orchestrator.png)
 
-<video controls muted loop playsInline src="/docs/img/docs/tui-session-orchestrator/session-orchestrator-demo.mp4" title="Hermes TUI Session Orchestrator demo" style={{maxWidth: '100%'}}></video>
+[Hermes TUI Session Orchestrator demo](https://hermesagent.com/docs/img/docs/tui-session-orchestrator/session-orchestrator-demo.mp4)
 
 Inside the switcher:
 
@@ -182,6 +183,7 @@ The TUI auto-detects light terminals and swaps to the light theme accordingly. D
 If you want the light theme permanently regardless of terminal:
 
 ```bash
+export HERMES_TUI_THEME=light
 ```
 
 ## Busy indicator styles
@@ -200,7 +202,9 @@ Or in-session: `/statusbar indicator emoji` (etc.). Styles ship with matched gly
 By default, `hermes --tui` starts a fresh session each launch. To re-attach to the most recent TUI session automatically (useful when your terminal or SSH connection drops unexpectedly), opt in:
 
 ```bash
+export HERMES_TUI_RESUME=1          # most-recent TUI session
 # or:
+export HERMES_TUI_RESUME=<session-id>   # specific session
 ```
 
 Unset the variable or pass `--resume <id>` explicitly to override on a per-launch basis.

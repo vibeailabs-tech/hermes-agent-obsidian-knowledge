@@ -10,7 +10,6 @@ aliases:
   - "messaging"
 description: "Chat with Hermes from Telegram, Discord, Slack, WhatsApp, Signal, SMS, Email, Home Assistant, Mattermost, Matrix, DingTalk, Yuanbao, Microsoft Teams, LINE, Raft, Webhooks, or any OpenAI-compatible frontend via the API server — architecture and setup overview"
 ---
-
 # Messaging Gateway
 
 Chat with Hermes from Telegram, Discord, Slack, WhatsApp, Signal, SMS, Email, Home Assistant, Mattermost, Matrix, DingTalk, Feishu/Lark, WeCom, Weixin, BlueBubbles (iMessage), QQ, Yuanbao, Microsoft Teams, LINE, ntfy, or your browser. The gateway is a single background process that connects to all your configured platforms, handles sessions, runs cron jobs, and delivers voice messages.
@@ -73,7 +72,7 @@ connected. An enabled platform can correctly show **Messaging gateway stopped**.
 **Voice** = TTS audio replies and/or voice message transcription. **Images** = send/receive images. **Files** = send/receive file attachments. **Threads** = threaded conversations. **Reactions** = emoji reactions on messages. **Typing** = typing indicator while processing. **Streaming** = progressive message updates via editing.
 
 > [!note] Hermes Relay
-> [[Hermes Relay]] (experimental) is not a chat platform itself — it is a connector system that fronts platforms like Discord, Telegram, Slack, and WhatsApp through an external connector that owns the platform credentials. Capabilities (media, native approval/clarify prompts, reactions, threads, typing, streaming) are negotiated per connector at handshake rather than fixed in the table above.
+> [[Hermes Relay (Connector)|Hermes Relay]] (experimental) is not a chat platform itself — it is a connector system that fronts platforms like Discord, Telegram, Slack, and WhatsApp through an external connector that owns the platform credentials. Capabilities (media, native approval/clarify prompts, reactions, threads, typing, streaming) are negotiated per connector at handshake rather than fixed in the table above.
 
 ## Architecture
 
@@ -165,7 +164,7 @@ user: next message
 
 Failed turns still surface as errors; Hermes does not hide failures just because the text resembles a silence token.
 
-On a message from a person, a bare silence token is replaced by a short notice, because a message that needed a reply must not vanish. Internal wakes such as background-process notifications may stay silent, and so may a message the platform adapter reports as not addressed to the bot. Slack reports this for messages that open by @mentioning someone else and for unmentioned top-level messages that start a new thread in a free-response channel. Telegram reports it for [[Telegram#Letting the bot stay silent in a group|group messages not addressed to the bot]]. Other platforms always get the notice.
+On a message from a person, a bare silence token is replaced by a short notice, because a message that needed a reply must not vanish. Internal wakes such as background-process notifications may stay silent, and so may a message the platform adapter reports as not addressed to the bot. Slack reports this for messages that open by @mentioning someone else and for unmentioned top-level messages that start a new thread in a free-response channel. Telegram reports it for [[Telegram Setup#Letting the bot stay silent in a group|group messages not addressed to the bot]]. Other platforms always get the notice.
 
 ## Quick Setup
 
@@ -189,6 +188,46 @@ hermes gateway stop         # Stop the default service
 hermes gateway status       # Check default service status
 hermes gateway status --system         # Linux only: inspect the system service explicitly
 ```
+
+When the system service runs as another account than the one running the command (for example
+`sudo hermes gateway status --system` for a service that runs as you), status skips the checks
+that read that account's profile configs (duplicate credentials, other profiles' gateways,
+standalone profiles); run `hermes gateway status` as that account for them. Installing such a
+unit, or `uninstall --decline`, does not record `gateway.service_install_choice` in that
+account's config either.
+
+The command also skips these writes into that account's tree, with a note for each:
+`stop` writes no planned-stop marker: the `ExecStop=` hook of units installed by current Hermes
+writes it as the service's account (`hermes gateway install --system --force`, run with that unit's
+`HERMES_HOME` as the note prints it, adds the hook to an older unit). `restart --all` writes no restart marker, so that gateway comes back without its online
+notice to home channels; there is no manual equivalent. A stale `gateway.pid` there is left for the
+gateway to replace when it starts; when systemd names the account, the note shows the
+`sudo -u <user> -- rm -- <file>` command to remove it sooner. A `--system` install does not
+publish the launcher into a checkout that account can change: one where any directory or link the
+path to `<checkout>/.hermes/bin` passes through (followed as the kernel follows it, `..` included)
+is the account's, or is a directory it can write. Sticky-bit protection applies to existing entries
+during traversal, not to the directory where the launcher files or missing directories would be
+created. The note names
+the command that publishes it as that account,
+`sudo -u <user> -- <python> -I <checkout>/hermes_cli/_launchers.py <checkout>/.hermes/bin`, and the
+install stops when no launcher is there yet. A checkout only root controls is published into the
+real directories that were checked, and stays root's. A directory it creates there is made
+`0700` and then opened to `0755` through its own descriptor, whatever the umask; an existing one the
+service account cannot enter stops the install with the `chmod` for the account's class. This is a check, not a confinement: it and the
+publication are separate steps, so a change made between them is not seen. If stopping such a unit fails or times out, `stop`,
+`stop --all` and `restart --all` exit with an error and leave the gateway to systemd; there is no
+safe manual stop from the command. Whose home it is comes from `systemctl show` (`User=`, with
+drop-ins; empty means root), asked once per unit per command. When systemd gives no complete answer, or the unit uses
+`DynamicUser=`, all of this, including the config checks above, applies to any service home other
+than your own. A home whose link points elsewhere than when it was first checked is no longer
+confirmed to be yours, and stays so for the rest of the command.
+
+An installed system unit without `User=` is compared and refreshed as root's only when its
+`[Service]` section holds nothing but keys Hermes writes, with `PrivateUsers=` and `DynamicUser=`
+absent or set to `0`, `no`, `false` or `off` (any case). Another key (`ProtectSystem=`, ...), any other
+`PrivateUsers=` or `DynamicUser=` value, or a `User=` line Hermes cannot read leaves the
+unit untouched: `install --system` exits 1. Use the printed repair instructions: the forced reinstall
+needs the intended account and, for a non-default unit, the same service home.
 
 ### Stack dump on demand (`SIGUSR2`)
 
@@ -526,7 +565,7 @@ gateway:
 
 #### Inspecting your access
 
-Use `/whoami` from any platform to see the active scope, your tier (admin / user / unrestricted), and which slash commands you can run. When an admin list is configured, `/help` and `/help <page>` show a non-admin only the commands they can actually run (`/help`, `/whoami`, plus `user_allowed_commands`); admins see the full catalog. See the [[Telegram#Slash Command Access Control|Telegram]] and [[Discord#Slash Command Access Control|Discord]] pages for platform-specific examples.
+Use `/whoami` from any platform to see the active scope, your tier (admin / user / unrestricted), and which slash commands you can run. When an admin list is configured, `/help` and `/help <page>` show a non-admin only the commands they can actually run (`/help`, `/whoami`, plus `user_allowed_commands`); admins see the full catalog. See the [[Telegram Setup#Slash Command Access Control|Telegram]] and [[Discord Setup#Slash Command Access Control|Discord]] pages for platform-specific examples.
 
 ## Redirecting the Agent
 
@@ -1086,18 +1125,18 @@ Defaults to `false`. Only platforms whose adapter implements `delete_message` ho
 
 ## Next Steps
 
-- [[Telegram|Telegram Setup]]
-- [[Discord|Discord Setup]]
-- [[Slack|Slack Setup]]
-- [[Google Chat|Google Chat Setup]]
-- [[WhatsApp|WhatsApp Setup]]
-- [[WhatsApp Business (Cloud API)|WhatsApp Business Cloud API Setup]]
-- [[Signal|Signal Setup]]
-- [[SMS (Twilio)|SMS Setup (Twilio)]]
-- [[Email|Email Setup]]
-- [[Home Assistant|Home Assistant Integration]] (plugin catalog)
-- [[Mattermost|Mattermost Setup]]
-- [[Matrix|Matrix Setup]]
+- [[Telegram Setup]]
+- [[Discord Setup]]
+- [[Slack Setup]]
+- [[Google Chat Setup]]
+- [[WhatsApp Setup]]
+- [[WhatsApp Business Cloud API Setup]]
+- [[Signal Setup]]
+- [[SMS Setup (Twilio)]]
+- [[Email Setup]]
+- [[Home Assistant Integration]] (plugin catalog)
+- [[Mattermost Setup]]
+- [[Matrix Setup]]
 - [[DingTalk]] (Hermes Labs plugin)
 - [[Feishu - Lark|Feishu/Lark]] (official plugin)
 - [[WeCom (Enterprise WeChat)|WeCom]] (Hermes Labs plugin)
@@ -1107,14 +1146,14 @@ Defaults to `false`. Only platforms whose adapter implements `delete_message` ho
 - [[Photon iMessage|Photon Setup (iMessage)]]
 - [[QQ Bot]] (official plugin, installed by default)
 - [[Yuanbao]] (Hermes Labs plugin)
-- [[Microsoft Teams|Microsoft Teams Setup]]
-- [[Teams Meetings|Teams Meetings Pipeline]]
+- [[Microsoft Teams Setup]]
+- [[Microsoft Teams Meetings|Teams Meetings Pipeline]]
 - [[Microsoft Graph Webhook Listener]]
-- [[LINE|LINE Setup]]
+- [[LINE Setup]]
 - [[ntfy|ntfy Setup]]
 - [[SimpleX Chat|SimpleX Chat Setup]]
-- [[Open WebUI|Open WebUI + API Server]]
-- [[Raft|Raft Setup]]
+- [[Open WebUI Integration|Open WebUI + API Server]]
+- [[Raft Setup]]
 - [[IRC|IRC Setup]]
 - [[Buzz|Buzz Setup]]
 - [[A2A (Agent-to-Agent)|A2A (Agent-to-Agent) Setup]]

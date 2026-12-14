@@ -10,7 +10,6 @@ aliases:
   - "skills"
 description: "On-demand knowledge documents — progressive disclosure, agent-managed skills, and the Skills Hub"
 ---
-
 # Skills System
 
 Skills are on-demand knowledge documents the agent can load when needed. They follow a **progressive disclosure** pattern to minimize token usage and are compatible with the [agentskills.io](https://agentskills.io/specification) open standard.
@@ -173,7 +172,7 @@ with a directory field, a URL field, and an open-ended text box; it composes a
 
 There is no model-tool footprint: `/learn` builds a standards-guided prompt and
 hands it to the agent as a normal turn. The agent saves the result with the
-`skill_manage` tool, so the [[Skills System|write-approval gate]]
+`skill_manage` tool, so the [[Skills System#Gating agent skill writes (`skills.write_approval`)|write-approval gate]]
 applies if you have it on.
 
 ## Progressive Disclosure
@@ -673,8 +672,8 @@ applied**, with an error naming the key the text sits in and where to move it.
 
 ### Gating agent skill writes (`skills.write_approval`)
 
-By default the agent writes skills freely — including from the [background
-self-improvement review](https://hermesagent.com/docs/user-guide/features/memory#controlling-memory-writes-write_approval)
+By default the agent writes skills freely — including from the [[Persistent Memory#Controlling memory writes (`write_approval`)|background
+self-improvement review]]
 that runs after a turn. If you'd rather approve every skill write first
 (small models that misjudge what they learned, secure environments, or just
 wanting eyes on the self-improvement loop), turn on the write-approval gate:
@@ -704,7 +703,7 @@ reviewed with the same familiar approve/deny flow as dangerous commands:
 The review surface works in the interactive CLI and on messaging platforms
 (diff output is truncated for chat bubbles — read the full diff on the CLI or
 in the pending JSON file). Memory writes have the same gate under
-`memory.write_approval` — see [[Persistent Memory|Controlling memory writes]].
+`memory.write_approval` — see [[Persistent Memory#Controlling memory writes (`write_approval`)|Controlling memory writes]].
 
 To stop the agent from changing one *specific* skill at all, lock it:
 `hermes curator lock <skill>` (or the lock switch in Desktop). A locked skill stays
@@ -742,8 +741,8 @@ hermes skills check                               # Check installed hub skills f
 hermes skills update                              # Reinstall hub skills with upstream changes when needed
 hermes skills audit                               # Re-scan all hub skills for security
 hermes skills uninstall k8s                       # Remove a hub skill
-hermes skills reset google-workspace              # Un-stick a bundled skill from "user-modified" (see below)
-hermes skills reset google-workspace --restore    # Also restore the bundled version, deleting your local edits
+hermes skills reset himalaya              # Un-stick a bundled skill from "user-modified" (see below)
+hermes skills reset himalaya --restore    # Also restore the bundled version, deleting your local edits
 hermes skills publish skills/my-skill --to github --repo owner/repo
 hermes skills snapshot export setup.json          # Export skill config
 hermes skills tap add myorg/skills-repo           # Add a custom GitHub source
@@ -1092,21 +1091,21 @@ The protection is good, but it has one sharp edge. If you edit a bundled skill a
 ```bash
 # Safe: clears the manifest entry for this skill. Your current copy is preserved,
 # but the next sync re-baselines against it so future updates work normally.
-hermes skills reset google-workspace
+hermes skills reset himalaya
 
 # Full restore: also deletes your local copy and re-copies the current bundled
 # version. Use this when you want the pristine upstream skill back.
-hermes skills reset google-workspace --restore
+hermes skills reset himalaya --restore
 
 # Non-interactive (e.g. in scripts or TUI mode) — skip the --restore confirmation.
-hermes skills reset google-workspace --restore --yes
+hermes skills reset himalaya --restore --yes
 ```
 
 The same command works in chat as a slash command:
 
 ```text
-/skills reset google-workspace
-/skills reset google-workspace --restore
+/skills reset himalaya
+/skills reset himalaya --restore
 ```
 
 > [!note] Agents
@@ -1124,7 +1123,7 @@ All the same commands work with `/skills`:
 /skills install openai/skills/skill-creator --force
 /skills check
 /skills update
-/skills reset google-workspace
+/skills reset himalaya
 /skills list
 ```
 

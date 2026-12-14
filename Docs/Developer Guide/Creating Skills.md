@@ -10,7 +10,6 @@ aliases:
   - "creating-skills"
 description: "How to create skills for Hermes Agent — SKILL.md format, guidelines, and publishing"
 ---
-
 # Creating Skills
 
 Skills are the preferred way to add new capabilities to Hermes Agent. They're easier to create than tools, require no code changes to the agent, and can be shared with the community.
@@ -265,7 +264,7 @@ When loaded, Hermes checks if these files exist. Missing files trigger `setup_ne
 > [!tip] When to use which
 > Use `required_environment_variables` for simple API keys and tokens (strings stored in `~/.hermes/.env`). Use `required_credential_files` for OAuth token files, client secrets, service account JSON, certificates, or any credential that's a file on disk.
 
-See the `skills/productivity/google-workspace/SKILL.md` for a complete example using both.
+See the `optional-skills/productivity/google-workspace/SKILL.md` for a complete example using both.
 
 ## Skill Guidelines
 

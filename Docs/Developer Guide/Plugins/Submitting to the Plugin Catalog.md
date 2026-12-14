@@ -35,7 +35,7 @@ for word, and a test fails the build if the two drift apart.
   [[Build a Hermes Plugin|plugin developer guide]] covers the layout.
 - **Public surfaces only.** Extend Hermes through hooks, middleware, the
   `ctx.register_*` APIs, provider plugins and the
-  [[Desktop Plugin SDK (@hermes - plugin-sdk)|Desktop plugin SDK]]. Never patch Hermes
+  [[Desktop Plugin SDK|Desktop plugin SDK]]. Never patch Hermes
   code or Desktop markup at runtime. If the hook you need is missing, see
   [[Build a Hermes Plugin|Asking for a hook]].
 - **Validation passes locally.** Run the same check catalog CI runs, against a

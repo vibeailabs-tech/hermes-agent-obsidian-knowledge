@@ -14,7 +14,7 @@ description: "Use Hermes Agent inside ACP-compatible editors and collaboration p
 # ACP Host Integration
 
 Python dependency commands on this page use a
-[[Package Management#Developer workflow|PM-prepared source checkout]].
+[[Package management#Developer workflow|PM-prepared source checkout]].
 After a dependency change, reactivate the checkout and restart Hermes.
 
 Hermes Agent can run as an ACP server, letting ACP-compatible hosts talk to

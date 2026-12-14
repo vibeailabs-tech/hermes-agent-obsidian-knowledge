@@ -10,7 +10,6 @@ aliases:
   - "x-search"
 description: "Search X (Twitter) posts and threads from within the agent using xAI's built-in x_search Responses tool — works with either a SuperGrok OAuth login or an XAI_API_KEY."
 ---
-
 # X (Twitter) Search
 
 The `x_search` tool lets the agent search X (Twitter) posts, profiles, and threads directly. It's backed by xAI's built-in `x_search` tool on the Responses API at `https://api.x.ai/v1/responses` — Grok itself runs the search server-side and returns synthesized results with citations to the originating posts.
@@ -58,13 +57,17 @@ The picker offers two credential choices:
 1. **xAI Grok OAuth (SuperGrok / Premium+)** — opens the browser to `accounts.x.ai` if you're not already logged in
 2. **xAI API key** — prompts for `XAI_API_KEY`
 
-Either choice satisfies the gating. You can pick whichever credentials you already have; the tool works identically with both. If both end up configured, OAuth is preferred at call time.
+Either choice satisfies the gating and saves `x_search.provider` (`xai-oauth` or `xai`). If `x_search.provider` is unset and both credentials exist, `XAI_API_KEY` is preferred at call time; selecting a source pins whichever credential you want preferred.
 
 ## Configuration
 
 ```yaml
 # ~/.hermes/config.yaml
 x_search:
+  # Optional credential source preference: "xai-oauth" (SuperGrok/Premium+ OAuth),
+  # "xai" (XAI_API_KEY), or null (auto: prefers XAI_API_KEY when both exist).
+  # provider: xai
+
   # xAI model used for the Responses call.
   # grok-4.5 is the recommended default; any Grok model
   # with x_search tool access works.

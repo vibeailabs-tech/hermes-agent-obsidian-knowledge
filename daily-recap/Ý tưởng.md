@@ -12,7 +12,7 @@ Hai lần một ngày, Hermes nhìn lại việc đã xảy ra rồi gửi một
 
 Không cần plugin, không cần app riêng. Một skill giữ quy trình. Một cron job gọi skill đó. Phần trả lời của agent được Hermes gửi đi — agent không tự nhắn.
 
-Nguồn: [[Cron]], [[Scheduled Tasks (Cron)]], [[Sessions]], [[Kanban (Multi-Agent Board)]].
+Nguồn: [[Cron]], [[Scheduled Tasks (Cron)]], [[Sessions]], [[Kanban — Multi-Agent Collaboration]].
 
 ## Hình dạng
 

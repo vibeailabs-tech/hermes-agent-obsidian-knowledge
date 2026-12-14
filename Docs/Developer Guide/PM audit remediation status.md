@@ -18,7 +18,7 @@ Subsequent work adds shared bundle assembly, signed-package E2E, the stable
 release gate, Termux APT distribution, and Python 3.14. Those changes do not
 retroactively extend earlier test receipts.
 
-For current implementation contracts, use [[Package Management|Package management]],
+For current implementation contracts, use [[Package management|Package management]],
 [[Shared bundle builds|shared bundle builds]], [[Stable release admission and promotion|stable releases]],
 and [bundled update acceptance](https://github.com/NousResearch/hermes-agent/blob/main/tests/install/BUNDLED_UPDATES.md).
 
@@ -51,7 +51,7 @@ Setup completed, PM published a dependency generation, and PowerShell activation
 ran the store interpreter and source CLI. A separate PM installation passed
 its real dependency check. These checks do not prove signed-package installation,
 updates, or Nix builds. The broader PM plugin/config YAML coupling remains unchanged.
-The [[Package Management#Developer workflow|developer workflow]]
+The [[Package management#Developer workflow|developer workflow]]
 distinguishes runtime activation from independent test and editor environments.
 
 ## Implemented repairs

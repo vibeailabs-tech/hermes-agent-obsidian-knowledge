@@ -132,7 +132,7 @@ When you add a plugin and it calls `register_provider()`, the following wire up 
 
 User plugins at `$HERMES_HOME/plugins/model-providers/<name>/` override bundled plugins of the same name (last-writer-wins in `register_provider()`) — so third parties can monkey-patch or replace any built-in profile without editing the repo.
 
-See `plugins/model-providers/nvidia/` or `plugins/model-providers/gmi/` as a template, and the full [[Model Provider Plugins|Model Provider Plugin guide]] for field reference, hook idioms, and end-to-end examples.
+See `plugins/model-providers/nvidia/` or `plugins/model-providers/gmi/` as a template, and the full [[Building a Model Provider Plugin|Model Provider Plugin guide]] for field reference, hook idioms, and end-to-end examples.
 
 ## Full path: OAuth and complex providers
 
@@ -261,7 +261,7 @@ Two files matter here:
 
 ### `agent/auxiliary_client.py`
 
-Set `default_aux_model` on the provider's `ProviderProfile` to a cheap / fast model if this is a direct API-key provider (see the [[Model Provider Plugins|Model Provider Plugin guide]]). Don't add new providers to the legacy `_API_KEY_PROVIDER_AUX_MODELS_FALLBACK` table.
+Set `default_aux_model` on the provider's `ProviderProfile` to a cheap / fast model if this is a direct API-key provider (see the [[Building a Model Provider Plugin|Model Provider Plugin guide]]). Don't add new providers to the legacy `_API_KEY_PROVIDER_AUX_MODELS_FALLBACK` table.
 
 Auxiliary tasks include things like:
 
@@ -363,7 +363,7 @@ scripts/run_tests.sh tests/ -q
 ## Step 9: Live verification
 
 After tests, run a real smoke test from the checkout using the
-[[Package Management#Developer workflow|PM developer workflow]] and
+[[Package management#Developer workflow|PM developer workflow]] and
 its isolated development home. Leave any test venv before PM activation.
 
 ```bash

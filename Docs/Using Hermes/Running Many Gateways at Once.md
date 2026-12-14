@@ -511,7 +511,7 @@ no API server is enabled); it serves three kinds of agent-prefixed paths:
 - **WhatsApp (bridge) runs per paired agent.** Pair each secondary with
   `hermes -p work whatsapp`. Each agent uses its own session and bridge port;
   an unpaired agent is skipped with `whatsapp_unpaired` and a pairing remedy.
-  See [[WhatsApp|WhatsApp multi-agent setup]].
+  See [[WhatsApp Setup|WhatsApp multi-agent setup]].
 - **Relay remains shared ingress owned by the default agent.** Enable and
   configure Relay on the default agent, then route inbound to agents via
   `profile_routes`. A secondary-only Relay configuration is reported as not served.

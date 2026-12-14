@@ -10,7 +10,6 @@ aliases:
   - "official-domains"
 description: "How to verify you are using genuine Hermes Agent resources, and how to spot impersonation scams."
 ---
-
 # Official Domains & Phishing Safety
 
 Hermes Agent's popularity has attracted impersonation campaigns: fake "Hermes" websites, GitHub accounts that mass-mention contributors with shortlinks, and cold emails offering "credits" on lookalike products. This page lists the official sources so you can check anything that claims to be Hermes Agent.
@@ -31,7 +30,7 @@ Nous Research operates `hermesagent.com`, plus `nousresearch.com` and its subdom
 Outside `nousresearch.com`:
 
 - **GitHub:** the [NousResearch organization](https://github.com/NousResearch) and its [hermes-agent repository](https://github.com/NousResearch/hermes-agent) (source, releases, the Nix flake). Raw files from that repository are served from `raw.githubusercontent.com/NousResearch/hermes-agent/...`; that is the same repository, not a separate source. Any other account or repository is not ours.
-- **Docker Hub:** the [`nousresearch/hermes-agent`](https://hub.docker.com/r/nousresearch/hermes-agent) image, published by the repository's release workflow (see [[Hermes Docker Setup|Docker]]). Only the `nousresearch` namespace is official; images under other names or registries are not.
+- **Docker Hub:** the [`nousresearch/hermes-agent`](https://hub.docker.com/r/nousresearch/hermes-agent) image, published by the repository's release workflow; tags containing `-pr<N>-` are pull-request previews, not releases (see [[Hermes Docker Setup|Docker]]). Only the `nousresearch` namespace is official; images under other names or registries are not.
 - **X (Twitter):** [@NousResearch](https://x.com/NousResearch)
 - **Discord:** [discord.gg/NousResearch](https://discord.gg/NousResearch)
 
@@ -49,7 +48,7 @@ curl -fsSL https://hermesagent.com/install.sh | bash
 iex (irm https://hermesagent.com/install.ps1)
 ```
 
-The other supported routes also stay on official sources: Desktop packages download from the [Hermes website](https://hermesagent.com/), Termux uses the signed APT repository on `hermes-assets.nousresearch.com` (see the [[Android - Termux|Termux guide]], not the script above), Nix builds from the GitHub repository (see [[Nix & NixOS Setup|Nix & NixOS]]), and Docker pulls `nousresearch/hermes-agent` from Docker Hub. Some guides fetch `install.ps1` straight from the repository at `raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1`; it is the same script.
+The other supported routes also stay on official sources: Desktop packages download from the [Hermes website](https://hermesagent.com/), Termux uses the signed APT repository on `hermes-assets.nousresearch.com` (see the [[Hermes on Android with Termux|Termux guide]], not the script above), Nix builds from the GitHub repository (see [[Nix & NixOS Setup|Nix & NixOS]]), and Docker pulls `nousresearch/hermes-agent` from Docker Hub. Some guides fetch `install.ps1` straight from the repository at `raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1`; it is the same script.
 
 If an installer, download, image, or "portal" is hosted anywhere other than the sources listed on this page, treat it as untrusted.
 

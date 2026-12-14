@@ -1000,7 +1000,7 @@ With `capabilities: [llm.session_fork]` in `plugin.yaml`, the user's
 `allow_gateway_injection: true` for promotion on gateway-hosted sessions.
 On Desktop the same plugin can dock its side chat beside the conversation: a
 `panes` contribution with `placement: 'right'` (see the
-[[Desktop Plugin SDK (@hermes - plugin-sdk)#Panes|Desktop Plugin SDK]]) fed by
+[[Desktop Plugin SDK#Panes|Desktop Plugin SDK]]) fed by
 `ctx.emit_to_session(session_id, "thread.progress", {...})` from `on_tool`,
 with its follow-up box sending the plugin's slash command for the session, so
 each follow-up gets a fresh `side_question_token`.

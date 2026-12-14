@@ -17,7 +17,7 @@ Copy-paste blueprints for common automation patterns. Each blueprint uses Hermes
 
 Every blueprint works with **any model** — not locked to a single provider.
 
-For parameterized blueprints with forms instead of cron syntax, see the [[Automation Blueprints Catalog]].
+For parameterized blueprints with forms instead of cron syntax, see the [[Automation Blueprints (automation-blueprints-catalog)]].
 
 > [!tip] Three Trigger Types
 > | Trigger | How | Tool |

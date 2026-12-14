@@ -96,7 +96,7 @@ hermes desktop
 
 ### Android / Termux
 
-Use the [[Android - Termux|Termux APT package]] on aarch64 Android devices.
+Use the [[Hermes on Android with Termux|Termux APT package]] on aarch64 Android devices.
 Configure its signed repository before running `pkg install hermes-agent`.
 The desktop/server scripts are not the Termux installation path.
 
@@ -154,7 +154,7 @@ Running the POSIX script as root does not select an automatic FHS layout:
 it uses root's home unless you provide an explicit source path.
 
 PM's tool store and per-install Python generations have separate lifetimes.
-See [[Package Management|Package management]] for their locations.
+See [[Package management|Package management]] for their locations.
 Do not remove the data root to repair an application installation.
 
 ### After Installation
@@ -227,7 +227,7 @@ manager it found.
 ## Manual / Developer Installation
 
 For a source checkout, start with the
-[[Package Management#Developer workflow|PM developer workflow]].
+[[Package management#Developer workflow|PM developer workflow]].
 It covers activation, daily commands, dependency refresh, and current bootstrap limits.
 [[Contributing#Development Setup]] covers the separate test environment and checks.
 

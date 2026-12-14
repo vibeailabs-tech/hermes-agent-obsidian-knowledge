@@ -23,7 +23,7 @@ Pull API keys from [Bitwarden Secrets Manager](https://bitwarden.com/products/se
 
 Hermes honors a `bws` executable on `PATH` before checking PM selection.
 If neither exists, first use requests the pinned package from
-[[Package Management#Optional security tools|PM]], subject to the lazy-install policy.
+[[Package management#Optional security tools|PM]], subject to the lazy-install policy.
 
 ## Why machine accounts (and why no 2FA prompt)
 

@@ -67,7 +67,7 @@ The repo ships these bundled plugins under `plugins/`. All are opt-in — enable
 | `image_gen/openai-codex` | image backend | OpenAI image generation via Codex OAuth |
 | `image_gen/xai` | image backend | xAI `grok-2-image` backend |
 | `hermes-achievements` | dashboard tab | Steam-style collectible badges generated from your real Hermes session history |
-| `kanban/dashboard` | dashboard tab | Kanban board UI for the multi-agent dispatcher — tasks, comments, fan-out, board switching. See [[Kanban (Multi-Agent Board)|Kanban Multi-Agent]]. |
+| `kanban/dashboard` | dashboard tab | Kanban board UI for the multi-agent dispatcher — tasks, comments, fan-out, board switching. See [[Kanban — Multi-Agent Collaboration|Kanban Multi-Agent]]. |
 
 Memory providers (`plugins/memory/*`) and context engines (`plugins/context_engine/*`) are listed separately on [[Memory Providers]] — they're managed through `hermes memory` and `hermes plugins` respectively. The full per-plugin detail for the two long-running hooks-based plugins follows.
 
@@ -199,8 +199,8 @@ The `hermes-agent[google-meet]` extra is gone: `hermes plugins install
 google-meet` installs Playwright and `websockets` itself, and `hermes meet
 install` still installs Chromium and the audio tools. The
 [[Microsoft Graph Webhook Listener|Microsoft Graph webhook adapter]] and the
-[[Microsoft Teams|Teams]] chat platform stay in core; see
-[[Teams Meetings|Teams meetings]] for pipeline setup.
+[[Microsoft Teams Setup|Teams]] chat platform stay in core; see
+[[Microsoft Teams Meetings|Teams meetings]] for pipeline setup.
 
 ### NeMo Relay native integration (migration note)
 

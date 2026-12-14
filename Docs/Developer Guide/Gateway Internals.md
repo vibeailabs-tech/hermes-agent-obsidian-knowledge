@@ -10,7 +10,6 @@ aliases:
   - "gateway-internals"
 description: "How the messaging gateway boots, authorizes users, routes sessions, and delivers messages"
 ---
-
 # Gateway Internals
 
 The messaging gateway is the long-running process that connects Hermes to 20+ external messaging platforms through a unified architecture.
@@ -66,7 +65,7 @@ session IDs; tails are bounded to 16 KiB. Missing or retired children return
 
 `subagent.list` rows also carry `child_session_id`: the child's own stored session
 (`null` until it has one). A child's stored transcript, live or finished, is
-`session.transcript` with `subagent_id` (see [[Gateway local sessions]]).
+`session.transcript` with `subagent_id` (see [[Gateway-owned fresh local sessions|Gateway local sessions]]).
 
 Managed-worker policies return `unsupported_projection` for process/subagent reads:
 the owner's process-local registry cannot truthfully describe another interpreter.
@@ -846,7 +845,7 @@ gateway/platforms/                  # core base + HTTP ingress adapters
 
 **Deferred loading:** Bundled `kind: platform` plugins register cheap `register_deferred` loaders in `gateway/platform_registry.py` (via `hermes_cli/plugins.py`) so platform SDKs import only when the gateway starts, delivers, or runs setup/status — not on plain `hermes chat`. Resolution loads one adapter on lookup; full enumeration runs pending loaders only on paths that need every platform.
 
-Experimental connector-backed platforms use the generic relay adapter in `gateway/relay/` instead of a direct platform module. When `GATEWAY_RELAY_URL` or `gateway.relay_url` is configured, the gateway registers the `relay` platform, dials the connector over an outbound WebSocket, and receives `descriptor`, `inbound`, and `interrupt_inbound` frames on that same socket. The connector advertises a `CapabilityDescriptor`; Hermes can send normal outbound replies, token-less `follow_up` operations, and interrupt frames back through the relay. The source-grounded wire contract lives in [[Relay ↔ Connector Contract|Relay ↔ Connector contract]].
+Experimental connector-backed platforms use the generic relay adapter in `gateway/relay/` instead of a direct platform module. When `GATEWAY_RELAY_URL` or `gateway.relay_url` is configured, the gateway registers the `relay` platform, dials the connector over an outbound WebSocket, and receives `descriptor`, `inbound`, and `interrupt_inbound` frames on that same socket. The connector advertises a `CapabilityDescriptor`; Hermes can send normal outbound replies, token-less `follow_up` operations, and interrupt frames back through the relay. The source-grounded wire contract lives in [[Relay ↔ Connector Contract (v1, EXPERIMENTAL)|Relay ↔ Connector contract]].
 
 Adapters implement a common interface:
 - `connect()` / `disconnect()` — lifecycle management
@@ -1045,6 +1044,10 @@ Plugins that load after the adapters connected (install/enable from the CLI, Des
 - **`reload-plugins` control verb** — other processes (`hermes plugins install`, `hermes serve`) ask the
   running gateway to force-rescan the requested (served) home; the answer carries `plugins`, per-plugin
   `activations` and `adapters_rewired`, so the caller can say "active now" truthfully.
+- **Updated platform plugins** — an adapter's build print carries the owning plugin's code revision (a
+  digest of its source, equal across reloads of an untouched plugin). The reload reconciles the
+  profile's platforms, so a platform plugin whose code changed gets its adapter drained and rebuilt from
+  the reloaded module (`platforms_restarted` in the answer) while every other adapter keeps running.
 - **Scope limit** — handlers only. Tools and system-prompt sections of a late plugin wait for the next
   session (prompt-cache invariant); portable MCP servers wait for `mcp.reload`. Nothing un-wires on disable.
 

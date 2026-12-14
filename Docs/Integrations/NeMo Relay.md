@@ -22,7 +22,7 @@ Start with a local trace file, then choose whether to keep files, send traces to
 Beyond observability, Hermes also runs model and tool calls through Relay's [middleware](https://docs.nvidia.com/nemo/relay/v0.11.1/about-nemo-relay/concepts/middleware), including asynchronous middleware. Configured plugins can inspect or modify requests and results, apply policy checks, and serve cached responses. Observability redaction is separate: it changes exported copies without changing the live model or tool payload.
 
 > [!note] Different from Hermes Relay
-> NeMo Relay handles agent observability and middleware. [[Hermes Relay]] connects a Hermes gateway to messaging platforms.
+> NeMo Relay handles agent observability and middleware. [[Hermes Relay (Connector)]] connects a Hermes gateway to messaging platforms.
 
 ## What gets recorded
 
@@ -331,7 +331,7 @@ ATOF, ATIF, and OpenTelemetry can include prompts, responses, tool arguments and
 
 ### Shared metrics are separate
 
-Hermes's optional [[Relay Shared Metrics|shared metrics]] collect bounded usage counters rather than full conversations. Collection and remote sending have separate settings:
+Hermes's optional [[NeMo Relay Shared Metrics|shared metrics]] collect bounded usage counters rather than full conversations. Collection and remote sending have separate settings:
 
 ```yaml
 telemetry:
@@ -375,6 +375,6 @@ For more detail, enable [Relay operational logging](https://docs.nvidia.com/nemo
 
 - [Relay observability](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/observability/about)
 - [Relay plugin development](https://docs.nvidia.com/nemo/relay/v0.11.1/build-plugins/about)
-- [[Environment Variables#NeMo Relay|Hermes environment variables]]
+- [[Environment Variables Reference#NeMo Relay|Hermes environment variables]]
 - [[Sessions|Hermes sessions]]
 - [[Subagent Delegation|Hermes delegation]]

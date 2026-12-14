@@ -14,7 +14,7 @@ description: "Search the web and extract page content with multiple backend prov
 # Web Search & Extract
 
 Python dependency commands on this page use a
-[[Package Management#Developer workflow|PM-prepared source checkout]].
+[[Package management#Developer workflow|PM-prepared source checkout]].
 After a dependency change, reactivate the checkout and restart Hermes.
 
 Hermes Agent includes two model-callable web tools backed by multiple providers:
@@ -467,7 +467,7 @@ Run `hermes setup` to see which web backend is detected:
 ```
 
 For a source checkout, you can also check the module after
-[[Package Management#Developer workflow|PM activation]]. Use the home
+[[Package management#Developer workflow|PM activation]]. Use the home
 whose web configuration you intend to inspect:
 
 ```bash

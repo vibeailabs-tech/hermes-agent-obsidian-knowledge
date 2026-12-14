@@ -13,7 +13,7 @@ aliases:
 
 # Nơi dữ liệu nằm
 
-Bản cài script giữ code ở `~/.hermes/hermes-agent/` và dữ liệu ở `~/.hermes/`. `hermes update` sở hữu thư mục code. Đừng sửa code ở đó. Muốn sửa nguồn thì tách checkout: [[Switching to a Source Install]].
+Bản cài script giữ code ở `~/.hermes/hermes-agent/` và dữ liệu ở `~/.hermes/`. `hermes update` sở hữu thư mục code. Đừng sửa code ở đó. Muốn sửa nguồn thì tách checkout: [[Switching to a source install]].
 
 | Thứ | File |
 |---|---|

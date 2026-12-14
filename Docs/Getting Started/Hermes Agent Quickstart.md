@@ -10,11 +10,10 @@ aliases:
   - "quickstart"
 description: "Your first conversation with Hermes Agent — from install to chatting in under 5 minutes"
 ---
-
 # Hermes Agent Quickstart
 
 Python dependency commands on this page use a
-[[Package Management#Developer workflow|PM-prepared source checkout]].
+[[Package management#Developer workflow|PM-prepared source checkout]].
 After a dependency change, reactivate the checkout and restart Hermes.
 
 This guide gets you from zero to a working Hermes setup that survives real use. Install, choose a provider, verify a working chat, and know exactly what to do when something breaks.
@@ -23,16 +22,7 @@ This guide gets you from zero to a working Hermes setup that survives real use. 
 
 **Onchain AI Garage** put together a Masterclass walkthrough of installation, setup, and basic commands — a good companion to this page if you'd rather follow along on video. For more, see the full [Hermes Agent Tutorials & Use Cases](https://www.youtube.com/playlist?list=PLmpUb_PWAkDxewld5ZYyKifuHxgIbiq2d) playlist.
 
-<div style={{position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', maxWidth: '100%', marginBottom: '1.5rem'}}>
-  <iframe
-    style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}
-    src="https://www.youtube-nocookie.com/embed/R3YOGfTBcQg"
-    title="Hermes Agent Masterclass: Installation, Setup, Basic Commands"
-    frameBorder="0"
-    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowFullScreen
-  ></iframe>
-</div>
+[Hermes Agent Masterclass: Installation, Setup, Basic Commands](https://www.youtube-nocookie.com/embed/R3YOGfTBcQg)
 
 ## Who this is for
 
@@ -64,7 +54,7 @@ To easily install the command-line and desktop applications, [download the Herme
 ### Without Hermes Desktop:
 For a command-line only install without Hermes Desktop, run:
 
-For aarch64 Android devices, use the separate [[Android - Termux|Termux APT guide]].
+For aarch64 Android devices, use the separate [[Hermes on Android with Termux|Termux APT guide]].
 
 #### Linux / macOS / WSL2
 ```bash
@@ -270,7 +260,7 @@ Only after the base chat works. Pick what you need:
 hermes gateway setup    # Interactive platform configuration
 ```
 
-Connect [[Telegram]], [[Discord]], [[Slack]], [[WhatsApp]], [[Signal]], [[Email]], [[Home Assistant]] (plugin), or [[Microsoft Teams]].
+Connect [[Telegram Setup|Telegram]], [[Discord Setup|Discord]], [[Slack Setup|Slack]], [[WhatsApp Setup|WhatsApp]], [[Signal Setup|Signal]], [[Email Setup|Email]], [[Home Assistant Integration|Home Assistant]] (plugin), or [[Microsoft Teams Setup|Microsoft Teams]].
 
 ### Automation and tools
 

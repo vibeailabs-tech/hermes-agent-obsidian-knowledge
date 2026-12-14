@@ -1,5 +1,5 @@
 ---
-title: "Switching to a Source Install"
+title: "Switching to a source install"
 type: source
 tags:
   - hermes
@@ -8,11 +8,9 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/switching-to-source"
 aliases:
   - "switching-to-source"
+  - "Switching to a Source Install"
 description: "Run a separate source checkout without overwriting packaged files or losing track of user data"
 ---
-
-# Switching to a Source Install
-
 # Switching to a source install
 
 A source checkout and a packaged app are separate installations. A bundled
@@ -64,7 +62,7 @@ Do not clone into a signed app package or overwrite the packaged runtime.
 
 ## 3. Prepare the source runtime
 
-Read the [[Package Management#Developer workflow|developer workflow]]
+Read the [[Package management#Developer workflow|developer workflow]]
 for native build prerequisites and current bootstrap limitations. Select your
 intended `HERMES_HOME` before preparation, then activate. Activation runs the
 bootstrap itself:
@@ -94,7 +92,7 @@ refuses outside the worktree.
 
 For test dependencies and manual environments, use the
 [[Contributing|development setup]].
-See [[Package Management|Package management]] for selected Python
+See [[Package management]] for selected Python
 generations and writable tool storage.
 
 ## 4. Select data deliberately
@@ -146,7 +144,7 @@ or the source procedure above where the host supports it.
 
 The Termux distribution is a bionic APT package. The desktop/server source
 bootstrap is not its supported development or repair route. Use the
-[[Android - Termux|Termux guide]] for its package and build boundaries.
+[[Hermes on Android with Termux|Termux guide]] for its package and build boundaries.
 
 ## Switch back without assuming a downgrade is safe
 

@@ -234,6 +234,6 @@ hermes auth logout minimax-oauth
 ## See Also
 
 - [[LLM and Model Providers|AI Providers reference]]
-- [[Environment Variables]]
+- [[Environment Variables Reference]]
 - [[Hermes Agent Configuration|Configuration]]
 - [[CLI Commands Reference|hermes doctor]]

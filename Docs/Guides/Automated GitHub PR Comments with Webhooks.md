@@ -10,7 +10,6 @@ aliases:
   - "webhook-github-pr-review"
 description: "Connect Hermes to GitHub so it automatically fetches PR diffs, reviews code changes, and posts comments — triggered by webhooks with no manual prompting"
 ---
-
 # Automated GitHub PR Comments with Webhooks
 
 This guide walks you through connecting Hermes Agent to GitHub so it automatically fetches a pull request's diff, analyzes the code changes, and posts a comment — triggered by a webhook event with no manual prompting.
@@ -18,7 +17,7 @@ This guide walks you through connecting Hermes Agent to GitHub so it automatical
 When a PR is opened or updated, GitHub sends a webhook POST to your Hermes instance. Hermes runs the agent with a prompt that instructs it to retrieve the diff via the `gh` CLI, and the response is posted back to the PR thread.
 
 > [!tip] Want a simpler setup without a public endpoint?
-> If you don't have a public URL or just want to get started quickly, check out [[Tutorial - GitHub PR Review Agent|Build a GitHub PR Review Agent]] — uses cron jobs to poll for PRs on a schedule, works behind NAT and firewalls.
+> If you don't have a public URL or just want to get started quickly, check out [[Tutorial - Build a GitHub PR Review Agent|Build a GitHub PR Review Agent]] — uses cron jobs to poll for PRs on a schedule, works behind NAT and firewalls.
 
 > [!info] Reference docs
 > For the full webhook platform reference (all config options, delivery types, dynamic subscriptions, security model) see [[Webhooks]].
@@ -169,6 +168,7 @@ curl -s -X POST http://localhost:8644/webhooks/github-pr-review \
   -H "X-Hub-Signature-256: $SIG" \
   -d "$BODY"
 # Expected: {"status":"accepted","route":"github-pr-review","event":"pull_request","delivery_id":"..."}
+# Re-sending the identical BODY returns "status":"duplicate"; change a field (e.g. "number") to send a new delivery.
 ```
 
 Then watch the agent run:
@@ -284,7 +284,7 @@ GitLab payload fields differ from GitHub's — e.g. `{object_attributes.title}` 
 - **Never use `INSECURE_NO_AUTH`** in production — it disables signature validation entirely. It is only for local development.
 - **Rotate your webhook secret** periodically and update it in both GitHub (webhook settings) and your `config.yaml`.
 - **Rate limiting** is 30 req/min per route by default (configurable via `extra.rate_limit`). Exceeding it returns `429`.
-- **Duplicate deliveries** (webhook retries) are deduplicated via a 1-hour idempotency cache. The cache key is `X-GitHub-Delivery` if present, then `X-Request-ID`, then a random per-request ID. When neither delivery ID header is set, retries are **not** deduplicated.
+- **Duplicate deliveries** (webhook retries and redeliveries) are deduplicated via a 1-hour idempotency cache keyed on a SHA-256 of the signed request body (`X-GitHub-Delivery` is not signed, so it is not the key). Two events with byte-identical bodies count as one.
 - **Prompt injection:** PR titles, descriptions, and commit messages are attacker-controlled. Malicious PRs could attempt to manipulate the agent's actions. Run the gateway in a sandboxed environment (Docker, VM) when exposed to the public internet.
 
 ---
@@ -331,7 +331,7 @@ platforms:
 
 ## What's Next?
 
-- **[[Tutorial - GitHub PR Review Agent|Cron-Based PR Reviews]]** — poll for PRs on a schedule, no public endpoint needed
+- **[[Tutorial - Build a GitHub PR Review Agent|Cron-Based PR Reviews]]** — poll for PRs on a schedule, no public endpoint needed
 - **[[Webhooks|Webhook Reference]]** — full config reference for the webhook platform
 - **[[Build a Hermes Plugin|Build a Plugin]]** — package review logic into a shareable plugin
 - **[[Agents - Running Multiple Agents|Agents]]** — run a dedicated reviewer agent with its own memory and config

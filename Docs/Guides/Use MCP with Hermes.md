@@ -14,7 +14,7 @@ description: "A practical guide to connecting MCP servers to Hermes Agent, filte
 # Use MCP with Hermes
 
 Python dependency commands on this page use a
-[[Package Management#Developer workflow|PM-prepared source checkout]].
+[[Package management#Developer workflow|PM-prepared source checkout]].
 After a dependency change, reactivate the checkout and restart Hermes.
 
 This guide shows how to actually use MCP with Hermes Agent in day-to-day workflows.

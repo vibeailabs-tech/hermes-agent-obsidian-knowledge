@@ -77,7 +77,7 @@ All settings go under `platforms.msgraph_webhook.extra`:
 | `max_seen_receipts` | `5000` | Dedupe cache size for notification IDs. Oldest entries evicted when the cap is hit. |
 | `allowed_source_cidrs` | `[]` | Required for non-loopback binds. Leave empty only when the listener is bound to loopback and fronted by a local tunnel / reverse proxy. |
 
-Most settings also have an equivalent env var (`MSGRAPH_WEBHOOK_*`) that merges into the config at gateway startup (the exception is `host`, which is config-only — see the note above) — see the [[Environment Variables#Microsoft Graph (Teams Meetings)|environment variables reference]].
+Most settings also have an equivalent env var (`MSGRAPH_WEBHOOK_*`) that merges into the config at gateway startup (the exception is `host`, which is config-only — see the note above) — see the [[Environment Variables Reference#Microsoft Graph (Teams Meetings)|environment variables reference]].
 
 ## Security Hardening
 
@@ -145,5 +145,5 @@ Status code table:
 ## Related Docs
 
 - [[Register a Microsoft Graph Application]] — Azure app registration prereq
-- [[Environment Variables#Microsoft Graph (Teams Meetings)|Environment Variables → Microsoft Graph]] — full env var list
-- [[Microsoft Teams|Microsoft Teams bot setup]] — the different platform that lets users chat with Hermes in Teams
+- [[Environment Variables Reference#Microsoft Graph (Teams Meetings)|Environment Variables → Microsoft Graph]] — full env var list
+- [[Microsoft Teams Setup|Microsoft Teams bot setup]] — the different platform that lets users chat with Hermes in Teams

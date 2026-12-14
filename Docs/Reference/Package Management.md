@@ -1,5 +1,5 @@
 ---
-title: "Package Management"
+title: "Package management"
 type: source
 tags:
   - hermes
@@ -8,11 +8,9 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/reference/package-management"
 aliases:
   - "package-management"
+  - "Package Management"
 description: "PM tool pins, Python environments, optional dependencies, and installation ownership"
 ---
-
-# Package Management
-
 # Package management
 
 `hermes pm` manages Hermes tool binaries and Python dependency environments.
@@ -107,7 +105,7 @@ use the recorded extra selection as their baseline.
 Termux uses a separate bionic build and a sealed APT package. Docker bakes its
 runtime into the image and disables on-demand dependency installation. Nix
 provides its runtime through derivations. See the
-[[Android - Termux|Termux]], [[Hermes Docker Setup|Docker]], and
+[[Hermes on Android with Termux|Termux]], [[Hermes Docker Setup|Docker]], and
 [[Nix & NixOS Setup|Nix]] guides for their limits.
 
 ## Writable state
@@ -768,7 +766,11 @@ Nexus). The bytes must match the lock's SHA256 before PM uses them, a plain-http
 download over 256 MiB is abandoned, and a plain-http redirect must stay on the
 registry's host. When the registry is unreachable, lacks the file, sends too much
 or redirects elsewhere, PM falls back to its own pinned HTTPS archive. Every other
-download stays HTTPS-only.
+download stays HTTPS-only. To refuse the plain-http registry too, set
+`security.require_https_downloads: true` in `config.yaml` (`hermes config set
+security.require_https_downloads true`): PM then fails the download with
+`refusing non-https url` instead of using it, so point `registry=` at an
+`https://` mirror.
 
 ## Diagnostics
 

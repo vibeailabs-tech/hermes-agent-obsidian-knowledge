@@ -17,7 +17,7 @@ Gateway là một process. Mỗi nền tảng là một adapter. Allowlist nằm
 
 Bắt đầu ở [[Messaging Gateway]].
 
-Kênh hay dùng: [[Telegram]], [[Discord]], [[Slack]], [[WhatsApp]], [[Signal]], [[Email]].
+Kênh hay dùng: [[Telegram Setup]], [[Discord Setup]], [[Slack Setup]], [[WhatsApp Setup]], [[Signal Setup]], [[Email Setup]].
 
 Sự kiện từ GitHub hoặc GitLab đẩy vào agent: [[Webhooks]]. Gửi stdout của script ra kênh: [[Pipe Script Output to Messaging Platforms]].
 

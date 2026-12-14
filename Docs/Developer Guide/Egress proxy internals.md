@@ -325,4 +325,4 @@ The CLI uses argparse, so `--help` is a good first probe for "did my new flag re
 - Docker backend internals: [[Hermes Docker Setup|Docker]]
 - Bitwarden Secrets Manager integration: [[Bitwarden Secrets Manager|`hermes secrets bitwarden`]]
 - CLI command reference: [[CLI Commands Reference#`hermes egress`]]
-- Sandbox-injected environment variables: [[Environment Variables#Egress proxy (sandbox-injected)]]
+- Sandbox-injected environment variables: [[Environment Variables Reference#Egress proxy (sandbox-injected)]]

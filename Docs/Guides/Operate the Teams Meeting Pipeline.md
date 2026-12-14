@@ -13,7 +13,7 @@ description: "Runbook, go-live checklist, and operator worksheet for the Microso
 
 # Operate the Teams Meeting Pipeline
 
-Use this guide after you have already installed the `teams-pipeline` catalog plugin (`hermes plugins install teams-pipeline --enable`) and enabled the feature from [[Teams Meetings]].
+Use this guide after you have already installed the `teams-pipeline` catalog plugin (`hermes plugins install teams-pipeline --enable`) and enabled the feature from [[Microsoft Teams Meetings]].
 
 This page covers:
 - operator CLI flows
@@ -304,5 +304,5 @@ Use this before changing the deployment:
 
 ## Related Docs
 
-- [[Teams Meetings|Teams Meetings setup]]
-- [[Microsoft Teams|Microsoft Teams bot setup]]
+- [[Microsoft Teams Meetings|Teams Meetings setup]]
+- [[Microsoft Teams Setup|Microsoft Teams bot setup]]

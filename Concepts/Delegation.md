@@ -17,4 +17,4 @@ Trang tính năng: [[Subagent Delegation]]. Khi nào dùng: [[Delegation & Paral
 
 Việc phải sống qua restart, hoặc phải dừng để người duyệt, đi bằng [[Kanban]], không bằng delegation.
 
-Gộp nhiều bước tool vào một lượt model thì dùng `execute_code`: [[Code Execution]].
+Gộp nhiều bước tool vào một lượt model thì dùng `execute_code`: [[Code Execution (Programmatic Tool Calling)]].

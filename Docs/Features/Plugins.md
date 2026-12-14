@@ -8,7 +8,6 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins"
 description: "Extend Hermes with custom tools, hooks, and integrations via the plugin system"
 ---
-
 # Plugins
 
 Hermes has a plugin system for adding custom tools, hooks, and integrations without modifying core code.
@@ -123,17 +122,17 @@ Every `ctx.*` API below is available inside a plugin's `register(ctx)` function.
 | Gate on env vars | `requires_env: [API_KEY]` in plugin.yaml — prompted during `hermes plugins install` |
 | Distribute via pip | `[project.entry-points."hermes_agent.plugins"]` |
 | Register a gateway platform (Discord, Telegram, IRC, …) | `ctx.register_platform(name, label, adapter_factory, check_fn, ...)` — see [[Adding a Platform Adapter|Adding Platform Adapters]] |
-| Register an image-generation backend | `ctx.register_image_gen_provider(provider)` — see [[Image Generation Provider Plugins]] |
+| Register an image-generation backend | `ctx.register_image_gen_provider(provider)` — see [[Building an Image Generation Provider Plugin|Image Generation Provider Plugins]] |
 | Register a delegation strategy (how each `delegate_task` subagent is routed) | `ctx.register_delegation_provider(provider)` — see [[Delegation Provider Plugins]] |
-| Register a video-generation backend | `ctx.register_video_gen_provider(provider)` — see [[Video Generation Provider Plugins]] |
-| Register a context-compression engine | `ctx.register_context_engine(engine)` — see [[Context Engine Plugins]] |
+| Register a video-generation backend | `ctx.register_video_gen_provider(provider)` — see [[Building a Video Generation Provider Plugin|Video Generation Provider Plugins]] |
+| Register a context-compression engine | `ctx.register_context_engine(engine)` — see [[Building a Context Engine Plugin|Context Engine Plugins]] |
 | Register a terminal execution backend (cloud sandbox) | `ctx.register_terminal_environment_provider(provider)` — see [[Terminal Environment Provider Plugins|Terminal Environment Plugins]] |
 | Register a computer-use driver | `ctx.register_computer_use_provider(provider)` — selected by `computer_use.backend`; see [[Build a Hermes Plugin#Computer-use backend plugins]] |
 | Route human approval prompts | `ctx.register_approval_transport(name, present_fn)` — see [[Plugins#Approval transports]] |
-| Register a memory backend | Subclass `MemoryProvider` in `plugins/memory/<name>/__init__.py` — see [[Memory Provider Plugins]] (uses a separate discovery system) |
+| Register a memory backend | Subclass `MemoryProvider` in `plugins/memory/<name>/__init__.py` — see [[Building a Memory Provider Plugin|Memory Provider Plugins]] (uses a separate discovery system) |
 | Run a host-owned LLM call | `ctx.llm.complete(...)` / `ctx.llm.complete_structured(...)` — borrow the user's active model + auth for a one-shot completion with optional JSON schema validation. See [[Plugin LLM Access]] |
 | Call an MCP tool (capability-gated) | `ctx.call_mcp(server, tool, arguments, timeout=30)` — see [[Plugins#Calling MCP servers from plugins]] |
-| Register an inference backend (LLM provider) | `register_provider(ProviderProfile(...))` in `plugins/model-providers/<name>/__init__.py` — see [[Model Provider Plugins]] (uses a separate discovery system) |
+| Register an inference backend (LLM provider) | `register_provider(ProviderProfile(...))` in `plugins/model-providers/<name>/__init__.py` — see [[Building a Model Provider Plugin|Model Provider Plugins]] (uses a separate discovery system) |
 
 > [!note] Slash command handlers run in the gateway
 > A `/command` registered with `ctx.register_command()` runs in the gateway process that owns the session, beside the plugin's hooks, tools and MCP servers. That includes commands typed in the classic `hermes chat` CLI. So a handler should:
@@ -386,13 +385,13 @@ The table above shows the four plugin categories, but within "General plugins" t
 | A **slash command** for the CLI / gateway | Python plugin — `ctx.register_command()` | [[Build a Hermes Plugin]] · [[Extending the CLI]] |
 | A **subcommand** for `hermes <thing>` | Python plugin — `ctx.register_cli_command()` | [[Extending the CLI]] |
 | A bundled **skill** that your plugin ships | Python plugin — `ctx.register_skill()` | [[Creating Skills]] |
-| An **inference backend** (LLM provider: OpenAI-compat, Codex, Anthropic-Messages, Bedrock) | Provider plugin — `register_provider(ProviderProfile(...))` in `plugins/model-providers/<name>/` | **[[Model Provider Plugins]]** · [[Adding Providers]] |
+| An **inference backend** (LLM provider: OpenAI-compat, Codex, Anthropic-Messages, Bedrock) | Provider plugin — `register_provider(ProviderProfile(...))` in `plugins/model-providers/<name>/` | **[[Building a Model Provider Plugin|Model Provider Plugins]]** · [[Adding Providers]] |
 | A **gateway channel** (Discord / Telegram / IRC / Teams / etc.) | Platform plugin — `ctx.register_platform()` in `plugins/platforms/<name>/` | [[Adding a Platform Adapter|Adding Platform Adapters]] |
-| A **memory backend** (Honcho, Mem0, Supermemory, …) | Memory plugin — subclass `MemoryProvider` in `plugins/memory/<name>/` | [[Memory Provider Plugins]] |
-| A **context-compression strategy** | Context-engine plugin — `ctx.register_context_engine()` | [[Context Engine Plugins]] |
-| An **image-generation backend** (DALL·E, SDXL, …) | Backend plugin — `ctx.register_image_gen_provider()` | [[Image Generation Provider Plugins]] |
+| A **memory backend** (Honcho, Mem0, Supermemory, …) | Memory plugin — subclass `MemoryProvider` in `plugins/memory/<name>/` | [[Building a Memory Provider Plugin|Memory Provider Plugins]] |
+| A **context-compression strategy** | Context-engine plugin — `ctx.register_context_engine()` | [[Building a Context Engine Plugin|Context Engine Plugins]] |
+| An **image-generation backend** (DALL·E, SDXL, …) | Backend plugin — `ctx.register_image_gen_provider()` | [[Building an Image Generation Provider Plugin|Image Generation Provider Plugins]] |
 | A **delegation strategy** (an agent or named model per subagent) | Backend plugin — `ctx.register_delegation_provider()`, selected by `delegation.backend` | [[Delegation Provider Plugins]] |
-| A **video-generation backend** (Veo, Kling, Pixverse, Grok-Imagine, Runway, …) | Backend plugin — `ctx.register_video_gen_provider()` | [[Video Generation Provider Plugins]] |
+| A **video-generation backend** (Veo, Kling, Pixverse, Grok-Imagine, Runway, …) | Backend plugin — `ctx.register_video_gen_provider()` | [[Building a Video Generation Provider Plugin|Video Generation Provider Plugins]] |
 | A **computer-use driver** (desktop control behind the `computer_use` tool) | Single-select provider plugin — `ctx.register_computer_use_provider()`, selected by `computer_use.backend` | [[Build a Hermes Plugin#Computer-use backend plugins]] |
 | A **TTS backend** (any CLI — Piper, VoxCPM, Kokoro, xtts, voice-cloning scripts, …) | Config-driven (recommended) — declare under `tts.providers.<name>` with `type: command` in `config.yaml`. OR Python backend plugin — `ctx.register_tts_provider()` for Python-SDK / streaming engines that need more than a shell template. | [[Voice & TTS#Custom command providers|TTS Setup]] · [[Voice & TTS#Python plugin providers|Python plugin guide]] |
 | An **STT backend** (any CLI — whisper.cpp, custom whisper binary, local ASR CLI) | Config-driven (recommended) — declare under `stt.providers.<name>` with `type: command` in `config.yaml`, or set `HERMES_LOCAL_STT_COMMAND` for the legacy single-command escape hatch. OR Python backend plugin — `ctx.register_transcription_provider()` for Python-SDK engines (OpenRouter, SenseAudio, Gemini-STT, etc.). | [[Voice & TTS#STT custom command providers|STT Setup]] · [[Voice & TTS#Python plugin providers (STT)|Python plugin guide]] |
@@ -483,9 +482,15 @@ it prints the list and updates nothing unless you pass `--yes`; with `--yes`,
 consent prompts fail closed as in any non-interactive update (new
 capabilities stay ungranted, a widened catalog pin is not applied).
 
-By default, plugins only update when you run `hermes plugins update`. Turning
-on auto-update (`plugins.auto_apply: true`) lets the gateway's scheduled check
-apply the same catalog re-pins and tracked Git pulls on its own. Both routes
+Auto-update is on by default (`plugins.auto_apply: true`): the gateway's
+scheduled check applies the same catalog re-pins and tracked Git pulls on its
+own. To turn it off, run `hermes plugins auto-update off` (or use the
+**Auto-update** switch on the Desktop Plugins tab, or set
+`plugins.auto_apply: false`); plugins then only update when you run
+`hermes plugins update`. A value you set explicitly is kept. The next chat
+you open, in any app, starts with a one-time notice naming each plugin that
+was updated (old → new commit), and each one that needs your review with the
+command to run. Both routes
 use the update security scan, and an unattended update never accepts a widened
 catalog pin or Git update (new tools, hooks, capabilities), new capabilities or a caution scan verdict on a Git update: those
 wait for you to run the update yourself. (A catalog re-pin accepts a caution
@@ -495,7 +500,15 @@ nor a catalog plugin you installed with `--ref` at a commit other than its
 catalog pin: that stays on the commit you chose until you name it
 (`hermes plugins update <name>`); every Update all, `hermes plugins update`
 with no name included, skips it. A `--ref` equal to the catalog pin is recorded
-as an ordinary catalog install, so auto-update moves it with the catalog. It runs on the gateway's housekeeping thread, so it
+as an ordinary catalog install, so auto-update moves it with the catalog.
+Auto-update never moves a catalog plugin to an older commit: when the live
+catalog cannot be downloaded (offline, or slower than its 60-second download
+budget) and the catalog shipped with your Hermes is older than the install, the
+update is reported as unknown and nothing changes. New Python dependencies
+are never installed unattended either: that update waits for
+`hermes plugins update <name>` in a terminal. While `hermes update` has
+replaced the code under a running gateway, the gateway waits for its restart
+before applying plugin updates. It runs on the gateway's housekeeping thread, so it
 never delays starting a session, and an offline check costs one warning.
 Code the scheduled check updates loads in new sessions; a running session keeps
 the code it already imported. The setting is per agent.
@@ -521,7 +534,7 @@ changes nothing.
 `hermes update` can move catalog pins. Installed catalog plugins stay on their
 old pin until updated, so the update names them for every agent and asks
 that agent's gateway to check again on its next tick (which applies them
-when auto-update is on).
+unless auto-update is off).
 
 If a manifest changes or introduces `update_url`, Hermes refuses the new address
 until you approve it with `hermes plugins trust-update-url NAME`. This is a
@@ -550,7 +563,7 @@ environment. Fix or remove the offending file; an empty `config.yaml` is fine.
 
 Ordinary Hermes application updates preserve user plugin directories, including
 wrapper files and external sidecar links. Explicit plugin updates or removals
-can change those files. See [[Package Management|Package management]]
+can change those files. See [[Package management]]
 and the [[Build a Hermes Plugin#Lazy-install optional Python dependencies|plugin authoring guide]].
 ### One-click install links (Desktop)
 
@@ -940,7 +953,8 @@ What changes in `host` mode:
   flight returns a tool error and Hermes restarts the host and reloads its plugins (bounded retries).
 - **A few surfaces need in-process code** and fail that plugin with a clear reason instead of loading:
   gateway platform adapters (`register_platform`), approval transports, Telegram/platform handlers,
-  model-provider profiles that build their own SDK client (`create_client`), terminal backends (the
+  model-provider profiles that build their own SDK client (`create_client`; only that profile is refused,
+  the plugin's other profiles keep running in the host), terminal backends (the
   backend's commands fail with this reason; the `singularity` plugin is one), streaming and websocket
   dashboard endpoints, and plugins that monkeypatch Hermes modules. Run those with `isolation: in_process`.
 - **No cookies.** A hosted plugin's API answers are served from the gateway's own address, so Hermes
@@ -1070,7 +1084,7 @@ because the message can only reach the conversation that already invoked the plu
 ## Posting a card
 
 > [!warning] Experimental
-> `ctx.post_card` is experimental, like [[Plugin LLM Access|`ctx.fork_session`]]:
+> `ctx.post_card` is experimental, like [[Plugin LLM Access#Forking the session's own agent (`ctx.fork_session`)|`ctx.fork_session`]]:
 > the card shape and the result codes may change in a later release. Keep the call inside one small
 > function of your plugin that returns plain data. Treat a definite refusal as "no card", but never
 > fall back on an uncertain result as described below.
@@ -1105,7 +1119,7 @@ and `await ctx.apost_card(...)` on the gateway's event loop. It never raises.
 
 - `text` (1 to 2,000 characters) is required. It is what every surface without the plugin's card shows.
   It is never shown to the model.
-- `directive` is optional. It names a [[Desktop Plugin SDK (@hermes - plugin-sdk)|transcript directive]] that
+- `directive` is optional. It names a [[Desktop Plugin SDK|transcript directive]] that
   the plugin's Desktop half registers in `transcript.directives`. Desktop renders that component with
   `attrs` (string values, at most 16 keys, 2,048 characters in all). If no plugin claims the name, the text
   is shown. The model never sees `attrs` either.

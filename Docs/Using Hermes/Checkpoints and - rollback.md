@@ -1,5 +1,5 @@
 ---
-title: "Checkpoints and /rollback"
+title: "Checkpoints and `/rollback`"
 type: source
 tags:
   - hermes
@@ -11,8 +11,7 @@ aliases:
   - "Checkpoints and /rollback"
 description: "Filesystem safety nets for destructive operations using shadow git repos and automatic snapshots"
 ---
-
-# Checkpoints and /rollback
+# Checkpoints and `/rollback`
 
 Hermes Agent can automatically snapshot your project before **destructive operations** and restore it with a single command. Checkpoints are **opt-in** as of v2 — most users never use `/rollback`, and the shadow-store storage is non-trivial over time, so the default is off.
 

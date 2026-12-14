@@ -118,7 +118,7 @@ Short-lived status-bar notices carry their own leading glyph, set by severity:
 
 ## Goals
 
-Goal lifecycle notices (from [[Persistent Goals|goals]]) lead with their state:
+Goal lifecycle notices (from [[Persistent Goals ( - goal)|goals]]) lead with their state:
 
 | Symbol | Meaning |
 |--------|---------|

@@ -151,6 +151,6 @@ So lane authors don't have to reimplement these:
 
 ## Related
 
-- [[Kanban (Multi-Agent Board)|Kanban overview]] — the user-facing intro.
+- [[Kanban — Multi-Agent Collaboration|Kanban overview]] — the user-facing intro.
 - [[Kanban tutorial]] — walkthrough with the dashboard open.
 - [`KANBAN_GUIDANCE`](https://github.com/NousResearch/hermes-agent/blob/main/agent/prompt_builder.py) — the worker + orchestrator lifecycle injected into every kanban worker's system prompt.

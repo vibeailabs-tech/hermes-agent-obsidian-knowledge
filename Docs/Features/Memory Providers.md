@@ -822,4 +822,4 @@ is now an unsupported Hermes Labs plugin. Your config, data directory and keys s
 
 ## Building a Memory Provider
 
-See the [[Memory Provider Plugins|Developer Guide: Memory Provider Plugins]] for how to create your own.
+See the [[Building a Memory Provider Plugin|Developer Guide: Memory Provider Plugins]] for how to create your own.
