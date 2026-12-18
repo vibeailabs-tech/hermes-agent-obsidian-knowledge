@@ -6,8 +6,6 @@ tags:
   - source
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/manage-hermes-cloud-with-mcp"
-aliases:
-  - "manage-hermes-cloud-with-mcp"
 description: "Connect Hermes Agent to the Nous Portal MCP server so your local agent can list, start, stop, and manage your Hermes Cloud instances conversationally"
 ---
 

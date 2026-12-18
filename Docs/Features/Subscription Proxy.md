@@ -6,10 +6,9 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/subscription-proxy"
-aliases:
-  - "subscription-proxy"
 description: "Use your Nous Portal subscription (or other OAuth provider) as an OpenAI-compatible endpoint for external apps"
 ---
+
 # Subscription Proxy
 
 The subscription proxy is a local HTTP server that lets external apps —

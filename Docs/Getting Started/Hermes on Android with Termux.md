@@ -12,6 +12,7 @@ aliases:
   - "Android - Termux"
 description: "Install Hermes Agent on Android from its signed Termux APT repository"
 ---
+
 # Hermes on Android with Termux
 
 > [!danger] Termux is currently broken

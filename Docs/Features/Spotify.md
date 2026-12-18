@@ -6,6 +6,7 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/spotify"
+description: "Hermes can control Spotify — playback, queue, search, playlists, saved tracks/albums, and listening history — through the official spotify plugin from the plugin catalog. It uses Spotify's Web API with PKCE OAuth. The plugin is maintained by Nous Research in NousResearch/hermes-official-plugins and is not part of Hermes core. Tokens are stored in ~/.hermes/auth.json and refreshed automatically on 401; you only log in once per machine (refresh tokens expire after ~6 months; re-run hermes spotify login when they do)."
 ---
 
 # Spotify

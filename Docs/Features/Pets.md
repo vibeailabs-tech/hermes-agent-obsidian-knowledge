@@ -11,6 +11,7 @@ aliases:
   - "Pets (Petdex Mascots)"
 description: "Adopt an animated mascot that reacts to agent activity across the CLI, TUI, and desktop app"
 ---
+
 # Pets
 
 Hermes can show an animated **pet** — a small mascot sprite that reacts to what

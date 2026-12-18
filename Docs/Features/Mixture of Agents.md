@@ -6,10 +6,9 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/mixture-of-agents"
-aliases:
-  - "mixture-of-agents"
 description: "Create named MoA presets that appear as selectable models under the Mixture of Agents provider"
 ---
+
 # Mixture of Agents
 
 Mixture of Agents is a virtual model provider. Each named MoA preset appears as a selectable model under the `moa` provider.
@@ -179,7 +178,7 @@ moa:
   aggregator still receives the raw advisor text, so answer quality is
   unaffected.
 - `full` — additionally redacts the advisor text injected into the
-  aggregator prompt (and the one-shot `/moa` synthesis input).
+  aggregator prompt.
 
 Credential shapes (API-key prefixes, JWTs, private keys, DB connection
 strings) are masked by Hermes' central secret redactor; the MoA filter adds

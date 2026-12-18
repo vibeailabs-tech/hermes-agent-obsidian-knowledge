@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/simplex"
 aliases:
   - "simplex"
+description: "SimpleX Chat is a private, decentralised messaging platform where users own their contacts and groups. Unlike other platforms, SimpleX assigns no persistent user IDs — every contact is identified by an opaque internal ID generated at connection time, which makes it one of the most private messengers available."
 ---
 
 # SimpleX Chat
@@ -175,7 +176,7 @@ cronjob(
 Or target a specific contact via the cron job's `deliver:` field, or from a shell script with the [[Pipe Script Output to Messaging Platforms|`hermes send` CLI]]:
 
 ```bash
-hermes send simplex:<contact-id> "Done!"
+hermes send --to simplex:<contact-id> "Done!"
 ```
 
 ## Privacy notes

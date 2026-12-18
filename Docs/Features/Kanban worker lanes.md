@@ -6,8 +6,7 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban-worker-lanes"
-aliases:
-  - "kanban-worker-lanes"
+description: "A worker lane is a class of process that the kanban dispatcher can route tasks to. Each lane has an identity (the assignee string), a spawn mechanism, and a contract for what it must do with the task once spawned."
 ---
 
 # Kanban worker lanes

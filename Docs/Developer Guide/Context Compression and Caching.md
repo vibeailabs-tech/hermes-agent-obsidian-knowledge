@@ -6,9 +6,9 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching"
-aliases:
-  - "context-compression-and-caching"
+description: "Hermes Agent uses a dual compression system and Anthropic prompt caching to manage context window usage efficiently across long conversations."
 ---
+
 # Context Compression and Caching
 
 Hermes Agent uses a dual compression system and Anthropic prompt caching to

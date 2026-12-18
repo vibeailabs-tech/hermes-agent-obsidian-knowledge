@@ -11,6 +11,7 @@ aliases:
   - "Teams Meetings"
 description: "Set up the Microsoft Teams meeting summary pipeline with Microsoft Graph webhooks"
 ---
+
 # Microsoft Teams Meetings
 
 Use the Teams meeting pipeline when you want Hermes to ingest Microsoft Graph meeting events, fetch transcripts first, fall back to recordings plus STT when needed, and deliver a structured summary to downstream sinks.

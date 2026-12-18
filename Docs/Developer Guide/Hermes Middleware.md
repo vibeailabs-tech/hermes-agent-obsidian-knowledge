@@ -11,6 +11,7 @@ aliases:
   - "Middleware"
 description: "Behavior-changing plugin middleware for LLM and tool calls: contract, execution order, examples"
 ---
+
 # Hermes Middleware
 
 Hermes middleware is the behavior-changing companion to observer hooks.

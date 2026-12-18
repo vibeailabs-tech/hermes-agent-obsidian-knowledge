@@ -11,6 +11,7 @@ aliases:
   - "Context Engine Plugins"
 description: "How to build a context engine plugin that replaces the built-in ContextCompressor"
 ---
+
 # Building a Context Engine Plugin
 
 Context engine plugins replace the built-in `ContextCompressor` with an alternative strategy for managing conversation context. For example, a Lossless Context Management (LCM) engine that builds a knowledge DAG instead of lossy summarization.

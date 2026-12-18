@@ -10,8 +10,10 @@ aliases:
   - "daily-briefing-bot"
   - "Tutorial: Daily Briefing Bot"
   - "Tutorial - Daily Briefing Bot"
+  - "Tutorial: Build a Daily Briefing Bot"
 description: "Build an automated daily briefing bot that researches topics, summarizes findings, and delivers them to Telegram or Discord every morning"
 ---
+
 # Tutorial: Build a Daily Briefing Bot
 
 In this tutorial, you'll build a personal briefing bot that wakes up every morning, researches topics you care about, summarizes the findings, and delivers a concise briefing straight to your Telegram or Discord.
@@ -242,7 +244,7 @@ Or ask conversationally:
 Remove my morning briefing cron job.
 ```
 
-Hermes will use `cronjob(action="list")` to find it and `cronjob(action="remove")` to delete it.
+Hermes will use `cronjob_manage(action="list")` to find it and `cronjob_manage(action="remove")` to delete it.
 
 ### Check Gateway Status
 

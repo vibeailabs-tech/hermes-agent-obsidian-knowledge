@@ -11,6 +11,7 @@ aliases:
   - "State DB Recovery"
 description: "How Hermes recovers state.db when the FTS index or the file itself is corrupt"
 ---
+
 # State database and FTS recovery
 
 For the user-facing walkthrough (what to stop, what the files beside `state.db` are, why

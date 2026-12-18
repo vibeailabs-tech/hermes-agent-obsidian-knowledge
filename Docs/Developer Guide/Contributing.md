@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/contributing"
 description: "How to contribute to Hermes Agent — dev setup, code style, PR process"
 ---
+
 # Contributing
 
 Thank you for contributing to Hermes Agent! This guide covers setting up your dev environment, understanding the codebase, and getting your PR merged.

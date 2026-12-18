@@ -6,6 +6,7 @@ tags:
   - source
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/ntfy"
+description: "ntfy is a simple HTTP-based pub-sub notification service. It works with the free public server at ntfy.sh or any self-hosted instance, and supports any client that can make HTTP requests — phones, browsers, scripts, watches."
 ---
 
 # ntfy
@@ -98,7 +99,7 @@ cronjob(
 Or target a specific topic explicitly via the cron job's `deliver:` field, or from a shell script with the [[Pipe Script Output to Messaging Platforms|`hermes send` CLI]]:
 
 ```bash
-hermes send ntfy:alerts-channel "Done!"
+hermes send --to ntfy:alerts-channel "Done!"
 ```
 
 This works even when the cron runs out-of-process from the gateway — the plugin registers a `standalone_sender_fn` that opens its own HTTP connection.

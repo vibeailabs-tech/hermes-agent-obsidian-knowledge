@@ -11,6 +11,7 @@ aliases:
   - "Mattermost"
 description: "Set up Hermes Agent as a Mattermost bot"
 ---
+
 # Mattermost Setup
 
 Hermes Agent integrates with Mattermost as a bot, letting you chat with your AI assistant through direct messages or team channels. Mattermost is a self-hosted, open-source Slack alternative — you run it on your own infrastructure, keeping full control of your data. The bot connects via Mattermost's REST API (v4) and WebSocket for real-time events, processes messages through the Hermes Agent pipeline (including tool use, memory, and reasoning), and responds in real time. It supports text, file attachments, images, and slash commands. Inbound attachments are downloaded only for senders the gateway authorizes, and each is capped by `gateway.max_inbound_media_bytes`.
@@ -232,6 +233,8 @@ By default, the bot only responds in channels when `@mentioned`. You can change 
 |----------|---------|-------------|
 | `MATTERMOST_REQUIRE_MENTION` | `true` | Set to `false` to respond to all messages in channels (DMs always work). |
 | `MATTERMOST_FREE_RESPONSE_CHANNELS` | _(none)_ | Comma-separated channel IDs where the bot responds without `@mention`, even when require_mention is true. |
+
+To route the Mattermost connection through a proxy, set `MATTERMOST_PROXY` (otherwise the standard `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` variables apply). `MATTERMOST_ALLOW_ALL_USERS=true` lets every Mattermost user talk to the bot without an allowlist.
 
 To find a channel ID in Mattermost: open the channel, click the channel name header, and look for the ID in the URL or channel details.
 

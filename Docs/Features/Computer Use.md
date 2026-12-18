@@ -6,8 +6,7 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/computer-use"
-aliases:
-  - "computer-use"
+description: "Hermes Agent can drive your desktop — clicking, typing, scrolling, dragging — in the background on macOS, Windows, and Linux. Your cursor doesn't move, keyboard focus doesn't change, and your virtual desktops / Spaces don't switch on you. You and the agent co-work on the same machine."
 ---
 
 # Computer Use
@@ -57,8 +56,7 @@ display, so it can only ever touch what the terminal can; the sandbox image
 must carry `cua-driver` (`nousresearch/hermes-sandbox:desktop` does). Modal,
 Daytona and Vercel sandboxes cannot host a display yet, so with those
 backends `computer_use` refuses unless `bot_desktop.placement: gateway` opts
-into driving the host. Details: [Agent Screen → Where the screen
-runs](https://hermesagent.com/docs/user-guide/features/bot-screen#where-the-screen-runs).
+into driving the host. Details: [[Agent Screen#Where the screen runs|Agent Screen → Where the screen runs]].
 
 ## Enabling
 
@@ -400,14 +398,14 @@ want every action confirmed.
 
 ## Token efficiency
 
-Screenshots are expensive. Hermes applies four layers of optimisation:
+Screenshots are expensive. Hermes applies three client-side optimizations:
 
 - **Screenshot eviction** — on every provider, screenshots ride each
   request until it would cross a per-request image limit; then the oldest
   batch becomes `[screenshot removed to save context]` placeholders. The
   block limit is 100 images when every image in the request is at most
   2000 px per side (Hermes embeds its own screenshots at 1568 px or less),
-  and 20 when any image is larger, because above 20 images Anthropic holds
+  and 20 when any image is larger or its dimensions are unknown, because above 20 images Anthropic holds
   every image to that stricter per-side cap. A 24 MB image-data budget
   applies either way. Below the limit nothing is rewritten, so the
   prompt-cache prefix survives; at it, one slower turn per batch instead of
@@ -419,14 +417,13 @@ Screenshots are expensive. Hermes applies four layers of optimisation:
   image that has dropped out of the request).
 - **Client-side compression pruning** — the context compressor detects
   multimodal tool results and strips image parts from old ones.
-- **Image-aware token estimation** — each image is counted as ~1500
-  tokens (Anthropic's flat rate) instead of its base64 char length.
-- **Server-side context editing (Anthropic only)** — when active, the
-  adapter enables `clear_tool_uses_20250919` via `context_management` so
-  Anthropic's API clears old tool results server-side.
+- **Image-aware token estimation** — Hermes starts with an estimate of 1,500
+  tokens per image, then uses provider usage to calibrate it for each model
+  and host. The estimate is for context planning, not a billing rate.
 
-A 20-action session on a 1568×900 display typically costs ~30K tokens
-of screenshot context, not ~600K.
+Enabling computer use does not automatically turn on Anthropic’s server-side
+context editing. Screenshots can remain in subsequent requests until Hermes
+retires them or compresses the conversation.
 
 ## Limitations
 

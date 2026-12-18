@@ -11,6 +11,7 @@ aliases:
   - "Web Search Provider Plugins"
 description: "How to build a web-search/extract/crawl backend plugin for Hermes Agent"
 ---
+
 # Building a Web Search Provider Plugin
 
 Web-search provider plugins register a backend that services `web_search`, `web_extract`, and (optionally) deep-crawl tool calls. Built-in providers — Firecrawl, SearXNG, Tavily, Perplexity, Exa, Parallel, Keenable, Brave Search (free tier), xAI, and DDGS — all ship as plugins under `plugins/web/<name>/`. You can add a new one, or override a bundled one, by dropping a directory next to them.

@@ -10,6 +10,7 @@ aliases:
   - "webhook-github-pr-review"
 description: "Connect Hermes to GitHub so it automatically fetches PR diffs, reviews code changes, and posts comments — triggered by webhooks with no manual prompting"
 ---
+
 # Automated GitHub PR Comments with Webhooks
 
 This guide walks you through connecting Hermes Agent to GitHub so it automatically fetches a pull request's diff, analyzes the code changes, and posts a comment — triggered by a webhook event with no manual prompting.

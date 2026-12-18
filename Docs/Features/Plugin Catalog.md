@@ -6,8 +6,6 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/plugin-catalog"
-aliases:
-  - "plugin-catalog"
 description: "Give Hermes new powers with reviewed plugins you can install in one click"
 ---
 

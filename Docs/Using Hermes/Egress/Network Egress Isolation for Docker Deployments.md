@@ -11,6 +11,7 @@ aliases:
   - "Network Egress Isolation (Docker)"
 description: "Segment Docker networks so the agent sandbox can only reach allowlisted hosts"
 ---
+
 # Network Egress Isolation for Docker Deployments
 
 When running Hermes inside Docker, the default `network_mode: host` gives the

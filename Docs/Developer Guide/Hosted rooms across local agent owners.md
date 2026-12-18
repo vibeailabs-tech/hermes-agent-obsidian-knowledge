@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/hosted-profile-owners"
 aliases:
   - "hosted-profile-owners"
+description: "Hosted room execution uses the canonical session authority. Each agent runs its own ordinary gateway process and owns only its own state database. The source room driver contacts destination owners through their private OS-authenticated control sockets; it never launches a legacy session worker or opens a destination database."
 ---
 
 # Hosted rooms across local agent owners

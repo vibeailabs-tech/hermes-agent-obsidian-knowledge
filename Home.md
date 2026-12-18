@@ -7,7 +7,7 @@ tags:
 
 # Hermes Agent — second brain
 
-Bản docs đang giữ, hash, và cách kéo khi trang gốc đổi: xem [[README]]. 255 trang gốc nằm trong `Docs/`. Link nội bộ là wikilink. Khối `:::tip` là callout.
+Bản docs đang giữ, hash, và cách kéo khi trang gốc đổi: xem [[README]]. 259 trang gốc nằm trong `Docs/`. Link nội bộ là wikilink. Khối `:::tip` là callout.
 
 Vault này có ba lớp:
 

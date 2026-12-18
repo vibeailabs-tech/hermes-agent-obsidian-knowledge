@@ -11,6 +11,7 @@ aliases:
   - "Signal"
 description: "Set up Hermes Agent as a Signal messenger bot via signal-cli daemon"
 ---
+
 # Signal Setup
 
 Hermes connects to Signal through the [signal-cli](https://github.com/AsamK/signal-cli) daemon running in HTTP mode. The adapter streams messages in real-time via SSE (Server-Sent Events) and sends responses via JSON-RPC.
@@ -113,6 +114,9 @@ SIGNAL_ALLOWED_USERS=+1234567890,+0987654321    # Comma-separated E.164 numbers 
 # Optional
 SIGNAL_GROUP_ALLOWED_USERS=groupId1,groupId2     # Enable groups (omit to disable, * for all)
 SIGNAL_HOME_CHANNEL=+1234567890                  # Default delivery target for cron jobs
+SIGNAL_REQUIRE_MENTION=false                     # true = in groups, answer only when the bot is @mentioned
+SIGNAL_REACTIONS=true                            # false = no 👀 / outcome reactions on incoming messages
+SIGNAL_IGNORE_STORIES=true                       # false = also process Signal story messages
 ```
 
 Then start the gateway:
@@ -144,6 +148,8 @@ Group access is controlled by the `SIGNAL_GROUP_ALLOWED_USERS` env var:
 | Not set (default) | All group messages are ignored. The bot only responds to DMs. |
 | Set with group IDs | Only listed groups are monitored (e.g., `groupId1,groupId2`). |
 | Set to `*` | The bot responds in any group it's a member of. |
+
+In an allowed group the bot answers every message by default. Set `SIGNAL_REQUIRE_MENTION=true` (or `require_mention: true` under `platforms.signal.extra` in `config.yaml`) to answer only messages that @mention it.
 
 ---
 
@@ -263,3 +269,6 @@ The adapter monitors the SSE connection and automatically reconnects if:
 | `SIGNAL_GROUP_ALLOWED_USERS` | No | — | Group IDs to monitor, or `*` for all (omit to disable groups) |
 | `SIGNAL_ALLOW_ALL_USERS` | No | `false` | Allow any user to interact (skip allowlist) |
 | `SIGNAL_HOME_CHANNEL` | No | — | Default delivery target for cron jobs |
+| `SIGNAL_REQUIRE_MENTION` | No | `false` | In groups, answer only messages that @mention the bot |
+| `SIGNAL_REACTIONS` | No | `true` | React 👀 while processing and with the outcome when done; `false` disables it |
+| `SIGNAL_IGNORE_STORIES` | No | `true` | Skip Signal story messages |

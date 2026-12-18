@@ -11,6 +11,7 @@ aliases:
   - "Which File Does What?"
 description: "SOUL.md vs USER.md vs MEMORY.md vs AGENTS.md — a one-page map of the agent's files, who writes each one, and when the agent actually sees them"
 ---
+
 # Which File Does What?
 
 "I told my agent something and it forgot." "Which file is my agent's brain?" "I edited SOUL.md — why doesn't it know my name?" These questions all come down to the same thing: Hermes Agent is shaped by several markdown files, and each one has a different job. This page maps them all in one place. For depth on any of them, follow the links to [[Persistent Memory]], [[Personality & SOUL.md]], and [[Context Files]].

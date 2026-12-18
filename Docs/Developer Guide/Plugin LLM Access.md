@@ -6,8 +6,6 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/plugin-llm-access"
-aliases:
-  - "plugin-llm-access"
 description: "Run any LLM call from inside a plugin via ctx.llm — chat or structured, sync or async. Host-owned auth, fail-closed trust gate, optional JSON Schema validation."
 ---
 
@@ -724,7 +722,7 @@ plugin, and the turn-scoped `pre_api_request` /
 ## Forking the session's own agent (`ctx.fork_session`)
 
 > [!warning] Experimental
-> `ctx.fork_session` and [[Plugin LLM Access|`ctx.register_idle_task`]] are
+> `ctx.fork_session` and [[Plugin LLM Access#Idle tasks (`ctx.register_idle_task`)|`ctx.register_idle_task`]] are
 > experimental. Their signatures and the fork handle's shape may change in a later release; keep
 > the handle inside one small function of your plugin that returns plain data, and do not store it
 > past the turn. Treat `fork_session` as optional: it returns `None` when the request is refused
@@ -788,8 +786,7 @@ input_budget=None, task=None, timeout=None, on_tool=None)` returns a handle, or 
 when nothing was started.
 
 * `token` is `post_llm_call`'s `side_question_token` (or a slash command's,
-  see [[Plugin LLM Access#From a slash command]]): the [lease
-  rules](#lease-rules) above apply unchanged. One token backs one request
+  see [[Plugin LLM Access#From a slash command]]): the [[Plugin LLM Access#Lease rules|lease rules]] above apply unchanged. One token backs one request
   per turn, a side question *or* a fork, shared by every plugin;
   unattended turns (cron, subagents) get none; another agent's plugin
   gets `None` and does not spend it. A plugin without `llm.session_fork`
@@ -880,8 +877,7 @@ when nothing was started.
   sees a digest of the conversation). A task the plugin did not register
   returns `None`. Without `task` the fork runs on the session's model. A
   lane with `inherit_from="background_review"` follows the user's review
-  model only under `allow_task_override` ([Inheriting a built-in
-  slot](#inheriting-a-built-in-slot)).
+  model only under `allow_task_override` ([[Plugin LLM Access#Inheriting a built-in slot]]).
 * On a runtime Hermes manages locally (the bundled llama-server), the fork
   waits for the machine to go idle like the background review
   (`outcome == "deferred"`); a newer deferred fork of the same plugin for
@@ -1035,10 +1031,10 @@ the turn-scoped `pre_api_request` / `post_api_request`.
 
 ## Idle tasks (`ctx.register_idle_task`)
 
-Experimental, like `fork_session` (see the note [[Plugin LLM Access|above]]).
+Experimental, like `fork_session` (see the note [[Plugin LLM Access#Forking the session's own agent (`ctx.fork_session`)|above]]).
 `ctx.register_idle_task(name, fn, *, interval_hours, min_idle_hours=2, first_run="defer")` runs a
 session-less job of the plugin on the skill curator's idle schedule; the full rules are in
-[[Build a Hermes Plugin|Run a job when Hermes is idle]].
+[[Build a Hermes Plugin#Run a job when Hermes is idle (`ctx.register_idle_task`)|Run a job when Hermes is idle]].
 The contract a task's `fn` is written against:
 
 * `fn` runs on its own thread, in the agent that registered it. The host's poll (gateway

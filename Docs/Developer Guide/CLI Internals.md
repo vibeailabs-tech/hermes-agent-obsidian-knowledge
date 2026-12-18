@@ -6,8 +6,6 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/cli-internals"
-aliases:
-  - "cli-internals"
 description: "How hermes_cli is shaped: slash dispatch, config loaders, the skin engine, the transactional update pipeline, and process-identity rules"
 ---
 

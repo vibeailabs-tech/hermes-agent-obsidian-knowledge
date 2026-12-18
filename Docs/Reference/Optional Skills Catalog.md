@@ -6,10 +6,9 @@ tags:
   - source
   - reference
 source: "https://hermes-agent.nousresearch.com/docs/reference/optional-skills-catalog"
-aliases:
-  - "optional-skills-catalog"
 description: "Official optional skills shipped with hermes-agent — install via hermes skills install official/<category>/<skill>"
 ---
+
 # Optional Skills Catalog
 
 Optional skills ship with hermes-agent under `optional-skills/` but are **not active by default**. Install them explicitly:

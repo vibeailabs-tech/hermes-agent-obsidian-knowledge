@@ -20,7 +20,7 @@ the complete guidelines for getting a plugin in and keeping it there.
 
 The canonical copy of the admission rules is
 [`plugin-catalog/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md)
-in the repository. The [[Build a Hermes Plugin|rules section]] below mirrors it word
+in the repository. The [[Submitting to the Plugin Catalog#Admission rules|rules section]] below mirrors it word
 for word, and a test fails the build if the two drift apart.
 
 ## Before you submit
@@ -37,7 +37,7 @@ for word, and a test fails the build if the two drift apart.
   `ctx.register_*` APIs, provider plugins and the
   [[Desktop Plugin SDK|Desktop plugin SDK]]. Never patch Hermes
   code or Desktop markup at runtime. If the hook you need is missing, see
-  [[Build a Hermes Plugin|Asking for a hook]].
+  [[Submitting to the Plugin Catalog#Asking for a hook]].
 - **Validation passes locally.** Run the same check catalog CI runs, against a
   checkout at the commit you are about to pin:
 

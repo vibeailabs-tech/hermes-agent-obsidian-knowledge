@@ -141,7 +141,9 @@ held by **Hermes itself**, not by the app window:
 
 - **Saved automatically.** Every machine on the account that has a dashboard is
   saved as a connection, so its agents appear in the sidebar. A machine that is
-  no longer listed is shown as missing, never deleted for you.
+  no longer listed is shown as missing, never deleted for you. Hovering a Hermes
+  Cloud machine's name in the sidebar shows **Hermes Cloud Machine**, including
+  a connection you saved by hand that the account linked to a Cloud machine.
 - **Sleeping machines** look and work like any connection: they show as
   available in the sidebar, and opening one, sending it a message or choosing
   **Use machine** wakes it (the first answer can take a little longer). Only
@@ -177,8 +179,7 @@ From the desktop app, the sign-in button on a Remote machine form
 machine) picks the flow by capability probe: a machine that advertises
 `native_pkce` **and** offers a non-password provider runs this system-browser
 PKCE flow, while for a password-only backend Desktop chooses its embedded login
-window rendering the same `/login` form. See [Connecting to a remote
-backend](https://hermesagent.com/docs/user-guide/desktop#connecting-to-a-remote-backend).
+window rendering the same `/login` form. See [[Hermes Desktop#Connecting to a remote backend]].
 
 The relevant endpoints (all public, pre-auth bootstrap, same as the existing
 `/auth/*` OAuth routes):

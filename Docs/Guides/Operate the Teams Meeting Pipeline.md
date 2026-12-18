@@ -13,7 +13,7 @@ description: "Runbook, go-live checklist, and operator worksheet for the Microso
 
 # Operate the Teams Meeting Pipeline
 
-Use this guide after you have already installed the `teams-pipeline` catalog plugin (`hermes plugins install teams-pipeline --enable`) and enabled the feature from [[Microsoft Teams Meetings]].
+Use this guide after you have already installed the `teams-pipeline` catalog plugin (`hermes plugins install teams-pipeline --enable`) and enabled the feature from [[Microsoft Teams Meetings|Teams Meetings]].
 
 This page covers:
 - operator CLI flows

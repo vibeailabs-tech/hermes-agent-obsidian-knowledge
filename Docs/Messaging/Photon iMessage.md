@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/photon"
 aliases:
   - "photon"
+description: "Connect Hermes to iMessage through Photon, a managed service that handles the Apple line allocation and abuse-prevention layer so you don't have to run your own Mac relay."
 ---
 
 # Photon iMessage

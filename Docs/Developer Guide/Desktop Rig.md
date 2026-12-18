@@ -6,8 +6,13 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/desktop-rig"
+aliases:
+  - "desktop-rig"
+  - "Desktop Rig: Before/After Screenshots and Live Tests"
+  - "Desktop Rig - Before - After Screenshots and Live Tests"
 description: "One command that starts headless Desktop legs at any git ref, fake remote machines at any version and a spend-free model, drives scenario scripts over CDP and publishes the shots"
 ---
+
 # Desktop Rig
 
 `just desktop-rig` builds the rig every Desktop before/after screenshot or live test needs, keeps

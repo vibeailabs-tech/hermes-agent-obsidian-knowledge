@@ -6,8 +6,6 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/extending-the-cli"
-aliases:
-  - "extending-the-cli"
 description: "Build wrapper CLIs that extend the Hermes TUI with custom widgets, keybindings, and layout changes"
 ---
 

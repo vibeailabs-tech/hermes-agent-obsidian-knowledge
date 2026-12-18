@@ -6,8 +6,6 @@ tags:
   - source
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents"
-aliases:
-  - "import-from-other-agents"
 description: "One-command import of an OpenClaw (~/.openclaw), Claude Code (~/.claude), OpenAI Codex CLI (~/.codex), Cursor (~/.cursor), Grok Bot or OpenBot setup into Hermes — instructions, rules, allowlists, MCP servers, skills, memories and Grok Bot / OpenBot routines."
 ---
 

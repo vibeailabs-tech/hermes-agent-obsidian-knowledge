@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/bot-screen"
 aliases:
   - "bot-screen"
+description: "On a headless Linux machine (a server, a cloud VM, Hermes Cloud) each agent gets its own desktop: an Xfce screen the agent's computer_use and headed browser act on, streamed live into Hermes Desktop. Watch what the agent does, take over when it hits a login, 2FA prompt, CAPTCHA or payment step, then hand control back and let it continue with the session you just signed in to. The agent keeps working after you close the app or turn off your laptop; the screen lives on that machine, not on your laptop. If the gateway runs its terminal in a sandbox (terminal.backend: docker, ssh, or a streaming plugin backend such as singularity), the screen lives inside that sandbox instead, alongside the shell, so the agent's computer_use and browser never act outside the boundary you drew (see Where the screen runs)."
 ---
 
 # Agent Screen
@@ -96,7 +97,11 @@ reverse proxy's access log may record an already-spent ticket.
   `hermes computer-use screen start` refuses; a screen already running is never
   taken down by this check. A screen nobody uses is stopped after
   `bot_desktop.idle_stop_minutes` (default 30) and comes back on the next use, so
-  an instance pays for a desktop only while something is on it. The screen
+  an instance pays for a desktop only while something is on it. A
+  `computer_use` session unused for that same window also closes its
+  cua-driver, which a terminal sandbox that pauses when idle (Sprites, Modal)
+  needs: the driver's open connection would otherwise keep it awake until the
+  session ends. The screen
   applies that window itself too, so it also stops when the gateway that
   started it is gone and never restarts. A screen a human has taken over is
   kept while their viewer keeps it in use; once nothing has used it for four
@@ -125,8 +130,7 @@ docker build --build-arg HERMES_BOT_DESKTOP=1 -t hermes-agent:screen .
 ```
 
 It adds TigerVNC, the Xfce components and the distro `chromium` (the sandbox
-fallback described under [Browser
-sessions](#browser-sessions-that-survive-the-handoff)) — the apt layer measured
+fallback described under [[Agent Screen#Browser sessions that survive the handoff|Browser sessions]]) — the apt layer measured
 ~930 MB on Debian 13. It adds no second Playwright browser: every image, slim
 or `-desktop`, already carries PM's pinned full Chromium, which can open a
 window. Nothing starts at boot; an image built this way costs no memory until a
@@ -349,7 +353,7 @@ bot_desktop:
   geometry: "1440x900"      # screen size; the viewer scales to fit the pane
   auto_start: false         # set true to start on the first computer_use call or headed browser use
   min_free_memory_mb: 1536  # refuse to start below this much free memory (0 = never check)
-  idle_stop_minutes: 30     # stop a screen nobody used for this long (0 = keep it up)
+  idle_stop_minutes: 30     # stop a screen nobody used for this long, and close an unused computer_use driver (0 = keep both)
   placement: auto           # auto | terminal | gateway — see "Where the screen runs"
 ```
 

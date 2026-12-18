@@ -9,7 +9,6 @@ source: "https://hermes-agent.nousresearch.com/docs/guides/troubleshooting-agent
 aliases:
   - "troubleshooting-agent-quality"
   - "Troubleshooting: \"My Agent Feels Dumber\""
-  - "Troubleshooting - \\My Agent Feels Dumber\\"
 description: "A diagnostic checklist for when Hermes seems less capable than before or forgets things mid-session — model switches, context pressure, wrong context detection, and the frozen memory snapshot"
 ---
 
@@ -118,7 +117,7 @@ You can also help directly: say "remember this for next time" after a productive
 - `/tools list` — see available tools; a tool disabled earlier with `/tools disable` stays out of the agent's toolset for the session.
 - `/context all` — per-skill and per-toolset cost listing, which doubles as an inventory of what's actually loaded.
 
-**What it means:** Skills are the agent's procedural knowledge — multi-step workflows and tool-specific instructions. If a skill is missing or a toolset was trimmed (e.g., a session started with `hermes chat -t "terminal"` to reduce prompt weight), the agent genuinely has less to work with in that session. Re-enable tools with `/tools enable`, or invoke the skill explicitly by name (`/github-pr-workflow`) to confirm it loads.
+**What it means:** Skills are the agent's procedural knowledge — multi-step workflows and tool-specific instructions. If a skill is missing or a toolset was trimmed (e.g., a session started with `hermes chat -t "terminal"` to reduce prompt weight), the agent genuinely has less to work with in that session. Re-enable tools with `/tools enable`, or invoke the skill explicitly by name (`/github`) to confirm it loads.
 
 ## 7. Compression side-effects
 

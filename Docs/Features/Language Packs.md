@@ -6,10 +6,9 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/language-packs"
-aliases:
-  - "language-packs"
 description: "Add or override UI languages for the CLI, gateway, TUI and Desktop with a plugin or a personal overlay"
 ---
+
 # Language Packs
 
 Hermes ships 17 UI languages (`display.language`). The list is **pluggable**: a language pack is a

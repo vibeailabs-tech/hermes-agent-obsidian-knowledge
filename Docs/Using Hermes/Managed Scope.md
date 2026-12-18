@@ -6,10 +6,9 @@ tags:
   - source
   - using-hermes
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/managed-scope"
-aliases:
-  - "managed-scope"
 description: "Administrator-pinned, user-immutable config and secrets via a system-level managed directory"
 ---
+
 # Managed Scope
 
 **Managed scope** lets an administrator push a baseline of configuration and

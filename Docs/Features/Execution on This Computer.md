@@ -6,10 +6,9 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/execution-on-this-computer"
-aliases:
-  - "execution-on-this-computer"
 description: "Let a remote or Hermes Cloud agent run commands and read and edit files on the computer where the Hermes Desktop app is open."
 ---
+
 # Execution on This Computer
 
 When the Hermes Desktop app is connected to an agent on **another machine** (a remote gateway, an

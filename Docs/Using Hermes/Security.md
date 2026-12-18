@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/security"
 description: "Security model, dangerous command approval, user authorization, container isolation, and production deployment best practices"
 ---
+
 # Security
 
 Hermes Agent is designed with a defense-in-depth security model. This page covers every security boundary — from command approval to container isolation to user authorization on messaging platforms.

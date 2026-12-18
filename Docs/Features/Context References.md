@@ -6,8 +6,6 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/context-references"
-aliases:
-  - "context-references"
 description: "Inline @-syntax for attaching files, folders, git diffs, and URLs directly into your messages"
 ---
 

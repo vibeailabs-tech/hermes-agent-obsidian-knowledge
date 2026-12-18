@@ -6,10 +6,9 @@ tags:
   - source
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/use-voice-mode-with-hermes"
-aliases:
-  - "use-voice-mode-with-hermes"
 description: "A practical guide to setting up and using Hermes voice mode across CLI, Telegram, Discord, and Discord voice channels"
 ---
+
 # Use Voice Mode with Hermes
 
 Python dependency commands on this page use a

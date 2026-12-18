@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/pm-audit-status"
 aliases:
   - "pm-audit-status"
+description: "This is a historical audit record, not a current-head release status page. Counts and native receipts below apply only to the revisions they name. Subsequent work adds shared bundle assembly, signed-package E2E, the stable release gate, Termux APT distribution, and Python 3.14. Those changes do not retroactively extend earlier test receipts."
 ---
 
 # PM audit remediation status
@@ -18,7 +19,7 @@ Subsequent work adds shared bundle assembly, signed-package E2E, the stable
 release gate, Termux APT distribution, and Python 3.14. Those changes do not
 retroactively extend earlier test receipts.
 
-For current implementation contracts, use [[Package management|Package management]],
+For current implementation contracts, use [[Package management]],
 [[Shared bundle builds|shared bundle builds]], [[Stable release admission and promotion|stable releases]],
 and [bundled update acceptance](https://github.com/NousResearch/hermes-agent/blob/main/tests/install/BUNDLED_UPDATES.md).
 

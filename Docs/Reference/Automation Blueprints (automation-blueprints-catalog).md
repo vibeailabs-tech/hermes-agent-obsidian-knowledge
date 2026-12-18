@@ -11,6 +11,7 @@ aliases:
   - "Automation Blueprints Catalog"
 description: "Ready-to-run automation blueprints — set one up from the dashboard, CLI, TUI, any messenger, or the desktop app."
 ---
+
 # Automation Blueprints
 
 Automation Blueprints are ready-to-run automations. Pick one, fill in a couple

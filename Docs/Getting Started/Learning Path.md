@@ -6,8 +6,6 @@ tags:
   - source
   - getting-started
 source: "https://hermes-agent.nousresearch.com/docs/getting-started/learning-path"
-aliases:
-  - "learning-path"
 description: "Choose your learning path through the Hermes Agent documentation based on your experience level and goals."
 ---
 
@@ -46,7 +44,7 @@ Use Hermes Agent as an interactive terminal assistant for writing, reviewing, an
 1. [[Installation]]
 2. [[Hermes Agent Quickstart|Quickstart]]
 3. [[CLI Interface|CLI Usage]]
-4. [[Code Execution (Programmatic Tool Calling)]]
+4. [[Code Execution (Programmatic Tool Calling)|Code Execution]]
 5. [[Context Files]]
 6. [[Tips & Best Practices|Tips & Tricks]]
 
@@ -60,8 +58,8 @@ Deploy Hermes Agent as a bot on your favorite messaging platform.
 1. [[Installation]]
 2. [[Hermes Agent Configuration|Configuration]]
 3. [[Messaging Gateway|Messaging Overview]]
-4. [[Telegram Setup|Telegram Setup]]
-5. [[Discord Setup|Discord Setup]]
+4. [[Telegram Setup]]
+5. [[Discord Setup]]
 6. [[Voice Mode]]
 7. [[Use Voice Mode with Hermes]]
 8. [[Security]]
@@ -148,7 +146,7 @@ Not sure what's available? Here's a quick directory of major features:
 | **MCP** | Connect to external tool servers via Model Context Protocol | [[MCP (Model Context Protocol)|MCP]] |
 | **Cron** | Schedule recurring agent tasks | [[Scheduled Tasks (Cron)|Cron]] |
 | **Delegation** | Spawn sub-agents for parallel work | [[Subagent Delegation|Delegation]] |
-| **Code Execution** | Run Python scripts that call Hermes tools programmatically | [[Code Execution (Programmatic Tool Calling)]] |
+| **Code Execution** | Run Python scripts that call Hermes tools programmatically | [[Code Execution (Programmatic Tool Calling)|Code Execution]] |
 | **Browser** | Web browsing and scraping | [[Browser Automation|Browser]] |
 | **Hooks** | Event-driven callbacks and middleware | [[Event Hooks|Hooks]] |
 | **Batch Processing** | Process multiple inputs in bulk | [[Batch Processing]] |
@@ -159,6 +157,7 @@ Not sure what's available? Here's a quick directory of major features:
 Based on where you are right now:
 
 - **Just finished installing?** → Head to the [[Hermes Agent Quickstart|Quickstart]] to run your first conversation.
+- **Installed and chatting?** → Try [[Your First Week]] to plan a day and draft a message. See [[Memory in Plain English]] to check a saved preference.
 - **Completed the Quickstart?** → Read [[CLI Interface|CLI Usage]] and [[Hermes Agent Configuration|Configuration]] to customize your setup.
 - **Comfortable with the basics?** → Explore [[Tools & Toolsets|Tools]], [[Skills System|Skills]], and [[Persistent Memory|Memory]] to unlock the full power of the agent.
 - **Setting up for a team?** → Read [[Security]] and [[Sessions]] to understand access control and conversation management.

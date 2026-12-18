@@ -10,6 +10,7 @@ aliases:
   - "browser"
 description: "Drive a real browser with browser_exec — Hermes-launched Chromium, cloud browsers, Lightpanda, or your own Chrome via CDP — for web interaction, form filling, scraping, and more."
 ---
+
 # Browser Automation
 
 The `browser` toolset gives the agent a real web browser. One tool does the

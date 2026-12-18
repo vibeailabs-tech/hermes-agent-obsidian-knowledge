@@ -6,8 +6,6 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/batch-processing"
-aliases:
-  - "batch-processing"
 description: "Generate agent trajectories at scale — parallel processing, checkpointing, and toolset distributions"
 ---
 

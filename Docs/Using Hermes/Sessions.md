@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/sessions"
 description: "Session persistence, resume, search, management, and per-platform session tracking"
 ---
+
 # Sessions
 
 Hermes Agent automatically saves every conversation as a session. Sessions enable conversation resume, cross-session search, and full conversation history management.
@@ -650,6 +651,19 @@ completely bare `hermes sessions prune` keeps the 90-day cutoff. Every
 non-`--yes` run shows the match count plus the oldest and newest matching
 session before asking for confirmation.
 
+Pinned sessions are protected: `prune` skips them unless you pass
+`--include-pinned`, an explicit override that deletes matching pinned sessions
+too. `--include-archived` likewise opts archived sessions in.
+
+`--never-active` selects something different: gateway routing rows that were
+opened and never used (no messages, tokens, tool calls, or title) and are older
+than the age bound (`--older-than`, default 30 days). Ordinary prune only ever
+selects ended sessions, so it never reaches these rows.
+
+```bash
+hermes sessions prune --never-active --dry-run
+```
+
 Archived sessions are skipped by default; pass `--include-archived` to
 delete them too.
 
@@ -694,6 +708,14 @@ A chat hidden by the `sessions.auto_archive` idle sweep comes back on its own
 once it is live again — when it is resumed, or when new activity compresses it
 into a fresh continuation. A chat you archived yourself (sidebar, API, or
 `hermes sessions archive`) stays archived until you unarchive it.
+
+The idle sweep is off by default. Turn it on with `sessions.auto_archive: true`;
+it then hides (never deletes) sessions with no activity for
+`sessions.auto_archive_days` (default 3). Pinned sessions are exempt.
+
+Subagent runs started by `delegate_task` are left out of session lists by
+default. Set `sessions.show_subagents: true` to list them in the Desktop
+sidebar and dashboard, nested under the session that started them.
 
 ### Session Statistics
 
@@ -1184,7 +1206,7 @@ The SQLite database uses WAL mode for concurrent readers and a single writer, wh
 > platform you'll see only those (e.g. `agent:main:whatsapp:dm:...`).
 
 This is **expected** and does **not** mean your CLI sessions are missing.
-`hermes sessions list`, `/sessions`, and the dashboard all read `state.db`,
+`hermes sessions list`, `/resume`, and the dashboard all read `state.db`,
 which holds **every** session (CLI, TUI, and gateway). The `/save` snapshots
 under `~/.hermes/sessions/saved/*.json` are convenience exports, not the index.
 

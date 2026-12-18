@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins"
 description: "Extend Hermes with custom tools, hooks, and integrations via the plugin system"
 ---
+
 # Plugins
 
 Hermes has a plugin system for adding custom tools, hooks, and integrations without modifying core code.

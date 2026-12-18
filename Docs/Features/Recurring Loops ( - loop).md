@@ -9,8 +9,10 @@ source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/loops"
 aliases:
   - "loops"
   - "Recurring Loops"
+  - "Recurring Loops (`/loop`)"
 description: "Re-run a prompt on a recurring interval inside your session — Hermes' take on Claude Code's /loop."
 ---
+
 # Recurring Loops (`/loop`)
 
 `/loop` re-runs a prompt (or a slash command) on a recurring cadence **inside your current session**. Each wakeup is a real agent turn: Hermes reads the current state fresh — the latest CI result, the newest queue depth, the file as it is now — does the work, reports back, and goes quiet until the next tick.

@@ -10,11 +10,12 @@ aliases:
   - "windows-native"
 description: "Run Hermes Agent natively on Windows 10 / 11 — install, feature matrix, UTF-8 console, Git Bash, gateway as a Scheduled Task, editor handling, PATH, uninstall, and common pitfalls"
 ---
+
 # Windows (Native) Guide
 
 Hermes runs natively on Windows 10 and Windows 11 — no WSL, no Cygwin, no Docker. This page is the deep dive: what works natively, what's WSL-only, what the installer actually does, and the Windows-specific knobs you might need to touch.
 
-If you just want to install, the one-liner on the [landing page](https://hermes-agent.nousresearch.com/docs/) or [[Installation#Windows (native)|Installation page]] is all you need. Come back here when something surprises you.
+If you just want to install, the one-liner on the [landing page](https://hermesagent.com/docs) or [[Installation#Windows (native)|Installation page]] is all you need. Come back here when something surprises you.
 
 > [!tip] Want WSL instead?
 > If you prefer a POSIX environment for `fork` semantics or Linux-style file watchers, see the **[[Windows (WSL2) Guide]]**. Both coexist cleanly: native data lives under `%LOCALAPPDATA%\hermes`, WSL data lives under `~/.hermes`.
@@ -245,6 +246,8 @@ What happens under the hood:
 3. Spawns the gateway **detached via `pythonw.exe`** — not `python.exe`. `pythonw.exe` has no console attached, which immunizes it against `CTRL_C_EVENT` broadcasts from sibling processes (a real issue that used to kill the gateway when you Ctrl+C'd anything in the same process group).
 
 Flags used when spawning: `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW | CREATE_BREAKAWAY_FROM_JOB`.
+
+On a terminal, `hermes gateway install` asks two questions, both defaulting to yes: start the gateway now, and start it automatically at login. Answer them ahead of time with `--start-now` / `--no-start-now` and `--start-on-login` / `--no-start-on-login`, or with `HERMES_GATEWAY_INSTALL_START_NOW` / `HERMES_GATEWAY_INSTALL_START_ON_LOGIN` set to `1` or `0`; without a terminal the defaults apply. `--start-on-login --no-start-now` registers login start without starting the gateway now. `--no-start-on-login` registers nothing: it only starts the gateway in the background (or, together with `--no-start-now`, does nothing and suggests `hermes gateway run`).
 
 ### Manage
 

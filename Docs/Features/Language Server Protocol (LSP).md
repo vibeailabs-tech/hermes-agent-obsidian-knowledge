@@ -11,6 +11,7 @@ aliases:
   - "LSP — Semantic Diagnostics"
 description: "Real language servers (ty, tsrs, gopls, rust-analyzer, …) wired into the post-write lint check used by write_file and patch."
 ---
+
 # Language Server Protocol (LSP)
 
 Hermes runs full language servers — ty, tsrs, gopls, rust-analyzer,

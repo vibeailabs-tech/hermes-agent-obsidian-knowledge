@@ -37,7 +37,7 @@ Hermes Agent works with any OpenAI-compatible API. Supported providers include:
 - **MiniMax** — global and China endpoints
 - **Local models** — via [Ollama](https://ollama.com/), [vLLM](https://docs.vllm.ai/), [llama.cpp](https://github.com/ggerganov/llama.cpp), [SGLang](https://github.com/sgl-project/sglang), or any OpenAI-compatible server
 
-Set your provider with `hermes model` or by editing `~/.hermes/.env`. See the [[Environment Variables Reference]] reference for all provider keys.
+Set your provider with `hermes model` or by editing `~/.hermes/.env`. See the [[Environment Variables Reference|Environment Variables]] reference for all provider keys.
 
 ### Does it work on Windows/Android/my platform??
 See **[[Platform Support]]** for the full platform availability matrix.
@@ -816,7 +816,7 @@ After changing this, **restart the gateway** (`hermes gateway restart` or kill a
 
 ```bash
 # On the source machine
-hermes profile export work ./work-backup.tar.gz
+hermes profile export work -o ./work-backup.tar.gz
 
 # Copy the file to the target machine, then:
 hermes profile import ./work-backup.tar.gz work

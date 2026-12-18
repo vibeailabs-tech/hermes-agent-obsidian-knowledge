@@ -11,6 +11,7 @@ aliases:
   - "Switching to a Source Install"
 description: "Run a separate source checkout without overwriting packaged files or losing track of user data"
 ---
+
 # Switching to a source install
 
 A source checkout and a packaged app are separate installations. A bundled

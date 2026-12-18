@@ -11,6 +11,7 @@ aliases:
   - "Deliverable Mode (Artifacts in Chat)"
 description: "How the agent ships generated charts, PDFs, spreadsheets, and other files as native attachments in messaging platforms."
 ---
+
 # Deliverable Mode
 
 When Hermes Agent runs inside a messaging gateway (Slack, Discord, Telegram,

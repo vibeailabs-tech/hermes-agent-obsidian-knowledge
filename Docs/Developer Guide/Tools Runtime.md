@@ -6,8 +6,6 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/tools-runtime"
-aliases:
-  - "tools-runtime"
 description: "Runtime behavior of the tool registry, toolsets, dispatch, and terminal environments"
 ---
 

@@ -9,8 +9,10 @@ source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/heartbea
 aliases:
   - "heartbeat"
   - "Session Heartbeats"
+  - "Session Heartbeats (now `/loop`)"
 description: "/heartbeat retired into /loop: /heartbeat every 10m X is now /loop 10m X --later --forever."
 ---
+
 # Session Heartbeats (now `/loop`)
 
 `/heartbeat` (alias `/hb`) retired into [[Recurring Loops ( - loop)|`/loop`]]. Typing it runs nothing and answers:

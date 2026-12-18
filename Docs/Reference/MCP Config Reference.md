@@ -6,10 +6,9 @@ tags:
   - source
   - reference
 source: "https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference"
-aliases:
-  - "mcp-config-reference"
 description: "Reference for Hermes Agent MCP configuration keys, filtering semantics, and utility-tool policy"
 ---
+
 # MCP Config Reference
 
 This page is the compact reference companion to the main MCP docs.

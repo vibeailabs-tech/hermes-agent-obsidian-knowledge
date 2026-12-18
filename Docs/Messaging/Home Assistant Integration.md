@@ -11,6 +11,7 @@ aliases:
   - "Home Assistant"
 description: "Control your smart home with Hermes Agent via the Home Assistant plugin from the plugin catalog."
 ---
+
 # Home Assistant Integration
 
 Hermes Agent integrates with [Home Assistant](https://www.home-assistant.io/) through the official **`homeassistant` plugin** from the [[Plugins|plugin catalog]]. The plugin is maintained by Nous Research in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant) and is not part of Hermes core. It provides two things:

@@ -512,7 +512,7 @@ Some public instances disable certain search engines or categories. Try:
 
 ### Rate limited on a public instance
 
-Switch to a self-hosted instance (see [[Web Search & Extract|Option A]] above). With Docker, your own instance has no rate limits.
+Switch to a self-hosted instance (see [[Web Search & Extract#Option A — Self-host with Docker (recommended)|Option A]] above). With Docker, your own instance has no rate limits.
 
 ### `web_extract` returns truncated content with a `[TRUNCATED]` footer
 

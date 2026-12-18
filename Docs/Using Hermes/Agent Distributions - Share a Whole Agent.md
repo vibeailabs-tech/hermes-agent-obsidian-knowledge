@@ -9,6 +9,7 @@ source: "https://hermes-agent.nousresearch.com/docs/user-guide/profile-distribut
 aliases:
   - "profile-distributions"
   - "Agent Distributions: Share a Whole Agent"
+description: "An agent distribution packages a complete Hermes agent — personality, skills, cron jobs, MCP connections, config — as a git repository. Anyone with access to the repo can install the whole agent with one command, update it in place, and keep their own memories, sessions, and API keys untouched."
 ---
 
 # Agent Distributions: Share a Whole Agent
@@ -29,13 +30,13 @@ Hermes has two sharing paths, and they answer different questions. Distributions
 | Versioning | Tags, branches, commit SHAs | None — a snapshot in time |
 | Setup cost for the author | `distribution.yaml` + `.gitignore` + a repo | None — one command |
 | Carries | SOUL, config, skills, cron, MCP, plugins | The same, **plus** the desktop theme and layout |
-| Made with | `hermes profile install` / `update` | `/export` and `/import`, or `hermes profile export` / `import` |
+| Made with | `hermes profile install` / `update` | `/backup export` and `/backup import`, or `hermes profile export` / `import` |
 
 Pick a **distribution** when the agent is a product you'll keep improving and other people should track: a team's reviewed internal agent, a community release, the same agent deployed to five machines.
 
-Pick an **export file** when you just want someone to have your setup right now, or you're moving to a new laptop. No repo, no manifest — run `/export` in chat, hand over the file, they run `/import`. See [[Agent Distributions - Share a Whole Agent|Export and import an agent file]].
+Pick an **export file** when you just want someone to have your setup right now, or you're moving to a new laptop. No repo, no manifest — run `/backup export` in chat, hand over the file, they run `/backup import`. See [[Agent Distributions - Share a Whole Agent|Export and import an agent file]].
 
-The two aren't exclusive. Plenty of authors dogfood an agent, `/export` it to a colleague for a second opinion, then publish it as a distribution once it's worth versioning.
+The two aren't exclusive. Plenty of authors dogfood an agent, `/backup export` it to a colleague for a second opinion, then publish it as a distribution once it's worth versioning.
 
 ## What this means
 
@@ -94,7 +95,7 @@ Good fits:
 
 Not a fit:
 
-- **You want to hand someone your setup once, right now.** A distribution needs a repo, a manifest, and a `.gitignore`. `/export` needs none of that — see [[Agent Distributions - Share a Whole Agent|Export and import an agent file]]. Same for backing up or moving an agent to a new machine.
+- **You want to hand someone your setup once, right now.** A distribution needs a repo, a manifest, and a `.gitignore`. `/backup export` needs none of that — see [[Agent Distributions - Share a Whole Agent|Export and import an agent file]]. Same for backing up or moving an agent to a new machine.
 - **You want to share your desktop theme and layout.** A distribution carries the agent — SOUL, config, skills, cron, MCP, plugins. An export made from the desktop app also carries the look: skin, light/dark mode, custom themes, rail color, and window layout.
 - **You want to share API keys alongside the agent.** `auth.json`, `.env` and the other credential stores Hermes reads from an agent (`.op.env`, `npmrc`, OAuth and bot token files, `honcho.json`, `mem0.json`, `teams_pipeline_store.json`, `mcp-tokens/`, `vault/`, `proxy/`, browser profiles, platform sessions, and `.ssh/`, `.aws/`, `.gnupg/`, `.kube/`, `.docker/`, `.azure/`, `.config/gh/`, `.config/gcloud/` and `.envrc` at the root or nested under a skill) are deliberately excluded from distributions. Each installer brings their own credentials. (Export files strip them too.)
 - **You want to share memories / sessions / conversation history.** Those are user data, not distribution content. Never shipped. (Export files are different here — read [[Agent Distributions - Share a Whole Agent#What an export file contains|what an export contains]] before sending one.)
@@ -631,7 +632,7 @@ hermes profile install ~/.hermes/profiles/research-bot --name research-bot-test
 
 ## Export and import an agent file
 
-When you don't need versioning, skip the repo. `/export` packs an agent into a single `.tar.gz`; `/import` unpacks it as a new agent on the other end. Credentials are stripped on the way out.
+When you don't need versioning, skip the repo. `/backup export` packs an agent into a single `.tar.gz`; `/backup import` unpacks it as a new agent on the other end. Credentials are stripped on the way out.
 
 ### Export
 
@@ -730,7 +731,7 @@ The installer hard-excludes these paths even if an author accidentally ships the
 When you clone a distribution as an installer, these simply aren't copied into your agent directory. When you update, your copies stay put. If you installed the same distribution on five machines, you have five isolated sets of this data — one per machine.
 
 > [!warning]
-> This exclusion runs at **install / update time on the installer's machine**. It does **not** prevent an author from commiting sensitive/unnecessary files. Authors must use a [[Agent Distributions - Share a Whole Agent|`.gitignore`]] to keep secrets out of the repo.
+> This exclusion runs at **install / update time on the installer's machine**. It does **not** prevent an author from commiting sensitive/unnecessary files. Authors must use a [[Agent Distributions - Share a Whole Agent#Step 3 — Create a `.gitignore` before the first commit|`.gitignore`]] to keep secrets out of the repo.
 
 ## Security and trust
 
@@ -762,7 +763,7 @@ The short version:
 - [[Agents - Running Multiple Agents|Agents]] — the base concept
 - [[Agent Commands Reference|Agent Commands reference]] — every flag, every option
 - [[Agent Commands Reference#`hermes profile export`|`hermes profile export` / `import`]] — the CLI form of [[Agent Distributions - Share a Whole Agent|export files]]
-- [[Slash Commands Reference|Slash Commands reference]] — `/export`, `/import`, and every other in-chat command
+- [[Slash Commands Reference|Slash Commands reference]] — `/backup export`, `/backup import`, and every other in-chat command
 - [[Use SOUL.md with Hermes|Using SOUL with Hermes]] — authoring personalities
 - [[Personality & SOUL.md|Personality & SOUL]] — how SOUL fits into the agent
 - [[Bundled Skills Catalog|Skills catalog]] — skills you can bundle

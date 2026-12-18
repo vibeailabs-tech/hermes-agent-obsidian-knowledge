@@ -6,8 +6,7 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/macos-bundle-updates"
-aliases:
-  - "macos-bundle-updates"
+description: "Tagged macOS bundles use electron-updater. The bundled and Light stamps name that owner. Stable and canary are separate application identities; each updates within its baked channel. Development and bootstrap installs keep checkout updates."
 ---
 
 # macOS bundle updates

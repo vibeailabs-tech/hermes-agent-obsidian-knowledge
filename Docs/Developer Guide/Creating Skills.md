@@ -6,10 +6,9 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/creating-skills"
-aliases:
-  - "creating-skills"
 description: "How to create skills for Hermes Agent — SKILL.md format, guidelines, and publishing"
 ---
+
 # Creating Skills
 
 Skills are the preferred way to add new capabilities to Hermes Agent. They're easier to create than tools, require no code changes to the agent, and can be shared with the community.
@@ -40,7 +39,7 @@ skills/
 │       └── scripts/              # Optional: helper scripts
 │           └── search_arxiv.py
 ├── productivity/
-│   └── ocr-and-documents/
+│   └── pdf/
 │       ├── SKILL.md
 │       ├── scripts/
 │       └── references/

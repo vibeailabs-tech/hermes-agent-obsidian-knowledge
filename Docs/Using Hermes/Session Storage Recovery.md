@@ -11,6 +11,7 @@ aliases:
   - "Session Storage Recovery"
 description: "What to do when Hermes says another process holds an old copy of the session database's write-ahead log, and what the files beside state.db are"
 ---
+
 # Session storage recovery
 
 Hermes keeps every conversation in one SQLite file per agent, `state.db`, with two
@@ -120,3 +121,14 @@ command it prints, or restore the newest snapshot from `state-snapshots/`. The m
 behind all of this are in the developer guide:
 [[State database and FTS recovery|State DB recovery]] and
 [[Session Storage|Session storage]].
+
+## Recovering readable rows from a damaged database
+
+An old log handle is not evidence of corruption. Try the steps above first. If the database itself is damaged, stop writers and keep the original database and its sidecars together. Work offline on a preserved copy:
+
+```bash
+hermes sessions recover --source saved/state.db --inspect-only
+hermes sessions recover --source saved/state.db --output recovered.db
+```
+
+If normal recovery fails, `hermes sessions recover --source saved/state.db --output partial.db --allow-partial` attempts to salvage readable ranges. Use a **new output path**. Check `partial.db.recovery.json` for skipped ranges before relying on the result: a verified output can still be missing data. Recovery does not replace the active database. `--allow-partial` cannot be combined with `--inspect-only`.

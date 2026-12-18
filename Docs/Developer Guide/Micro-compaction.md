@@ -30,7 +30,7 @@ It is not free and it is not a magic bullet, and it is **off by default** —
 compression model, and it runs at the end of a turn — your answer has already
 streamed, but the turn does not close until the pass finishes. Each pass also
 rewrites already-sent history, which breaks the provider prompt-cache prefix
-every turn; read [[Micro-compaction|Prompt caching]]
+every turn; read [[Micro-compaction#Prompt caching — the cost you are opting into|Prompt caching]]
 before enabling it, because for some setups that cost exceeds the benefit.
 
 What the feature gives you is a **tuning option**: you choose how the

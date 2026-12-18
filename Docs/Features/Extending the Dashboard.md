@@ -6,8 +6,6 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/extending-the-dashboard"
-aliases:
-  - "extending-the-dashboard"
 description: "Deprecated — build themes and plugins for the legacy Hermes web dashboard; new extensions should target the Desktop Plugin SDK"
 ---
 
@@ -17,7 +15,7 @@ description: "Deprecated — build themes and plugins for the legacy Hermes web 
 > The standalone web dashboard (`hermes dashboard`) and its UI/theme extension surface (`window.__HERMES_PLUGIN_SDK__`)
 > are **deprecated and being removed**. For new UI extensions — which work in both Hermes Desktop and the gateway
 > [[Hermes Desktop#Use the Desktop workspace from a browser|Webapp]] — build against the
-> [[Desktop Plugin SDK|Desktop Plugin SDK]] instead.
+> [[Desktop Plugin SDK]] instead.
 
 The Hermes web dashboard (`hermes dashboard`) is built to be reskinned and extended without forking the codebase. Three layers are exposed:
 
@@ -30,7 +28,7 @@ All three are **drop-in at runtime**: no repo clone, no `pnpm run build`, no pat
 If you just want to use the dashboard, see [[Hermes Web Dashboard|Web Dashboard]]. If you want to reskin the terminal CLI (not the web dashboard), see [[Skins & Themes]] — the CLI skin system is unrelated to dashboard themes.
 
 > [!note] Not the desktop app
-> This page covers the **web dashboard** (`hermes dashboard`) plugin system — `window.__HERMES_PLUGIN_SDK__`, a `manifest.json`, and a pre-built JS bundle. The **native desktop app** (`hermes desktop`) has its own, unrelated SDK — `@hermes/plugin-sdk`, a single ESM file, no build step — documented at [[Desktop Plugin SDK|Desktop Plugin SDK]]. Only the backend `plugin_api.py` namespace (`/api/plugins/<name>`) is shared between them.
+> This page covers the **web dashboard** (`hermes dashboard`) plugin system — `window.__HERMES_PLUGIN_SDK__`, a `manifest.json`, and a pre-built JS bundle. The **native desktop app** (`hermes desktop`) has its own, unrelated SDK — `@hermes/plugin-sdk`, a single ESM file, no build step — documented at [[Desktop Plugin SDK]]. Only the backend `plugin_api.py` namespace (`/api/plugins/<name>`) is shared between them.
 
 > [!note] How the pieces compose
 > Themes and plugins are independent but synergistic. A theme can stand alone (just a YAML file). A plugin can stand alone (just a tab). Together they let you build a complete visual reskin with custom HUDs — the example `strike-freedom-cockpit` demo (lives in the `hermes-example-plugins` companion repo — see [[Extending the Dashboard#Combined theme + plugin demo]] for install steps) does exactly that.
@@ -40,7 +38,7 @@ If you just want to use the dashboard, see [[Hermes Web Dashboard|Web Dashboard]
 ## Table of contents
 
 - [[Extending the Dashboard#Themes]]
-  - [[Extending the Dashboard|Quick start — your first theme]]
+  - [[Extending the Dashboard#Quick start — your first theme]]
   - [[Extending the Dashboard#Palette, typography, layout]]
   - [[Extending the Dashboard#Layout variants]]
   - [[Extending the Dashboard#Theme assets (images as CSS vars)]]
@@ -50,7 +48,7 @@ If you just want to use the dashboard, see [[Hermes Web Dashboard|Web Dashboard]
   - [[Extending the Dashboard#Built-in themes]]
   - [[Extending the Dashboard#Full theme YAML reference]]
 - [[Extending the Dashboard#Plugins]]
-  - [[Extending the Dashboard|Quick start — your first plugin]]
+  - [[Extending the Dashboard#Quick start — your first plugin]]
   - [[Extending the Dashboard#Directory layout]]
   - [[Extending the Dashboard#Manifest reference]]
   - [[Extending the Dashboard#The Plugin SDK]]

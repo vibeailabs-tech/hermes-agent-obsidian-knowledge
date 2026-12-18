@@ -6,8 +6,6 @@ tags:
   - source
   - getting-started
 source: "https://hermes-agent.nousresearch.com/docs/getting-started/platform-support"
-aliases:
-  - "platform-support"
 description: "Which operating systems, distribution methods, and features Hermes Agent supports."
 ---
 

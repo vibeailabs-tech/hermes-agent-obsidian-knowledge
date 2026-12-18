@@ -13,7 +13,7 @@ description: "Background maintenance for agent-created skills — usage tracking
 
 The curator is a background maintenance pass for **agent-created skills**. It tracks how often each skill is viewed, used, and patched, moves long-unused skills through `active → stale → archived` states, and periodically spawns a short auxiliary-model review that proposes consolidations or patches drift.
 
-It exists so that skills created via the [[Skills System|self-improvement loop]] don't pile up forever. Every time the agent solves a novel problem and saves a skill, that skill lands in `~/.hermes/skills/`. Without maintenance, you end up with dozens of narrow near-duplicates that pollute the catalog and waste tokens.
+It exists so that skills created via the [[Skills System#Agent-Managed Skills (skill_manage tool)|self-improvement loop]] don't pile up forever. Every time the agent solves a novel problem and saves a skill, that skill lands in `~/.hermes/skills/`. Without maintenance, you end up with dozens of narrow near-duplicates that pollute the catalog and waste tokens.
 
 By default the curator manages only agent-created skills. With `curator.prune_builtins: true` it can also archive **unused bundled built-in skills** (shipped with the repo) after `archive_after_days` of non-use; this is opt-in because shipped skills silently disappearing from `skills_list` is easy to mistake for a broken install. Hub-installed skills (from [agentskills.io](https://agentskills.io)) are always off-limits. The curator also **never auto-deletes** — the worst outcome is archival into `~/.hermes/skills/.archive/`, which is recoverable.
 
@@ -98,6 +98,9 @@ Leaving `provider: auto` (the default) routes the review pass through whatever y
 
 ```bash
 hermes curator status         # last run, counts, pinned list, LRU top 5
+hermes curator usage          # usage counts for every skill, with where each came from
+hermes curator usage --provenance plugin  # only skills of one origin: agent, bundled, hub, external or plugin
+hermes curator usage --sort recent --json # sort by activity (default), recent or name; --json for the full report
 hermes curator run            # trigger a run now (blocks until done). Prune-only unless curator.consolidate: true
 hermes curator run --consolidate # force the LLM consolidation pass on for this run, overriding the config default
 hermes curator run --background  # fire-and-forget: start the run in a background thread
@@ -285,7 +288,7 @@ URL-installed, bundled, hub-installed, external, or pinned), so lessons land in
 the skill that governs the task whoever wrote it. Every such write is recorded
 in the skill ledger. It may archive (delete) only curator-managed skills, never
 pinned ones. To review those writes before they land, turn on
-`skills.write_approval` (see [[Skills System|Gating agent skill writes]]).
+`skills.write_approval` (see [[Skills System#Gating agent skill writes (`skills.write_approval`)|Gating agent skill writes]]).
 A bundled or hub-installed skill the review has edited counts as locally
 modified, so `hermes update` / `hermes skills update` stop overwriting it.
 
@@ -398,6 +401,8 @@ Counters increment when:
 - `patch_count`: `skill_manage patch/edit/write_file/remove_file` runs on the skill.
 
 Bundled and hub-installed skills are explicitly excluded from telemetry writes.
+
+To read the counters, run `hermes curator usage`. It lists every skill the agent can see, including bundled, hub-installed, external and plugin-provided skills, with its provenance, so you can tell which skills are actually used. Narrow it with `--provenance agent|bundled|hub|external|plugin`, change the order with `--sort activity|recent|name`, or print the full report with `--json`.
 
 ## Per-run reports
 

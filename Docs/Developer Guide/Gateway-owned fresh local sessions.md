@@ -11,6 +11,7 @@ aliases:
   - "Gateway local sessions"
 description: "Local CLI/TUI sessions as canonical gateway admissions"
 ---
+
 # Gateway-owned fresh local sessions
 
 The composed gateway listener can create fresh local **CLI, TUI, or GUI-policy** sessions without
@@ -93,6 +94,14 @@ the turn's label with `hermes_cli.plugin_session.turn_client()`, the Hermes prod
 connection submitted (a process notification or a delegation result) with `turn_origin()`, the
 attached connections for the calling session with `session_viewers()`, and all live client
 connections across the gateway with `active_clients()`.
+
+Reply formatting is separate from attribution. When `gateway.ready` advertises `reply_surface: true`,
+an interactive client can send `surface: desktop` (Desktop or Webapp), `tui` or `cli` on
+`prompt.submit` and `prompt.replace_queued`. The queue retains the submitter's choice, not the last
+viewer's. On a switch, the model receives the new formatting and file-delivery instructions with
+the user turn. The session's launch policy, tools and cached system prompt stay unchanged. Omit the
+field for older gateways. An exact retry keeps the first admission's format even across an
+upgrade. Bot Chat stays on its launch format; explicit HUD and live-voice turns keep their own.
 
 Attach another authenticated viewer with `session.resume({session_id})`, and submit
 through `prompt.submit({session_id, submission_id, text})`. The accepted receipt is durable

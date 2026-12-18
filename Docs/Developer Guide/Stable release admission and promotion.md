@@ -8,7 +8,9 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/stable-releases"
 aliases:
   - "stable-releases"
+description: "Stable Release is the release gate. A successful builder alone is not a stable release. Stable releases use attempt refs as locks and final tags as publish receipts; neither tag is a workflow trigger. Canary builds have their own scheduled workflow."
 ---
+
 # Stable release admission and promotion
 
 `Stable Release` is the release gate. A successful builder alone is not a

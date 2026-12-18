@@ -6,8 +6,6 @@ tags:
   - source
   - integrations
 source: "https://hermes-agent.nousresearch.com/docs/integrations/nemo-relay"
-aliases:
-  - "nemo-relay"
 description: "Record Hermes model and tool calls, export traces, and configure NeMo Relay plugins"
 ---
 
@@ -22,7 +20,7 @@ Start with a local trace file, then choose whether to keep files, send traces to
 Beyond observability, Hermes also runs model and tool calls through Relay's [middleware](https://docs.nvidia.com/nemo/relay/v0.11.1/about-nemo-relay/concepts/middleware), including asynchronous middleware. Configured plugins can inspect or modify requests and results, apply policy checks, and serve cached responses. Observability redaction is separate: it changes exported copies without changing the live model or tool payload.
 
 > [!note] Different from Hermes Relay
-> NeMo Relay handles agent observability and middleware. [[Hermes Relay (Connector)]] connects a Hermes gateway to messaging platforms.
+> NeMo Relay handles agent observability and middleware. [[Hermes Relay (Connector)|Hermes Relay]] connects a Hermes gateway to messaging platforms.
 
 ## What gets recorded
 
@@ -56,7 +54,7 @@ This lets you distinguish a slow provider request from a slow tool, or a success
 
 Relay does not capture every part of Hermes or your machine. Slash commands, message delivery, voice transcription, and scheduler bookkeeping are outside this conversation path. A call to an external MCP server records the Hermes-level request and result, not the server's internal tools, subprocesses, or network activity.
 
-Streaming chunk marks contain receipt metadata, not every raw text fragment. Resource measurements are optional: the resource-metrics plugin adds host/process readings, not automatic per-tool or per-sandbox accounting. See [[Integrations|available plugins]].
+Streaming chunk marks contain receipt metadata, not every raw text fragment. Resource measurements are optional: the resource-metrics plugin adds host/process readings, not automatic per-tool or per-sandbox accounting. See [[NeMo Relay#Available Relay plugins|available plugins]].
 
 ## Choose an output
 
@@ -70,7 +68,7 @@ You can export the same run in more than one format from one observability compo
 
 **Start with ATOF** if you want to check exactly what Hermes is recording. Use **OpenTelemetry** for a trace dashboard and **ATIF** for a completed trajectory file. ATIF is not a recording that can automatically replay every external tool or model call.
 
-The [[Integrations|Quick Start]] writes ATOF. The examples below add [[Integrations|Phoenix]], [[Integrations|other OpenTelemetry collectors]], or [[Integrations|ATIF]].
+The [[NeMo Relay#Quick Start: write a local trace|Quick Start]] writes ATOF. The examples below add [[NeMo Relay#Arize Phoenix|Phoenix]], [[NeMo Relay#Other OpenTelemetry collectors|other OpenTelemetry collectors]], or [[NeMo Relay#ATIF trajectories|ATIF]].
 
 ## Quick Start: write a local trace
 
@@ -88,7 +86,7 @@ Hermes uses `nemo-relay>=0.11,<0.12`. Its dependency configuration installs Rela
 
 Intel Macs and Android/Termux are not supported by this integration. A missing Relay binding does not prevent Hermes from running, but Relay recording and middleware are unavailable. Use the normal Hermes install or update process rather than changing packages in its managed environment. See Relay's [support matrix](https://docs.nvidia.com/nemo/relay/v0.11.1/reference/support-matrix).
 
-Run `hermes doctor` to check whether Relay configuration already applies to the machine. Hermes reads Relay's user and system files; the optional override below replaces only the user file. An enabled observability component can also pick up inherited OTLP endpoint settings. Review [[Integrations|configuration]] before assuming a test will export only to a local file.
+Run `hermes doctor` to check whether Relay configuration already applies to the machine. Hermes reads Relay's user and system files; the optional override below replaces only the user file. An enabled observability component can also pick up inherited OTLP endpoint settings. Review [[NeMo Relay#How configuration is applied|configuration]] before assuming a test will export only to a local file.
 
 ### 1. Create the configuration file
 
@@ -220,7 +218,7 @@ output_directory = "./hermes-relay"
 filename_template = "trajectory-{session_id}.json"
 ```
 
-[ATIF](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/observability/atif) writes a trajectory when its top-level agent scope closes. A long-running gateway session may therefore show turn spans before it has a completed session trajectory; see [[Integrations|continuous gateway sessions]].
+[ATIF](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/observability/atif) writes a trajectory when its top-level agent scope closes. A long-running gateway session may therefore show turn spans before it has a completed session trajectory; see [[NeMo Relay#Continuous gateway sessions|continuous gateway sessions]].
 
 The filename uses a Relay trajectory identifier, not necessarily the ID shown by `hermes sessions`. If you need to join ATIF files to traces, use Relay's [correlation reference](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/observability/about#correlating-trajectories-and-traces).
 

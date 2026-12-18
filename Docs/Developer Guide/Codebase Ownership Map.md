@@ -19,7 +19,7 @@ Hermes is a large repository, and most contributions touch exactly one subsystem
 |-----------|-------------------|------------------|
 | Agent core (loop, transports, compression) | `agent/`, `run_agent.py` | [[Agent Loop Internals|Agent Loop]], [[Context Compression and Caching|Context Compression & Caching]] |
 | Prompt assembly | `agent/prompt_builder.py`, `agent/system_prompt.py` | [[Prompt Assembly]] |
-| Model providers & transports | `agent/transports/`, `plugins/model-providers/`, `hermes_cli/models.py` | [[Adding Providers]], [[Building a Model Provider Plugin]], [[Provider Runtime Resolution|Provider Runtime]] |
+| Model providers & transports | `agent/transports/`, `plugins/model-providers/`, `hermes_cli/models.py` | [[Adding Providers]], [[Building a Model Provider Plugin|Model Provider Plugins]], [[Provider Runtime Resolution|Provider Runtime]] |
 | Built-in tools | `tools/` | [[Adding Tools]], [[Tools Runtime]] |
 | Messaging gateway | `gateway/`, `plugins/platforms/` | [[Gateway Internals]], [[Adding a Platform Adapter|Adding Platform Adapters]] |
 | CLI | `hermes_cli/` | [[Extending the CLI]] |
@@ -30,7 +30,7 @@ Hermes is a large repository, and most contributions touch exactly one subsystem
 | Browser stack | `tools/browser_use_cli.py` (`browser_exec`), `browser/session*.py`, `browser/launcher.py`, `browser/supervisor.py`, `tools/browser_cdp_tool.py` | [[Browser CDP Supervisor|Browser Supervisor]] |
 | Egress firewall | `agent/proxy_sources/iron_proxy.py` | [[Egress proxy internals|Egress Internals]] |
 | ACP (IDE integration) | `acp_adapter/` | [[ACP Internals]] |
-| Desktop app | `apps/desktop/` | [[Desktop Plugin SDK|Desktop Plugin SDK]], [[TUI & Desktop from Worktrees|Worktree UI Development]] |
+| Desktop app | `apps/desktop/` | [[Desktop Plugin SDK]], [[TUI & Desktop from Worktrees|Worktree UI Development]] |
 | TUI | `ui-tui/`, `tui_gateway/` | [[TUI & Desktop from Worktrees|Worktree UI Development]] |
 | Docs site | `apps/docs/` | [[Contributing]] |
 | Tests | `tests/`, `tests-js/` | [[Contributing#Before Submitting|Contributing → Before Submitting]] |

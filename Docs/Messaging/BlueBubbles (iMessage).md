@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/bluebubbles"
 aliases:
   - "bluebubbles"
+description: "Connect Hermes to Apple iMessage via BlueBubbles — a free, open-source macOS server that bridges iMessage to any device."
 ---
 
 # BlueBubbles (iMessage)
@@ -172,8 +173,9 @@ Two details worth knowing:
 | `BLUEBUBBLES_ALLOW_ALL_USERS` | No | `false` | Allow all users |
 | `BLUEBUBBLES_REQUIRE_MENTION` | No | `false` | Require a mention pattern before responding in group chats |
 | `BLUEBUBBLES_MENTION_PATTERNS` | No | Hermes wake words | JSON array, newline-separated, or comma-separated regex patterns for group mention matching |
+| `BLUEBUBBLES_SEND_READ_RECEIPTS` | No | `true` | Mark incoming messages as read once Hermes picks them up |
 
-Auto-marking messages as read is controlled by the `send_read_receipts` key under `platforms.bluebubbles.extra` in `~/.hermes/config.yaml` (default: `true`). There is no corresponding environment variable.
+Auto-marking messages as read can also be set with the `send_read_receipts` key under `platforms.bluebubbles.extra` in `~/.hermes/config.yaml` (default: `true`).
 
 ## Features
 
@@ -240,7 +242,7 @@ One caveat: "basic messaging works without Private API" assumes BlueBubbles can 
 ### "♻️ Recovered reply" repeats, or sends hang for minutes
 - If a `BLUEBUBBLES_HOME_CHANNEL` (or `platforms.bluebubbles.home_channel`) is configured, gateway restarts and platform reconnects notify the home channel and may re-deliver pending replies as "♻️ Recovered reply"
 - If sends on the BlueBubbles side silently fail — typically AppleScript errors like `Not authorized to send Apple events to Messages. (-1743)` with long timeouts on a background macOS user — the retries pile up and can crowd out webhook delivery
-- Leave the home channel empty until sending is proven reliable, and enable the Private API helper for background-user setups (see [[Messaging Gateway|Private API]])
+- Leave the home channel empty until sending is proven reliable, and enable the Private API helper for background-user setups (see [[BlueBubbles (iMessage)#Private API]])
 
 ### "Private API helper not connected"
 - Install the Private API helper: [docs.bluebubbles.app](https://docs.bluebubbles.app/helper-bundle/installation)

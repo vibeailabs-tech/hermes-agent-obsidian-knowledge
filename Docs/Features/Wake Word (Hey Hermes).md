@@ -9,8 +9,10 @@ source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/wake-wor
 aliases:
   - "wake-word"
   - "Wake Word"
+  - "Wake Word (\"Hey Hermes\")"
 description: "Hands-free 'Hey Hermes' wake word — start a voice session by speaking, the 'Hey Siri' way"
 ---
+
 # Wake Word ("Hey Hermes")
 
 The wake word turns Hermes into a hands-free assistant across the CLI, TUI, and

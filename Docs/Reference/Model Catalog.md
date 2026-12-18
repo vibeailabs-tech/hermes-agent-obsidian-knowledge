@@ -6,10 +6,9 @@ tags:
   - source
   - reference
 source: "https://hermes-agent.nousresearch.com/docs/reference/model-catalog"
-aliases:
-  - "model-catalog"
 description: "Remotely-hosted manifest driving curated model picker lists for OpenRouter and Nous Portal."
 ---
+
 # Model Catalog
 
 Hermes fetches curated model lists for **OpenRouter** and **Nous Portal** from a JSON manifest hosted alongside the docs site. This lets maintainers update picker lists without shipping a new `hermes-agent` release.

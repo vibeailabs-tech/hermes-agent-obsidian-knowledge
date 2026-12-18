@@ -6,8 +6,6 @@ tags:
   - source
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/aws-bedrock"
-aliases:
-  - "aws-bedrock"
 description: "Use Hermes Agent with Amazon Bedrock — native Converse API, Anthropic SDK routing, OpenAI models via Bedrock Mantle, IAM authentication, Guardrails, and cross-region inference"
 ---
 

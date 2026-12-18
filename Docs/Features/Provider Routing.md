@@ -6,8 +6,6 @@ tags:
   - source
   - features
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing"
-aliases:
-  - "provider-routing"
 description: "Configure OpenRouter provider preferences to optimize for cost, speed, or quality."
 ---
 

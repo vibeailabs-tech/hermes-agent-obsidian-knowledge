@@ -6,6 +6,7 @@ tags:
   - source
   - messaging
 source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/buzz"
+description: "The Buzz adapter connects Hermes to a Buzz community — Block's open-source human+agent collaboration platform built on the Nostr protocol — and relays messages between Buzz channels (or DMs) and the agent. Outbound traffic shells out to the buzz CLI binary (\"JSON in, JSON out\"); inbound uses a native Nostr WebSocket subscription (via the already-bundled websockets package) with CLI polling as fallback. No extra Python packages are required — just the buzz binary."
 ---
 
 # Buzz
@@ -68,6 +69,10 @@ BUZZ_PRIVATE_KEY=nsec1...
 | `BUZZ_POLL_INTERVAL` | — | Seconds between inbound poll sweeps (default: 4) |
 | `BUZZ_CLI_PATH` | — | Path to the `buzz` binary (default: `buzz` on PATH, then `~/bin/buzz`) |
 | `BUZZ_CREDENTIALS_FILE` | — | JSON credentials file holding the nsec, used when `BUZZ_PRIVATE_KEY` is unset |
+| `BUZZ_REQUIRE_MENTION` | — | In channels, respond only when addressed (default: `true`; DMs always dispatch) |
+| `BUZZ_REPLY_TO_MODE` | — | `first` / `all` thread replies, `off` posts flat (default: `first`) |
+| `BUZZ_REPLY_IN_THREAD` | — | `false` posts replies flat at channel level (same as `BUZZ_REPLY_TO_MODE=off`) |
+| `BUZZ_REACTION_ONLY_USERS` | — | Comma-separated npubs or hex pubkeys outside `BUZZ_ALLOWED_USERS` that get a 👀 reaction (but no reply) when they mention the agent |
 
 ## Recommended default settings
 

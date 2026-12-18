@@ -9,7 +9,9 @@ source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/codex-ap
 aliases:
   - "codex-app-server-runtime"
   - "Codex App-Server Runtime (optional)"
+description: "Hermes can optionally hand openai/*, openai-codex/* and named custom provider turns to the Codex CLI app-server instead of running its own tool loop. When enabled, terminal commands, file edits, sandboxing, and MCP tool calls all execute inside Codex's runtime — Hermes becomes the shell around it (sessions DB, slash commands, gateway, memory and skill review)."
 ---
+
 # Codex App-Server Runtime
 
 Hermes can optionally hand `openai/*`, `openai-codex/*` and [[Codex App-Server Runtime|named custom provider]] turns to the [Codex CLI app-server](https://github.com/openai/codex) instead of running its own tool loop. When enabled, terminal commands, file edits, sandboxing, and MCP tool calls all execute inside Codex's runtime — Hermes becomes the shell around it (sessions DB, slash commands, gateway, memory and skill review).

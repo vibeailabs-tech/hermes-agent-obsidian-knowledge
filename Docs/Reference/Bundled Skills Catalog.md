@@ -10,6 +10,7 @@ aliases:
   - "skills-catalog"
 description: "Catalog of bundled skills that ship with Hermes Agent"
 ---
+
 # Bundled Skills Catalog
 
 Hermes ships with a large built-in skill library copied into `~/.hermes/skills/` on install. Each skill below links to a dedicated page with its full definition, setup, and usage.

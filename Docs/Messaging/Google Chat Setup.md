@@ -11,6 +11,7 @@ aliases:
   - "Google Chat"
 description: "Set up Hermes Agent as a Google Chat bot using Cloud Pub/Sub"
 ---
+
 # Google Chat Setup
 
 Connect Hermes Agent to Google Chat as a bot. The integration uses Cloud Pub/Sub

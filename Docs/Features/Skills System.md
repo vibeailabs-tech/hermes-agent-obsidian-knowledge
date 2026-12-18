@@ -10,6 +10,7 @@ aliases:
   - "skills"
 description: "On-demand knowledge documents — progressive disclosure, agent-managed skills, and the Skills Hub"
 ---
+
 # Skills System
 
 Skills are on-demand knowledge documents the agent can load when needed. They follow a **progressive disclosure** pattern to minimize token usage and are compatible with the [agentskills.io](https://agentskills.io/specification) open standard.
@@ -22,6 +23,9 @@ See also:
 
 - [[Bundled Skills Catalog]]
 - [[Optional Skills Catalog|Official Optional Skills Catalog]]
+
+
+`skills.index_desc_limit` limits the description shown for each skill in the model’s index (default 60 characters, range 60–1024). It does not truncate the instructions loaded when the skill is used.
 
 ## Desktop install links
 
@@ -82,13 +86,13 @@ Every installed skill is automatically available as a slash command:
 
 ```bash
 # In the CLI or any messaging platform:
-/excalidraw sketch the request flow for our API
-/axolotl help me fine-tune Llama 3 on my dataset
-/github-pr-workflow create a PR for the auth refactor
+/architecture-diagram sketch the request flow for our API
+/arxiv find recent papers on speculative decoding
+/github create a PR for the auth refactor
 /youtube-content summarize https://youtu.be/dQw4w9WgXcQ
 
 # Just the skill name loads it and lets the agent ask what you need:
-/excalidraw
+/architecture-diagram
 ```
 
 ### Stacking multiple skills in one command
@@ -98,14 +102,14 @@ at the start — every leading `/skill` token (up to 5) is loaded, and the rest
 becomes your instruction:
 
 ```bash
-/github-pr-workflow /test-driven-development fix issue #123 and open a PR
+/github /test-driven-development fix issue #123 and open a PR
 ```
 
 Parsing stops at the first token that isn't an installed skill, so arguments
 that happen to start with `/` (like file paths) are never swallowed:
 
 ```bash
-/ocr-and-documents ~/.hermes/cache/scratch/scan.pdf extract the tables   # loads one skill; ~/.hermes/cache/scratch/scan.pdf is the argument
+/pdf ~/.hermes/cache/scratch/scan.pdf extract the tables   # loads one skill; ~/.hermes/cache/scratch/scan.pdf is the argument
 ```
 
 For combinations you use repeatedly, prefer a [[Skills System#Skill Bundles|skill bundle]] —
@@ -533,9 +537,9 @@ Skill bundles are tiny YAML files that group several skills under a single slash
 ```bash
 # Create a bundle for backend feature work
 hermes bundles create backend-dev \
-  --skill github-code-review \
+  --skill github \
   --skill test-driven-development \
-  --skill github-pr-workflow \
+  --skill requesting-code-review \
   -d "Backend feature work — review, test, PR workflow"
 ```
 
@@ -555,9 +559,9 @@ Bundles live in **`~/.hermes/skill-bundles/<slug>.yaml`** and look like this:
 name: backend-dev
 description: Backend feature work — review, test, PR workflow.
 skills:
-  - github-code-review
+  - github
   - test-driven-development
-  - github-pr-workflow
+  - requesting-code-review
 instruction: |
   Always start by writing failing tests, then implement.
   Open the PR through the standard workflow with co-author tags.
@@ -672,8 +676,7 @@ applied**, with an error naming the key the text sits in and where to move it.
 
 ### Gating agent skill writes (`skills.write_approval`)
 
-By default the agent writes skills freely — including from the [[Persistent Memory#Controlling memory writes (`write_approval`)|background
-self-improvement review]]
+By default the agent writes skills freely — including from the [[Persistent Memory#Controlling memory writes (`write_approval`)|background self-improvement review]]
 that runs after a turn. If you'd rather approve every skill write first
 (small models that misjudge what they learned, secure environments, or just
 wanting eyes on the self-improvement loop), turn on the write-approval gate:
@@ -741,8 +744,10 @@ hermes skills check                               # Check installed hub skills f
 hermes skills update                              # Reinstall hub skills with upstream changes when needed
 hermes skills audit                               # Re-scan all hub skills for security
 hermes skills uninstall k8s                       # Remove a hub skill
+hermes skills diff himalaya               # Show how your copy of a bundled skill differs from stock
 hermes skills reset himalaya              # Un-stick a bundled skill from "user-modified" (see below)
 hermes skills reset himalaya --restore    # Also restore the bundled version, deleting your local edits
+hermes skills repair-official 1password    # Re-link an official optional skill to its hub record (see below)
 hermes skills publish skills/my-skill --to github --repo owner/repo
 hermes skills snapshot export setup.json          # Export skill config
 hermes skills tap add myorg/skills-repo           # Add a custom GitHub source
@@ -1086,6 +1091,8 @@ Generated runtime caches inside a skill (`__pycache__/`, `.pytest_cache/`, `.myp
 
 The protection is good, but it has one sharp edge. If you edit a bundled skill and then later want to abandon your changes and go back to the bundled version by just copy-pasting from `~/.hermes/hermes-agent/skills/`, the manifest still holds the *old* origin hash from whenever the last successful sync ran. Your fresh copy-paste contents (current bundled hash) won't match that stale origin hash, so sync keeps flagging it as user-modified.
 
+Before you reset, `hermes skills diff <name>` prints a unified diff between your copy and the current bundled version, so you can see exactly what you would lose.
+
 `hermes skills reset` is the escape hatch:
 
 ```bash
@@ -1110,6 +1117,24 @@ The same command works in chat as a slash command:
 
 > [!note] Agents
 > Each agent has its own `.bundled_manifest` under its own `HERMES_HOME`, so `hermes -p coder skills reset <name>` only affects that agent.
+
+### Repairing official optional skills
+
+Official optional skills (the ones installed with `hermes skills install official/...`) can lose their hub metadata, for example after a manual copy or an install from an older release, so Hermes no longer records them as installed from the official source. `hermes skills repair-official` fixes that:
+
+```bash
+# Metadata only: record hub provenance for active copies that exactly match
+# the official source. No skill files change.
+hermes skills repair-official 1password
+hermes skills repair-official all
+
+# Replace missing or changed copies with the official source. Existing copies
+# are moved to ~/.hermes/skills/.restore-backups/ first. Asks for confirmation
+# unless you pass --yes.
+hermes skills repair-official 1password --restore
+```
+
+Without `--restore` the command only repairs metadata. With `--restore` it replaces skill files, after backing up the copies it replaces.
 
 ### Slash commands (inside chat)
 

@@ -8,6 +8,7 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/delegation-provider-plugin"
 aliases:
   - "delegation-provider-plugin"
+description: "A delegation provider decides how each delegate_task task becomes a child run: which model, provider, endpoint and reasoning effort the subagent uses, or which Hermes agent it runs as. It can also add per-task parameters to the delegate_task schema, such as an enum of agent names or of titled model options, so the model picks a route per task."
 ---
 
 # Delegation Provider Plugins

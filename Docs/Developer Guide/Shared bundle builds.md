@@ -6,9 +6,9 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/shared-bundle-builds"
-aliases:
-  - "shared-bundle-builds"
+description: "Hermes separates dependency preparation, product builds, and distribution packaging. The compiler and agent-assembly interfaces live in scripts/build/README.md. These are current interfaces, not proof that every distribution passed native acceptance."
 ---
+
 # Shared bundle builds
 
 Hermes separates dependency preparation, product builds, and distribution

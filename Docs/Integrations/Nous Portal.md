@@ -6,8 +6,6 @@ tags:
   - source
   - integrations
 source: "https://hermes-agent.nousresearch.com/docs/integrations/nous-portal"
-aliases:
-  - "nous-portal"
 description: "One subscription, 300+ frontier models, and the Tool Gateway — the recommended way to run Hermes Agent"
 ---
 
@@ -46,7 +44,7 @@ The Portal proxies a curated catalog of agentic models from across the ecosystem
 | **Tencent** | Hunyuan 3 Preview |
 | **Xiaomi** | MiMo V2.5 Pro |
 | **StepFun** | Step 3.5 Flash |
-| **Hermes** | Hermes-4-70B, Hermes-4-405B (chat, see [[Integrations|note below]]) |
+| **Hermes** | Hermes-4-70B, Hermes-4-405B (chat, see [[Nous Portal#A note on Hermes 4|note below]]) |
 | **+ everything else** | 280+ additional models — the full agentic frontier |
 
 Under the hood, the Portal routes each model to the backend best suited for it — some models go through OpenRouter, others through proprietary or secondary providers, and the routing for a given model can change over time. Everything is billed against your Nous subscription either way. Switch between Claude Sonnet 4.6 for code and Gemini 3 Pro for long context with `/model` mid-session — no new credentials, no top-ups, no surprise zero-balance errors.
@@ -61,18 +59,18 @@ The same subscription unlocks the [[Nous Tool Gateway|Tool Gateway]], which rout
 | Tool | Partner | What it does |
 |------|---------|--------------|
 | **Web search & extract** | Nous-managed | Agent-grade search and full-page extraction. No search API key, no rate limit babysitting. |
-| **Image generation** | FAL | Nine models under one endpoint: FLUX 2 Klein 9B, FLUX 2 Pro, Z-Image Turbo, Nano Banana Pro (Gemini 3 Pro Image), GPT Image 1.5, GPT Image 2, Ideogram V3, Recraft V4 Pro, Qwen Image. |
+| **Image generation** | FAL | Models include FLUX 2 Klein 9B, FLUX 2 Pro, Z-Image Turbo, Nano Banana Pro (Gemini 3 Pro Image), GPT Image 2, Ideogram V3, Recraft V4 Pro, Qwen Image. |
 | **Text-to-speech** | OpenAI TTS | High-quality TTS without a separate OpenAI key. Enables [[Voice Mode|voice mode]] across messaging platforms. |
 | **Cloud browser automation** | Browser Use | Headless cloud Chromium sessions that `browser_exec` drives over CDP. No Browserbase account needed. |
 | **Cloud terminal sandbox** | Modal | Serverless terminal sandboxes for code execution (optional add-on). |
 
 Without the gateway, hooking each of those up means a web search account, a FAL account, a Browser Use account, an OpenAI key, and a Modal account — five separate signups, five separate dashboards, five separate top-up flows. With the gateway, all of it routes through one subscription.
 
-You can also enable just specific gateway tools (e.g. web search but not image generation) — see [[Integrations|Mixing the gateway with your own backends]] below.
+You can also enable just specific gateway tools (e.g. web search but not image generation) — see [[Nous Portal#Mixing the gateway with your own backends]] below.
 
 ### No credentials in your dotfiles
 
-Because everything routes through one OAuth-authenticated Portal session, you don't accumulate a `.env` file with a dozen long-lived API keys. The refresh token at `~/.hermes/auth.json` is the only credential on disk, and Hermes mints short-lived JWTs from it per request — see [[Integrations|Token handling]] below.
+Because everything routes through one OAuth-authenticated Portal session, you don't accumulate a `.env` file with a dozen long-lived API keys. The refresh token at `~/.hermes/auth.json` is the only credential on disk, and Hermes mints short-lived JWTs from it per request — see [[Nous Portal#Token handling]] below.
 
 ### Cross-platform parity
 
@@ -85,9 +83,9 @@ Nous Research's own **Hermes 4** family (Hermes-4-70B, Hermes-4-405B) is availab
 They are **not recommended for use inside Hermes Agent**, however. Hermes 4 is tuned for chat and reasoning, not the rapid-fire tool-calling loop the agent relies on. Use them for research workflows or via the [[Subscription Proxy|subscription proxy]] from other tooling — but for agent work, pick a frontier agentic model from the catalog instead:
 
 ```bash
-/model anthropic/claude-sonnet-4.6     # best general-purpose agentic model
-/model openai/gpt-5.5-pro              # strong reasoning + tool calling
-/model google/gemini-3-pro-preview     # huge context window
+/model anthropic/claude-sonnet-5.5     # best general-purpose agentic model
+/model openai/gpt-6.2-sol              # strong reasoning + tool calling
+/model google/gemini-3.8-flash         # huge context window
 /model deepseek/deepseek-v4-pro        # cost-effective coder
 ```
 
@@ -169,9 +167,9 @@ hermes portal open       # open the subscription management page in your browser
 Inside a session:
 
 ```bash
-/model anthropic/claude-sonnet-4.6
-/model openai/gpt-5.5-pro
-/model google/gemini-3-pro-preview
+/model anthropic/claude-sonnet-5.5
+/model openai/gpt-6.2-sol
+/model google/gemini-3.8-flash
 ```
 
 Or open the picker:
@@ -215,7 +213,7 @@ After `hermes setup --portal`, `~/.hermes/config.yaml` will look like:
 ```yaml
 model:
   provider: nous
-  default: anthropic/claude-sonnet-4.6     # or whatever model you picked
+  default: anthropic/claude-sonnet-5.5     # or whatever model you picked
   base_url: https://inference-api.nousresearch.com/v1
 ```
 
@@ -275,7 +273,7 @@ Your Portal refresh token was invalidated (password change, manual revoke, or se
 The Portal routes each model to a suitable backend — some through OpenRouter, others through proprietary or secondary providers — so most models OpenRouter supports are generally available. If a specific model isn't appearing in `/model`, try the OpenRouter-style slug directly:
 
 ```bash
-/model anthropic/claude-opus-4.6
+/model anthropic/claude-opus-5.5
 ```
 
 If a model is genuinely missing, [open an issue](https://github.com/NousResearch/hermes-agent/issues) — we surface the Portal's catalog to Hermes and gaps usually mean a routing config we can update.

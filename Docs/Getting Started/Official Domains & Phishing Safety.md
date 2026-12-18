@@ -10,6 +10,7 @@ aliases:
   - "official-domains"
 description: "How to verify you are using genuine Hermes Agent resources, and how to spot impersonation scams."
 ---
+
 # Official Domains & Phishing Safety
 
 Hermes Agent's popularity has attracted impersonation campaigns: fake "Hermes" websites, GitHub accounts that mass-mention contributors with shortlinks, and cold emails offering "credits" on lookalike products. This page lists the official sources so you can check anything that claims to be Hermes Agent.

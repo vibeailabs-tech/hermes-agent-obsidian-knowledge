@@ -8,7 +8,9 @@ tags:
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/source-update-completion"
 aliases:
   - "source-update-completion"
+description: "The command process owns admission, the update lock and output lifetime, pre-update inventory, all-agent snapshots, gateway pause, Git selection/stash/restore and syntax/HEAD guards, and the ZIP download/stage/dirty recheck/release graft/swap. It imports the completion transport before swapping code. Once the final tree is selected (including upstream merge), Git, already-current retry and ZIP all send one versioned JSON request to update_completion.py from that tree. No cached application module is evicted or reloaded in the command process."
 ---
+
 # Source update completion ownership
 
 ## Phase seam

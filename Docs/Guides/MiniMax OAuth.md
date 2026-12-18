@@ -6,8 +6,6 @@ tags:
   - source
   - guides
 source: "https://hermes-agent.nousresearch.com/docs/guides/minimax-oauth"
-aliases:
-  - "minimax-oauth"
 description: "Log into MiniMax via browser OAuth and use MiniMax-M2.7 models in Hermes Agent — no API key required"
 ---
 
@@ -147,10 +145,10 @@ model:
 All of the following resolve to `minimax-oauth`:
 
 ```bash
-hermes --provider minimax-oauth    # canonical
-hermes --provider minimax-portal   # alias
-hermes --provider minimax-global   # alias
-hermes --provider minimax_oauth    # alias (underscore form)
+hermes chat --provider minimax-oauth    # canonical
+hermes chat --provider minimax-portal   # alias
+hermes chat --provider minimax-global   # alias
+hermes chat --provider minimax_oauth    # alias (underscore form)
 ```
 
 ## Environment Variables
@@ -165,7 +163,7 @@ The `minimax-oauth` provider does **not** use `MINIMAX_API_KEY` or `MINIMAX_BASE
 To use `minimax-oauth` as the active provider, set `model.provider: minimax-oauth` in `config.yaml` (use `hermes setup` for the guided flow), or pass `--provider minimax-oauth` for a single invocation:
 
 ```bash
-hermes --provider minimax-oauth
+hermes chat --provider minimax-oauth
 ```
 
 ## Models
@@ -234,6 +232,6 @@ hermes auth logout minimax-oauth
 ## See Also
 
 - [[LLM and Model Providers|AI Providers reference]]
-- [[Environment Variables Reference]]
+- [[Environment Variables Reference|Environment Variables]]
 - [[Hermes Agent Configuration|Configuration]]
 - [[CLI Commands Reference|hermes doctor]]

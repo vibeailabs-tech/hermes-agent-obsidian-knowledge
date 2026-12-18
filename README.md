@@ -8,14 +8,14 @@ Phiên bản ở đây là bản docs đã kéo về, không phải bản `herme
 
 | | |
 |---|---|
-| Kéo ngày | 2026-12-14 |
+| Kéo ngày | 2026-12-17 |
 | File đầy đủ | https://hermesagent.com/docs/llms-full.txt |
 | Mục lục | https://hermesagent.com/docs/llms.txt |
 | Site gốc | https://hermesagent.com/docs |
-| Số trang trong `Docs/` | 255 |
-| Số byte `llms-full.txt` | 6995652 |
-| SHA256 `llms-full.txt` | `98ae02c9d29092bc2bd06dbf59ecc64f55389abd1b76fac49f11da2f20be0b8c` |
-| SHA256 `llms.txt` | `cd71481f1cd0e7d8a83faec7d74aa9a3890935f257d41fd29cec1938c0e918bc` |
+| Số trang trong `Docs/` | 259 |
+| Số byte `llms-full.txt` | 7173670 |
+| SHA256 `llms-full.txt` | `96eb1f0729c8c1573f3b6412dd06636d8a3503c84784d3c0b87f1ac093a4d5f3` |
+| SHA256 `llms.txt` | `bc72ee4ac29aa07137880d36d2c423a655412a0441c51c663ebc83f780422b43` |
 
 Hash khớp nghĩa là trang gốc chưa đổi so với vault. Hash lệch nghĩa là phải cập nhật.
 
@@ -78,6 +78,7 @@ Xem trang nào thêm hoặc mất: so các URL trong `llms.txt` mới với các
 
 ## Nhật ký kéo docs
 
+- 2026-12-17 — 259 trang. Thêm Your First Week, Memory in Plain English, Hermes Mobile, Advanced settings. Note Nemotron bỏ chữ "free" trong tên; alias cũ giữ. Đã đọc lại Tệp nào làm việc gì, Tools và MCP, và Nơi dữ liệu nằm: bảng file và đường dẫn vẫn khớp trang nguồn. Sửa Profiles vì trang agent đổi quy tắc gateway (một gateway mỗi máy). Sửa Tools và MCP vì tool search giờ mặc định `auto`. Hash nằm ở bảng trên.
 - 2026-12-14 — 255 trang. Thêm Desktop Rig. 124 trang đổi nội dung so với bản 09/12; nhiều trang kênh chat đổi tiêu đề thành Setup, Kanban thành Kanban — Multi-Agent Collaboration. Đã đọc lại Tệp nào làm việc gì, Tools và MCP, và Nơi dữ liệu nằm: quy tắc trong ba ý niệm vẫn khớp trang nguồn. Hash nằm ở bảng trên.
 - 2026-12-09 — 254 trang. Thêm Execution on This Computer và Webapp Authentication. Một số tiêu đề Bot/Profile đổi thành Agent. Hash nằm ở bảng trên.
 - 2026-12-07 — bản đầu. 252 trang. Hash của bản đó: full `e2dc25899d7e7908ae6b6ad994de1d5e115324a1ad80f00a7e835fb715d31d54`, mục lục `c25f1f59fffe9074e2031088db2a4b10c42e8ce8e00b0ad4d2cae6e4d989082d`.

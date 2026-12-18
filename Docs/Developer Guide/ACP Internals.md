@@ -6,8 +6,6 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/acp-internals"
-aliases:
-  - "acp-internals"
 description: "How the ACP adapter works: lifecycle, sessions, event bridge, approvals, and tool rendering"
 ---
 

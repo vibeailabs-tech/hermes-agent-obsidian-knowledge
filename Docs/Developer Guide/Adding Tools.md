@@ -6,8 +6,6 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/adding-tools"
-aliases:
-  - "adding-tools"
 description: "How to add a new tool to Hermes Agent — schemas, handlers, registration, and toolsets"
 ---
 

@@ -10,8 +10,10 @@ aliases:
   - "github-pr-review-agent"
   - "Tutorial: GitHub PR Review Agent"
   - "Tutorial - GitHub PR Review Agent"
+  - "Tutorial: Build a GitHub PR Review Agent"
 description: "Build an automated AI code reviewer that monitors your repos, reviews pull requests, and delivers feedback — hands-free"
 ---
+
 # Tutorial: Build a GitHub PR Review Agent
 
 **The problem:** Your team opens PRs faster than you can review them. PRs sit for days waiting for eyeballs. Junior devs merge bugs because nobody had time to check. You spend your mornings catching up on diffs instead of building.

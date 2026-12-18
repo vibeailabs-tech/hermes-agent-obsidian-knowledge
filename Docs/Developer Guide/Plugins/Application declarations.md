@@ -6,8 +6,7 @@ tags:
   - source
   - developer
 source: "https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/application-declarations"
-aliases:
-  - "application-declarations"
+description: "A plugin whose MCP server fronts a desktop application declares which application that is and what the server needs of it. The core evaluates the declaration on the host and gates the server's tools, and any skill that names the application, on the answer. The parser imports only the standard library and hermes_platform."
 ---
 
 # Application declarations

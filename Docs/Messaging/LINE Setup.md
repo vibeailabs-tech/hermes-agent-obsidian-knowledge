@@ -11,6 +11,7 @@ aliases:
   - "LINE"
 description: "Set up Hermes Agent as a LINE Messaging API bot"
 ---
+
 # LINE Setup
 
 Run Hermes Agent as a [LINE](https://line.me/) bot via the official LINE Messaging API. The adapter lives as a bundled platform plugin under `plugins/platforms/line/` — no core edits, just enable it like any other platform.
